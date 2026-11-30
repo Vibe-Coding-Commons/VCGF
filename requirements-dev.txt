@@ -5,5 +5,5 @@
 # Email: i@hamada.io
 # GitHub: https://github.com/Vibe-Coding-Commons
 
-PyYAML==6.0.3
+PyYAML==6.0.4
 jsonschema==4.26.0
