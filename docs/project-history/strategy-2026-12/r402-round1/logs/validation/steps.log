@@ -1,0 +1,8 @@
+build-c exit 0
+build-d exit 0
+strict exit 0
+report exit 0
+strict-norepo exit 11
+trace exit 0
+lint exit 0
+mutation exit 0

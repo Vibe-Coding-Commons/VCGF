@@ -1,0 +1,9 @@
+# VCGF — Vibe Coding Governance Framework
+# SPDX-FileCopyrightText: 2026 Eng. Hamada Sami
+# SPDX-License-Identifier: Apache-2.0
+# Founder & Maintainer: Eng. Hamada Sami
+#
+# Keep the CSV registers byte-identical (CRLF rows as written by Python's csv module),
+# so their pinned SHA-256 values and the 4.0.1 rollback stay verifiable after commit.
+*.csv -text
+*.zip binary

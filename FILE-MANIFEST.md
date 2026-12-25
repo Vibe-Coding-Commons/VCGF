@@ -11,7 +11,7 @@ GitHub: https://github.com/Vibe-Coding-Commons
 
 > AUTO-GENERATED — DO NOT EDIT MANUALLY
 
-Files listed: **1131**
+Files listed: **1277**
 
 | Path | Purpose | Category | Canonical / Generated | Version relevance |
 |---|---|---|---|---|
@@ -204,6 +204,14 @@ Files listed: **1131**
 | docs/control-model.md | Framework explanatory documentation | docs | Canonical/maintained | 1.4.0 |
 | docs/github-desktop-update.ar.md | Framework explanatory documentation | docs | Canonical/maintained | 1.4.0 |
 | docs/implementation-guide.md | Framework explanatory documentation | docs | Canonical/maintained | 1.4.0 |
+| docs/kickoff/.gitattributes | Framework explanatory documentation | docs | Canonical/maintained | 1.4.0 |
+| docs/kickoff/README.ar.md | Framework explanatory documentation | docs | Canonical/maintained | 1.4.0 |
+| docs/kickoff/backlog-issues.csv | Framework explanatory documentation | docs | Canonical/maintained | 1.4.0 |
+| docs/kickoff/decisions-checklist.ar.md | Framework explanatory documentation | docs | Canonical/maintained | 1.4.0 |
+| docs/kickoff/gates.csv | Framework explanatory documentation | docs | Canonical/maintained | 1.4.0 |
+| docs/kickoff/tools/apply_to_repo.sh | Framework explanatory documentation | docs | Canonical/maintained | 1.4.0 |
+| docs/kickoff/tools/kickoff402.py | Framework explanatory documentation | docs | Canonical/maintained | 1.4.0 |
+| docs/kickoff/work-packages.csv | Framework explanatory documentation | docs | Canonical/maintained | 1.4.0 |
 | docs/migration-guide.md | Framework explanatory documentation | docs | Canonical/maintained | 1.4.0 |
 | docs/platform-compatibility.md | Framework explanatory documentation | docs | Canonical/maintained | 1.4.0 |
 | docs/platform-guides/README.md | Framework explanatory documentation | docs | Canonical/maintained | 1.4.0 |
@@ -215,6 +223,134 @@ Files listed: **1131**
 | docs/platform-guides/replit.md | Framework explanatory documentation | docs | Canonical/maintained | 1.4.0 |
 | docs/platform-guides/v0.md | Framework explanatory documentation | docs | Canonical/maintained | 1.4.0 |
 | docs/principles.md | Framework explanatory documentation | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/.gitattributes | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/ARCHIVES-OUTSIDE-REPO.md | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/README.md | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/annex-adaptive-ux.ar.md | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/annex-invoice-ux-demo.html | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/annex-operations-governance.ar.md | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/annex-platform-settings.ar.md | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/annex-software-quality.ar.md | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.1/README.md | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.1/audit.json | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.1/logs/annex_block.tsv | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.1/logs/dropped.tsv | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.1/logs/emitted.json | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.1/logs/fix_edit.tsv | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.1/logs/fix_path.tsv | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.1/logs/fix_u41_row.tsv | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.1/logs/fix_u41_table.tsv | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.1/logs/fix_u42_row.tsv | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.1/logs/line-provenance.csv | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.1/logs/line_changed.tsv | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.1/logs/master_patched.json | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.1/logs/merges.json | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.1/logs/numap.json | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.1/logs/ref.tsv | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.1/logs/secmap.json | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.1/tools/audit_r401.py | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.1/tools/auth_blocks.py | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.1/tools/blocks401.py | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.1/tools/build_r4.py | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.1/tools/r3parse.py | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.1/tools/r401.py | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.1/tools/r4_auth.py | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.1/tools/r4_verify.py | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.2/README.md | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.2/independent/CONTRACT.md | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.2/independent/acceptance_r402.py | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.2/independent/tests/test_verify_r402_independent.py | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.2/independent/verify_r402_independent.py | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.2/logs/acceptance-logs.jsonl | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.2/logs/finalize-steps.log | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.2/logs/invoice-browser-check.json | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.2/logs/mutation-logs.jsonl | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.2/logs/r402-edits.json | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.2/logs/r402-linemap.json | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.2/results/acceptance-summary.json | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.2/results/mutation-summary.json | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.2/results/revision-4.0.2-acceptance-tests.csv | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.2/results/revision-4.0.2-findings-closure.csv | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.2/results/revision-4.0.2-independent-validation.json | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.2/results/revision-4.0.2-mutation-tests.csv | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.2/results/revision-4.0.2-source-traceability.csv | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.2/results/revision-4.0.2-validation-results.json | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.2/results/trace-proofs.json | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.2/tools/assemble402.py | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.2/tools/audit_r401.py | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.2/tools/auth_blocks.py | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.2/tools/blocks401.py | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.2/tools/branch_store.py | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.2/tools/build402.py | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.2/tools/build_r4.py | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.2/tools/closure402.py | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.2/tools/docs/EVIDENCE-README.md | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.2/tools/docs/MIGRATION-4.0.2.md | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.2/tools/finalize402.py | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.2/tools/lint402.py | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.2/tools/mutate_r402.py | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.2/tools/prepare_inputs.py | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.2/tools/r3parse.py | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.2/tools/r401.py | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.2/tools/r402.py | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.2/tools/r402_blocks.py | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.2/tools/r402_text.py | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.2/tools/r4_auth.py | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.2/tools/r4_verify.py | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.2/tools/schemas/decision_record.schema.json | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.2/tools/schemas/local_trace_record.schema.json | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.2/tools/schemas/wp_record.schema.json | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.2/tools/trace402.py | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/evidence-4.0.2/tools/validate_r402.py | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/inputs/README.md | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/inputs/excerpt-from-previous-message.ar.txt | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/inputs/revision-4.0-independent-audit-message.ar.txt | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/inputs/revision-4.0.2-brief-long.ar.txt | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/inputs/unified-master-blueprint-review-draft.ar.md.txt | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/master-blueprint-1.1.0.ar.md.txt | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/r401/revision-4.0.1-review-notes.ar.md.txt | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/r401/revision-4.0.1.ar.md.txt | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/r401/revision-4.0.2-brief.ar.txt | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/r401/vcgf-local-branch-register-4.0.1.csv | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/r402-round1/README.md | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/r402-round1/logs/build/build-steps.log | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/r402-round1/logs/build/build-summary.log | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/r402-round1/logs/build/r402/r402-edits.json | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/r402-round1/logs/build/r402/r402-linemap.json | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/r402-round1/logs/mutation/mutation-logs.jsonl | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/r402-round1/logs/validation/build-c.log | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/r402-round1/logs/validation/build-d.log | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/r402-round1/logs/validation/lint.json | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/r402-round1/logs/validation/lint.log | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/r402-round1/logs/validation/mermaid.log | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/r402-round1/logs/validation/mut.log | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/r402-round1/logs/validation/prep-d.log | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/r402-round1/logs/validation/report.log | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/r402-round1/logs/validation/steps.log | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/r402-round1/logs/validation/strict-norepo.log | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/r402-round1/logs/validation/strict.log | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/r402-round1/logs/validation/trace.log | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/r402-round1/logs/validation/validator-report-mode.json | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/r402-round1/logs/validation/validator-strict-without-repo.json | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/r402-round1/logs/validation/validator-strict.json | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/r402-round1/results/mutation-summary.json | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/r402-round1/results/revision-4.0.2-findings-closure.csv | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/r402-round1/results/revision-4.0.2-mutation-tests.csv | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/r402-round1/results/revision-4.0.2-source-traceability.csv | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/r402-round1/results/revision-4.0.2-validation-results.json | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/r402-round1/results/trace-proofs.json | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/r402-round1/revision-4.0.2-round1-audit.ar.md | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/r402-round1/revision-4.0.2-round1.ar.md.txt | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/r402-round1/tools-round1-to-round2.diff | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/revision-2.0.ar.md | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/revision-3.0.ar.md | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/revision-4.0-audit.ar.md | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/revision-4.0.1-audit.ar.md | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/revision-4.0.2-audit.ar.md | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/revision-4.0.ar.md.txt | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/source-a-strategic-report.ar.md | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/source-b-technical-report.ar.md | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
+| docs/project-history/strategy-2026-12/source-c-merged-technical-report.ar.md | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
 | docs/project-history/v1.0.0/architecture-report.md | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
 | docs/project-history/v1.0.0/conflict-report.md | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
 | docs/project-history/v1.0.0/file-inventory.md | v1.0.0 migration and release traceability record | docs | Canonical/maintained | 1.4.0 |
@@ -293,6 +429,7 @@ Files listed: **1131**
 | docs/quality/v1.3/release-notes-v1.3.1.md | Framework explanatory documentation | docs | Canonical/maintained | 1.4.0 |
 | docs/quality/v1.3/release-validation-local.json | Framework explanatory documentation | docs | Canonical/maintained | 1.4.0 |
 | docs/quality/v1.4/PULL-REQUEST-v1.4.0.md | Framework explanatory documentation | docs | Canonical/maintained | 1.4.0 |
+| docs/quality/v1.4/baseline-compatibility-v1.4.0-strategy-r4.0.2.json | Framework explanatory documentation | docs | Canonical/maintained | 1.4.0 |
 | docs/quality/v1.4/baseline-compatibility-v1.4.json | Framework explanatory documentation | docs | Canonical/maintained | 1.4.0 |
 | docs/quality/v1.4/release-checklist-v1.4.0.md | Framework explanatory documentation | docs | Canonical/maintained | 1.4.0 |
 | docs/quality/v1.4/release-notes-v1.4.0.ar.md | Framework explanatory documentation | docs | Canonical/maintained | 1.4.0 |
@@ -303,6 +440,15 @@ Files listed: **1131**
 | docs/references/owasp-asvs-5-mapping.md | External standards/reference documentation | docs | Canonical/maintained | 1.4.0 |
 | docs/references/sources-and-standards.md | External standards/reference documentation | docs | Canonical/maintained | 1.4.0 |
 | docs/runtime-guide.md | Framework explanatory documentation | docs | Canonical/maintained | 1.4.0 |
+| docs/strategy/.gitattributes | Framework explanatory documentation | docs | Canonical/maintained | 1.4.0 |
+| docs/strategy/branch-register/MIGRATION-4.0.2.md | Framework explanatory documentation | docs | Canonical/maintained | 1.4.0 |
+| docs/strategy/branch-register/vcgf-branch-run-log.csv | Framework explanatory documentation | docs | Canonical/maintained | 1.4.0 |
+| docs/strategy/branch-register/vcgf-branch-template.csv | Framework explanatory documentation | docs | Canonical/maintained | 1.4.0 |
+| docs/strategy/schemas/decision_record.schema.json | Framework explanatory documentation | docs | Canonical/maintained | 1.4.0 |
+| docs/strategy/schemas/local_trace_record.schema.json | Framework explanatory documentation | docs | Canonical/maintained | 1.4.0 |
+| docs/strategy/schemas/wp_record.schema.json | Framework explanatory documentation | docs | Canonical/maintained | 1.4.0 |
+| docs/strategy/vcgf-local-branch-register.csv | Framework explanatory documentation | docs | Canonical/maintained | 1.4.0 |
+| docs/strategy/vcgf-unified-master-blueprint.ar.md | Framework explanatory documentation | docs | Canonical/maintained | 1.4.0 |
 | docs/terminology.md | Framework explanatory documentation | docs | Canonical/maintained | 1.4.0 |
 | docs/user-guide.md | Framework explanatory documentation | docs | Canonical/maintained | 1.4.0 |
 | docs/versioning-model.md | Framework explanatory documentation | docs | Canonical/maintained | 1.4.0 |

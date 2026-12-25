@@ -1,0 +1,83 @@
+$ tools/build_r4.py
+[exit 0]
+written /tmp/w-b/build/vcgf-unified-master-blueprint.ar.md 8272 lines 1153577 bytes
+{'dropped': 311, 'annex_block': 24, 'fix_edit': 46, 'line_changed': 130, 'ref': 51, 'fix_u41_table': 11, 'fix_u41_row': 28, 'fix_path': 15, 'fix_u42_row': 2}
+
+$ tools/audit_r401.py
+[exit 0]
+{'src': 'INV', 'total': 156, 'identical': 156, 'heading_level': 0, 'heading_renumbered': 0, 'link_anchor': 0, 'corrected': 0, 'justified': 0, 'unexplained': 0}
+{'src': 'SQ', 'total': 682, 'identical': 519, 'heading_level': 163, 'heading_renumbered': 0, 'link_anchor': 0, 'corrected': 0, 'justified': 0, 'unexplained': 0}
+{'src': 'UX', 'total': 211, 'identical': 196, 'heading_level': 15, 'heading_renumbered': 0, 'link_anchor': 0, 'corrected': 0, 'justified': 0, 'unexplained': 0}
+{'src': 'PS', 'total': 421, 'identical': 379, 'heading_level': 42, 'heading_renumbered': 0, 'link_anchor': 0, 'corrected': 0, 'justified': 0, 'unexplained': 0}
+{'src': 'OPS', 'total': 619, 'identical': 563, 'heading_level': 0, 'heading_renumbered': 54, 'link_anchor': 2, 'corrected': 0, 'justified': 0, 'unexplained': 0}
+{'src': 'M110', 'total': 1720, 'identical': 1689, 'heading_level': 0, 'heading_renumbered': 0, 'link_anchor': 0, 'corrected': 25, 'justified': 6, 'unexplained': 0}
+{'src': 'R3', 'total': 1851, 'identical': 1203, 'heading_level': 15, 'heading_renumbered': 47, 'link_anchor': 0, 'corrected': 260, 'justified': 326, 'unexplained': 0}
+inv_payload_sha256 : 22ca574b9e9acfefd35194ba8e6b0f023fc4466a3e7480cf49302d94497aaf1b
+inv_source_sha256 : 22ca574b9e9acfefd35194ba8e6b0f023fc4466a3e7480cf49302d94497aaf1b
+inv_payload_identical : True
+inv_fenced : True
+heading_jumps : 0
+duplicate_anchors : (0, [])
+missing_anchor_targets : (0, [])
+duplicate_section_numbers_h2_h4 : (0, [])
+table_shape_errors : 0
+forbidden : {'turn ref': 0, 'vcgf.io': 0, 'placeholder': 0}
+leftover_tokens : 0
+json_examples : (3, [{'ok': True, 'record_type': 'wp_record', 'bad_flags': []}, {'ok': True, 'record_type': 'wp_record', 'bad_flags': []}, {'ok': True, 'record_type': 'local_trace_record', 'bad_flags': []}])
+tc_rows : 322
+tc_T_rows : 24
+tc_duplicates : (0, [])
+phase_after_gate_violations : (0, [])
+gate_annex_package_phase_violations : (0, [])
+text_order_violations : (0, [])
+dag : {'nodes': 66, 'acyclic': True, 'missing': [], 'phase_viol': [], 'conditional': {'U36': ['U46-full'], 'U37': ['U46-full']}}
+reverse_index : {'total': 322, 'equal_to_matrix': True}
+gate2_batches : {'u11': 93, 'overlap': 0, 'other': 73, 'total': 166}
+research_ids_in_tables_without_qualifier : (6, [2751, 3542, 5676, 5700, 5809, 7573])
+bytes : 1153577
+lines : 8272
+
+$ tools/build_r4.py
+[exit 0]
+written /tmp/w-b/build/vcgf-unified-master-blueprint.ar.md 8284 lines 1155213 bytes
+{'dropped': 311, 'annex_block': 24, 'fix_edit': 46, 'line_changed': 130, 'ref': 51, 'fix_u41_table': 11, 'fix_u41_row': 28, 'fix_path': 15, 'fix_u42_row': 2}
+
+$ tools/audit_r401.py
+[exit 0]
+{'src': 'INV', 'total': 156, 'identical': 156, 'heading_level': 0, 'heading_renumbered': 0, 'link_anchor': 0, 'corrected': 0, 'justified': 0, 'unexplained': 0}
+{'src': 'SQ', 'total': 682, 'identical': 519, 'heading_level': 163, 'heading_renumbered': 0, 'link_anchor': 0, 'corrected': 0, 'justified': 0, 'unexplained': 0}
+{'src': 'UX', 'total': 211, 'identical': 196, 'heading_level': 15, 'heading_renumbered': 0, 'link_anchor': 0, 'corrected': 0, 'justified': 0, 'unexplained': 0}
+{'src': 'PS', 'total': 421, 'identical': 379, 'heading_level': 42, 'heading_renumbered': 0, 'link_anchor': 0, 'corrected': 0, 'justified': 0, 'unexplained': 0}
+{'src': 'OPS', 'total': 619, 'identical': 563, 'heading_level': 0, 'heading_renumbered': 54, 'link_anchor': 2, 'corrected': 0, 'justified': 0, 'unexplained': 0}
+{'src': 'M110', 'total': 1720, 'identical': 1689, 'heading_level': 0, 'heading_renumbered': 0, 'link_anchor': 0, 'corrected': 25, 'justified': 6, 'unexplained': 0}
+{'src': 'R3', 'total': 1851, 'identical': 1203, 'heading_level': 15, 'heading_renumbered': 47, 'link_anchor': 0, 'corrected': 260, 'justified': 326, 'unexplained': 0}
+inv_payload_sha256 : 22ca574b9e9acfefd35194ba8e6b0f023fc4466a3e7480cf49302d94497aaf1b
+inv_source_sha256 : 22ca574b9e9acfefd35194ba8e6b0f023fc4466a3e7480cf49302d94497aaf1b
+inv_payload_identical : True
+inv_fenced : True
+heading_jumps : 0
+duplicate_anchors : (0, [])
+missing_anchor_targets : (0, [])
+duplicate_section_numbers_h2_h4 : (0, [])
+table_shape_errors : 0
+forbidden : {'turn ref': 0, 'vcgf.io': 0, 'placeholder': 0}
+leftover_tokens : 0
+json_examples : (3, [{'ok': True, 'record_type': 'wp_record', 'bad_flags': []}, {'ok': True, 'record_type': 'wp_record', 'bad_flags': []}, {'ok': True, 'record_type': 'local_trace_record', 'bad_flags': []}])
+tc_rows : 322
+tc_T_rows : 24
+tc_duplicates : (0, [])
+phase_after_gate_violations : (0, [])
+gate_annex_package_phase_violations : (0, [])
+text_order_violations : (0, [])
+dag : {'nodes': 66, 'acyclic': True, 'missing': [], 'phase_viol': [], 'conditional': {'U36': ['U46-full'], 'U37': ['U46-full']}}
+reverse_index : {'total': 322, 'equal_to_matrix': True}
+gate2_batches : {'u11': 93, 'overlap': 0, 'other': 73, 'total': 166}
+research_ids_in_tables_without_qualifier : (6, [2751, 3542, 5676, 5700, 5809, 7573])
+bytes : 1155213
+lines : 8284
+
+$ tools/r402.py /tmp/w-b/build/vcgf-unified-master-blueprint.ar.md /tmp/w-b/logs/r402
+[exit 0]
+r402: 8284 -> 8681 lines; 35 edits; 1198266 bytes 2584d281ccda1ab6e8578ca73afe84442c2b39deb03d862f87162d9e28d9d627
+final sha256 f39fae0ac9f36f91b00b546bf5aec3b0eebebecdb81bf5fd2cd5685bd888ea18
+

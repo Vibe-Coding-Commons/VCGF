@@ -1,0 +1,27 @@
+{
+  "$comment": "SPDX-FileCopyrightText: 2026 Eng. Hamada Sami | SPDX-License-Identifier: Apache-2.0",
+  "candidate_version": "1.4.0",
+  "change_id": "strategy-r4.0.2",
+  "inherits": "docs/quality/v1.4/baseline-compatibility-v1.4.json",
+  "baseline": "tests/fixtures/v1.0/baseline-hashes.json plus the immutable v1.2, v1.3, v1.3.1 and v1.4 compatibility records",
+  "review_status": "PENDING_INDEPENDENT_REVIEW",
+  "release_status": "DOCUMENTATION_ADDITION_AFTER_V1.4.0__NOT_A_RELEASE",
+  "owner_approval": {
+    "status": "APPROVED",
+    "approved_by": "founder",
+    "approved_at": "2026-12-26T02:51:24+03:00",
+    "reference": "Owner message in the working session: «أعتمد سجل التوافق بنطاقه، وسجّل اعتمادي باسم founder». Identity taken from the session context; not signed in the repository."
+  },
+  "notes": "Adds the strategy document Revision 4.0.2 with its archive, evidence and kickoff tables under docs/strategy, docs/project-history/strategy-2026-12 and docs/kickoff on top of commit cd6c2d5. VERSION stays 1.4.0. Only the two generated listings among the original v1.0 files change, because they enumerate tracked files. This record is a cumulative delta over the immutable v1.2, v1.3, v1.3.1 and v1.4 records; it does not rewrite them, does not change any control, schema, runtime or script, and does not adopt Revision 4.0.2, accept a phase, or authorise a release or deployment. The hashes hold for exactly this set of files: adding, removing or renaming any tracked file requires regenerating both listings and refreshing this record.",
+  "added_document_sha256": "ca69e5e8fa249df2916b898ce38a7e34e638309d9bca0964fca8ead289c1fb91",
+  "allowed_original_file_changes": {
+    "FILE-MANIFEST.md": {
+      "sha256_lf": "103562d9d78f5bc25dfe0970ca9d58f6d65d4a655b35e0a59c588134d0873849",
+      "reason": "Regenerated deterministically with the repository generators after adding the strategy r4.0.2 documents and this record; path listing only, no original file added, removed or renamed."
+    },
+    "REPOSITORY-TREE.md": {
+      "sha256_lf": "3e1c217c6d9492c1e88eb4a17d538d7f4ab66e32c6f07ec31cf87a41f68f105b",
+      "reason": "Regenerated deterministically with the repository generators after adding the strategy r4.0.2 documents and this record; path listing only, no original file added, removed or renamed."
+    }
+  }
+}

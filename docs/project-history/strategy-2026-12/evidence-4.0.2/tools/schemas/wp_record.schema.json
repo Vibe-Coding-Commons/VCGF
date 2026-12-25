@@ -1,0 +1,191 @@
+{
+  "$comment": "SPDX-FileCopyrightText: 2026 Eng. Hamada Sami; SPDX-License-Identifier: Apache-2.0; VCGF Revision 4.0.2",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Vibe-Coding-Commons/VCGF/blob/main/docs/strategy/schemas/wp_record.schema.json",
+  "title": "VCGF work package record",
+  "type": "object",
+  "required": [
+    "record_type",
+    "record_schema_version",
+    "document_revision",
+    "work_package_id",
+    "phase",
+    "status",
+    "tests",
+    "conformance_status",
+    "phase_acceptance",
+    "release_authorization",
+    "deployment_authorization"
+  ],
+  "properties": {
+    "record_type": {
+      "const": "wp_record"
+    },
+    "record_schema_version": {
+      "const": "2.0.0"
+    },
+    "document_revision": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+(\\.\\d+)?$"
+    },
+    "work_package_id": {
+      "type": "string",
+      "pattern": "^(W00|U\\d{2}(-core|-full)?)$"
+    },
+    "phase": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6
+    },
+    "gate": {
+      "type": "string",
+      "pattern": "^GATE-[0-6]\\+?$"
+    },
+    "status": {
+      "enum": [
+        "NOT_STARTED",
+        "IN_PROGRESS",
+        "BLOCKED",
+        "READY_FOR_REVIEW",
+        "ACCEPTED",
+        "DEFERRED"
+      ]
+    },
+    "tests": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/test"
+      }
+    },
+    "conformance_status": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "EVIDENCE_INVALID",
+        "NOT_TESTED",
+        "NOT_APPLICABLE",
+        "EXCEPTION_ACTIVE",
+        "INDETERMINATE"
+      ]
+    },
+    "phase_acceptance": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^DEC-\\d{4}-\\d{3}$"
+        }
+      ]
+    },
+    "release_authorization": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^DEC-\\d{4}-\\d{3}$"
+        }
+      ]
+    },
+    "deployment_authorization": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^DEC-\\d{4}-\\d{3}$"
+        }
+      ]
+    },
+    "migration_status": {
+      "enum": [
+        "NONE",
+        "REVIEW_REQUIRED",
+        "REVIEWED"
+      ]
+    },
+    "legacy": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "test": {
+      "type": "object",
+      "required": [
+        "id",
+        "execution_status",
+        "test_result",
+        "observed_decision",
+        "evidence_ref"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^TC-"
+        },
+        "execution_status": {
+          "enum": [
+            "NOT_RUN",
+            "RUN",
+            "SKIPPED",
+            "ENV_UNAVAILABLE"
+          ]
+        },
+        "test_result": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            null
+          ]
+        },
+        "observed_decision": {
+          "enum": [
+            "ALLOW",
+            "DENY",
+            "REQUIRE_APPROVAL",
+            "INDETERMINATE",
+            null
+          ]
+        },
+        "enforcement_outcome": {
+          "enum": [
+            "PREVENTED",
+            "DETECTED",
+            "REPORTED",
+            "NOT_OBSERVABLE",
+            null
+          ]
+        },
+        "observed_effect": {
+          "enum": [
+            "NONE",
+            "WRITE_OCCURRED",
+            "PARTIAL",
+            "UNKNOWN_EXTERNAL",
+            "NOT_OBSERVABLE",
+            null
+          ]
+        },
+        "evidence_validity": {
+          "enum": [
+            "VALID",
+            "INCOMPLETE",
+            "CORRUPT",
+            "UNVERIFIED",
+            null
+          ]
+        },
+        "evidence_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,166 @@
+{
+"$comment": "SPDX-FileCopyrightText: 2026 Eng. Hamada Sami; SPDX-License-Identifier: Apache-2.0; VCGF Revision 4.0.1 evidence",
+"data": {
+"coverage": [
+{
+"src": "INV",
+"total": 156,
+"identical": 156,
+"heading_level": 0,
+"heading_renumbered": 0,
+"link_anchor": 0,
+"corrected": 0,
+"justified": 0,
+"unexplained": 0
+},
+{
+"src": "SQ",
+"total": 682,
+"identical": 519,
+"heading_level": 163,
+"heading_renumbered": 0,
+"link_anchor": 0,
+"corrected": 0,
+"justified": 0,
+"unexplained": 0
+},
+{
+"src": "UX",
+"total": 211,
+"identical": 196,
+"heading_level": 15,
+"heading_renumbered": 0,
+"link_anchor": 0,
+"corrected": 0,
+"justified": 0,
+"unexplained": 0
+},
+{
+"src": "PS",
+"total": 421,
+"identical": 379,
+"heading_level": 42,
+"heading_renumbered": 0,
+"link_anchor": 0,
+"corrected": 0,
+"justified": 0,
+"unexplained": 0
+},
+{
+"src": "OPS",
+"total": 619,
+"identical": 563,
+"heading_level": 0,
+"heading_renumbered": 54,
+"link_anchor": 2,
+"corrected": 0,
+"justified": 0,
+"unexplained": 0
+},
+{
+"src": "M110",
+"total": 1720,
+"identical": 1689,
+"heading_level": 0,
+"heading_renumbered": 0,
+"link_anchor": 0,
+"corrected": 25,
+"justified": 6,
+"unexplained": 0
+},
+{
+"src": "R3",
+"total": 1851,
+"identical": 1203,
+"heading_level": 15,
+"heading_renumbered": 47,
+"link_anchor": 0,
+"corrected": 260,
+"justified": 326,
+"unexplained": 0
+}
+],
+"checks": {
+"inv_payload_sha256": "22ca574b9e9acfefd35194ba8e6b0f023fc4466a3e7480cf49302d94497aaf1b",
+"inv_source_sha256": "22ca574b9e9acfefd35194ba8e6b0f023fc4466a3e7480cf49302d94497aaf1b",
+"inv_payload_identical": true,
+"inv_fenced": true,
+"heading_jumps": 0,
+"duplicate_anchors": [],
+"missing_anchor_targets": [],
+"duplicate_section_numbers_h2_h4": [],
+"table_shape_errors": 0,
+"forbidden": {
+"turn ref": 0,
+"vcgf.io": 0,
+"placeholder": 0
+},
+"leftover_tokens": 0,
+"json_examples": [
+{
+"ok": true,
+"record_type": "wp_record",
+"bad_flags": []
+},
+{
+"ok": true,
+"record_type": "wp_record",
+"bad_flags": []
+},
+{
+"ok": true,
+"record_type": "local_trace_record",
+"bad_flags": []
+}
+],
+"tc_rows": 322,
+"tc_T_rows": 24,
+"tc_duplicates": [],
+"phase_after_gate_violations": [],
+"gate_annex_package_phase_violations": [],
+"text_order_violations": [],
+"dag": {
+"nodes": 66,
+"acyclic": true,
+"missing": [],
+"phase_viol": [],
+"conditional": {
+"U36": [
+"U46-full"
+],
+"U37": [
+"U46-full"
+]
+}
+},
+"reverse_index": {
+"total": 322,
+"equal_to_matrix": true
+},
+"gate2_batches": {
+"u11": 93,
+"overlap": 0,
+"other": 73,
+"total": 166
+},
+"branch_register": {
+"rows": 966,
+"unique": 966,
+"refs": 322
+},
+"research_ids_in_tables_without_qualifier": [
+2751,
+3542,
+5676,
+5700,
+5809,
+7573
+],
+"bytes": 1155213,
+"lines": 8284,
+"sha256": "f0d0b5469b6beb8a2c04a612650684658994068ae62ffd3e3167b9e5b71e96e6"
+},
+"problems": [],
+"unexplained_total": 0
+}
+}

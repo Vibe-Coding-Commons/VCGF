@@ -1,0 +1,167 @@
+<!--
+VCGF — Vibe Coding Governance Framework
+SPDX-FileCopyrightText: 2026 Eng. Hamada Sami
+SPDX-License-Identifier: Apache-2.0
+Founder & Maintainer: Eng. Hamada Sami
+Email: i@hamada.io
+GitHub: https://github.com/Vibe-Coding-Commons
+Archived annex INV (invoice UX demo): original bytes start on line 12 of this file and are unchanged.
+Verify: tail -n +12 <this file> | sha256sum  ->  22ca574b9e9acfefd35194ba8e6b0f023fc4466a3e7480cf49302d94497aaf1b
+-->
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VCGF · تجربة الفواتير على الجوال والتابلت</title>
+<style>
+:root{--ink:#132d42;--muted:#50667a;--line:#d9e3e9;--teal:#00695e;--mint:#def5ee;--soft:#f3f7f9;--nav:#112c40;font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);background:#f5f8fa;font-size:16px;line-height:1.65}
+*{box-sizing:border-box}body,h1,h2,h3,p,dl,dd{margin:0}body{overflow-wrap:anywhere}a,button,input,select{font:inherit;color:inherit}
+button,select,summary{cursor:pointer;touch-action:manipulation}button,summary{min-block-size:44px}button{background:white;border:1px solid var(--line);border-radius:10px;padding:7px 14px;font-size:.89rem;font-weight:600}button:hover,summary:hover{background:#f0f8f6;color:#075d55}button:disabled{opacity:.48;cursor:default}button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid #bf6504;outline-offset:2px}button[aria-pressed=true],.solid{color:white;background:var(--teal);border-color:var(--teal)}.solid:hover{background:#00564e;color:white}
+bdi,.latin{font-family:system-ui,Arial,sans-serif;font-variant-numeric:tabular-nums}.latin{direction:ltr;display:inline-block}svg{inline-size:19px;block-size:19px;flex:none;vertical-align:middle}
+header{background:var(--nav);color:white}.container{width:min(1460px,94%);margin:auto}.bar,.row,.controls,.seg,.tag,.logo,.cols,.opt,.inrow,.navrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.bar,.row,.navrow{justify-content:space-between}.bar{padding:15px 0}.logo{font:700 1.13rem system-ui;letter-spacing:.03em}.logo svg{color:#67debc;width:29px;height:29px}.logo span{font-size:.76rem;font-weight:520;letter-spacing:.13em;color:#b7cbd6;border-inline-start:1px solid #506879;padding-inline-start:13px}.tag{font-size:.8rem;color:#d1e7e7}.tag:before{content:"";background:#6be0c2;width:8px;height:8px;border-radius:50%}
+main{padding-block:30px}h1{font-size:clamp(1.38rem,2.4vw,2.1rem);line-height:1.48;letter-spacing:-.02em}h2{font-size:1.14rem}h3{font-size:.97rem}p{color:var(--muted);font-size:.94rem}.intro p{margin-block:6px 20px}.controls{justify-content:space-between;gap:14px 18px;margin-block-end:18px;padding:14px 18px;background:white;border-radius:16px;border:1px solid var(--line)}
+.opt{gap:10px;font-size:.87rem;font-weight:650}.seg{gap:3px;background:#eff4f6;padding:3px;border-radius:12px}.seg button{background:transparent;border-color:transparent;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 13px}.seg button[aria-pressed=true]{background:var(--nav);color:white;box-shadow:0 2px 3px #0e2e4520}
+.workspace{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) minmax(285px,318px);align-items:start}.stage{background-color:#e7eff3;background-image:radial-gradient(#c5d6e0 .9px,transparent .9px);background-size:18px 18px;border:1px solid #d5e1e9;border-radius:20px;padding:18px 22px 30px;min-width:0}
+.surfaceLabel{font-size:.83rem;gap:6px;color:#40586b;margin-block-end:15px}.surfaceLabel .latin{font-size:.78rem;font-weight:640;background:#fff;padding:4px 10px;border-radius:10px;border:1px solid #c9d8e2}
+aside{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden}aside>div{padding:20px;border-block-end:1px solid #e3eaf0}aside>div:last-child{border:0}.why{background:#e3f4ef;color:#08584f;padding:19px 20px}.why p{color:#265b56;margin-block-start:6px}.eyebrow{font-size:.77rem;font-weight:700;color:#00695e;margin-block-end:5px}.rule{display:flex;gap:11px;align-items:start}.rule>span{background:#eaf1f6;border-radius:9px;font:650 .82rem/30px system-ui;color:#344e64;min-width:30px;text-align:center}.rule p{font-size:.89rem;margin-block-start:4px}aside .exercise{background:#f9fafb}.exercise p{font-size:.88rem;margin-block-start:6px}
+#device{container:screen / inline-size;width:min(100%,var(--w,390px));margin:auto;border-radius:21px;background:#fff;box-shadow:0 8px 26px #284d6520,0 1px 4px #23425922;outline:1px solid #c3d3df;min-width:0}
+#app{padding:18px;color:#1a354b;min-width:0;font-size:.93rem}.appHead{border-block-end:1px solid #e3ebef;margin-block-end:14px;padding-block-end:13px}.appHead h2{font-size:1.14rem}.appHead>span{font-size:.8rem;color:var(--muted)}.appHead h2 svg{color:#007569;vertical-align:-3px;margin-inline-end:4px}
+.count{font-size:.8rem;background:#ecf2f7;color:#385368;border-radius:8px;padding:4px 9px;font-weight:560}.info{font-size:.83rem;color:var(--muted)}.filters{display:grid;gap:9px;grid-template-columns:minmax(0,1fr) auto;margin-block-end:14px}.filters input,.filters select{height:45px;border:1px solid #a8bbc8;border-radius:10px;background:white;font-size:.92rem;padding:6px 10px;min-width:0;max-width:100%;width:100%}.filters input{grid-column:1/-1}.filters button{padding-inline:12px}
+ul{list-style:none;margin:0;padding:0}.list li+li{border-block-start:1px solid #dfe8ee}.item{width:100%;text-align:start;font-weight:400;display:block;border:1px solid transparent;border-radius:8px;padding:13px 7px}.item:hover,.item[aria-current=true]{background:#edf8f5}.item[aria-current=true]{border-color:#66ad9e}strong{font-weight:700}.item .row{gap:6px}.item .ident,.ident{color:#456177;font-size:.81rem}.company{font-size:.91rem;font-weight:640;margin-block:5px 3px;display:block}.amount{font-weight:710;font-size:1rem}.amount bdi{font-size:1.03em}.status{font-size:.75rem;padding:3px 9px;border-radius:7px;display:inline-flex;align-items:center;gap:6px;font-weight:620;background:#fef1d9;color:#784202}.status.ok{background:#ddf5ea;color:#00624f}.status.late{background:#ffebe8;color:#962e26}.arrow{color:#007767}.navrow{padding-block-start:12px;border-block-start:1px solid var(--line);gap:6px}.navrow button{font-size:.83rem;padding-inline:10px}.navrow span{font-size:.8rem;color:var(--muted)}.empty{text-align:center;padding:30px 0}.empty p{margin-block:8px 14px}
+.twopane{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}.twopane>section:last-child{border-inline-start:1px solid var(--line);padding-inline-start:18px}.hero{padding:17px;background:#edf7f5;border-radius:12px;margin-block:14px}.hero .amount{font-size:1.38rem;color:#05574d;display:block;margin-block:3px}.details h3{font-size:1.08rem;margin-block:12px 4px}.details dl>div{display:flex;flex-wrap:wrap;gap:5px 16px;justify-content:space-between;padding:12px 0;border-block-end:1px solid #e3ebef;font-size:.91rem}dt{color:var(--muted)}dd{font-weight:620}details{margin-block:12px 0}summary{color:var(--teal);font-weight:630;padding-block:10px}details p{font-size:.85rem}table{border-collapse:collapse;width:100%;text-align:start;font-size:.86rem}th,td{text-align:start;padding:11px 7px;border-block-end:1px solid #dde6ec}th{color:#50667a;font-weight:620;background:#f1f6fa}td button{color:#066e61;padding-inline:8px}tbody tr:hover{background:#f4fbf9}
+.compare h3{font-size:.98rem}.compare .balance{padding:13px;background:#e4f5ef;border-radius:10px;color:#06564d;font-size:.9rem;margin-block:14px}
+.crow{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;padding:12px 0;border-block-end:1px solid var(--line)}.crow dt{grid-column:1/-1;font-size:.9rem;font-weight:650;color:var(--ink)}.crow dd{font-size:.94rem}.crow dd small{display:block;font-weight:500;font-size:.75rem;color:#526c7e}.crow dd:last-child{border-inline-start:1px solid var(--line);padding-inline-start:12px}.crow.changed{background:#f5faf9}.crow .amount{font-size:.97rem}.compare .info{margin-block-start:10px}.back{margin-block-end:9px}
+footer{padding:18px 0 35px;font-size:.8rem;color:var(--muted)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.helper{margin-block:9px;font-size:.8rem;color:var(--muted)}
+@container screen (min-width: 625px){#app{padding:22px}.filters{grid-template-columns:minmax(0,1fr) 150px auto}.filters input{grid-column:auto}.crow{grid-template-columns:1fr 1fr 1fr;padding:14px 10px}.crow dt{grid-column:auto}}
+@container screen (max-width: 335px){#app{padding:12px}.crow{grid-template-columns:1fr}.crow dd:last-child{border:0;padding:0}.crow dd{display:flex;flex-wrap:wrap;gap:3px 10px;justify-content:space-between;align-items:center}.filters{grid-template-columns:1fr}.amount{font-size:.94rem}}
+@media(max-width:1180px){.opt{display:grid;gap:5px}.seg button{padding-inline:11px}}
+@media(max-width:1020px){.workspace{grid-template-columns:1fr}.controls{justify-content:flex-start}aside{display:grid;grid-template-columns:1fr 1fr}aside .why{grid-column:1/-1}.container{width:95%}}
+@media(max-width:720px){.container{width:94%}.controls,.opt{display:grid;grid-template-columns:1fr;width:100%;padding:0}.controls{padding:12px}.seg{display:flex}.seg button{flex:1;padding:6px;font-size:.83rem}.stage{padding:12px 10px 20px}aside{display:block}main{padding-block:19px}.bar{gap:6px}.tag{font-size:.72rem}.logo span{font-size:.7rem}.logo{font-size:1rem}.intro p{font-size:.87rem}.surfaceLabel{font-size:.78rem}.seg button svg{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="container bar"><div class="logo" dir="ltr"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 5h7l7 14L23 5h7L16 31Z" fill="currentColor"/><path d="M12 5h8l-4 8Z" fill="#fff"/></svg>VCGF <span>SMART UI</span></div><div class="tag">معاينة تفاعلية ببيانات تجريبية</div></div></header>
+<main class="container">
+<div class="intro"><h1>كيف تتغيّر شاشة الفواتير مع المهمة؟</h1><p>جرّب البحث عن فاتورة، ثم قارن قيمتين. غيّر مساحة العرض لتشاهد متى تظهر التفاصيل بجوار القائمة ومتى تنفتح في صفحة مستقلة.</p></div>
+<div class="controls">
+<div class="opt">المهمة<div class="seg" role="group" aria-label="المهمة"><button data-mode="browse" aria-pressed="true">استعراض الفواتير</button><button data-mode="compare" aria-pressed="false">مقارنة فاتورتين</button></div></div>
+<div class="opt" id="volume">حجم المصدر<div class="seg" role="group" aria-label="حجم المصدر"><button data-vol="3" aria-pressed="false">٣ فواتير</button><button data-vol="50000" aria-pressed="true">٥٠ ألف فاتورة</button></div></div>
+<div class="opt">مساحة العرض<div class="seg" role="group" aria-label="مساحة العرض المستهدفة"><button data-size="390" aria-pressed="true">جوال</button><button data-size="740" aria-pressed="false">تابلت</button><button data-size="1050" aria-pressed="false">كمبيوتر</button></div></div>
+</div>
+<div class="workspace">
+<div class="stage">
+<div class="row surfaceLabel"><strong id="viewLabel"></strong><span id="dim" class="latin"></span></div>
+<div id="device"><div id="app"></div></div>
+</div>
+<aside aria-label="أسباب الاختيار" id="notes"></aside>
+</div>
+<div id="live" aria-live="polite" class="sr"></div>
+<footer>مثال توضيحي لمقترح القسم 10.5 من VCGF. الأسماء والمبالغ افتراضية. تولّد الصفحة سجلات محلية عند الحاجة لمحاكاة التصفح، من دون خادم أو بيانات عملاء. العرض الفعلي محدود بمساحة المتصفح. نقاط الانتقال تخص هذا المثال.</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), app=$('app'), device=$('device'), notes=$('notes');
+let total=50000, mode='browse', target=390, layout='', page=0, opened=null, query='', state='', rows=[], count=0, draftQ="", draftSt="", extra=false;
+const limit=5, vendors=['شركة أفق للمقاولات','شركة أفق للمقاولات','مؤسسة روافد للتوريد','مصنع رمال للمعادن','شركة المسار للنقل','مكتب بُعد للاستشارات الهندسية','شركة الساحات للتشغيل والصيانة'];
+const states=['متأخرة','مستحقة','مدفوعة'], fmt=n=>n.toLocaleString('en-US'), cash=n=>'<span class="amount"><bdi dir="ltr">'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'</bdi> ر.س</span>';
+const icon='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2V3Zm4 5h6m-6 4h6"/></svg>';
+function invoice(i){
+ const net=i===0?12000:i===1?12500:i===2?3800:((i*743)%3220+15)*10;
+ const due=[8,28,17,12,29,7][i%6];
+ return {i,id:'INV-'+(1024+i),name:vendors[i%vendors.length],st:i%3,date:String(due).padStart(2,'0')+' ديسمبر 2026',net,tax:Math.round(net*15)/100,sum:Math.round(net*115)/100,project:i<=1?'تجهيز المقر الرئيسي':['صيانة الفروع','توسعة المستودع','توريد المعدات'][i%3]};
+}
+const ref=r=>'<bdi class="ident" dir="ltr">'+r.id+'</bdi>',badge=r=>'<span class="status '+['late','','ok'][r.st]+'">'+states[r.st]+'</span>';
+const digit=s=>s.replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[إأآ]/g,'ا').toLowerCase();
+function getRows(){
+ rows=[];count=0;
+ const q=digit(query);
+ const exact=q.match(/^(?:inv-)?([0-9]{4,})$/);
+ if(exact){const i=Number(exact[1])-1024;if(i>=0&&i<total&&(state===''||Number(state)===i%3)){count=1;rows.push(invoice(i))}return;}
+ if(!q&&!state){count=total;for(let i=page*limit;i<Math.min(total,(page+1)*limit);i++)rows.push(invoice(i));return}
+ for(let i=0;i<total;i++){
+ if(state!==''&&+state!==i%3)continue;
+ if(q&&!('inv-'+(1024+i)).includes(q)&&!digit(vendors[i%vendors.length]).includes(q))continue;
+ if(count>=page*limit&&rows.length<limit)rows.push(invoice(i));count++;
+ }
+}
+function bar(txt,tail){return '<div class="row appHead"><h2 tabindex="-1" id="heading">'+icon+' '+txt+'</h2>'+tail+'</div>'}
+function filters(){
+ if(total===3)return '';
+ return '<form class="filters" id="filters" role="search"><label for="q" class="sr">رقم الفاتورة أو اسم المورد</label><input id="q" maxlength="100" placeholder="رقم الفاتورة أو اسم المورد" type="search"><label for="st" class="sr">حالة الفاتورة</label><select id="st"><option value="">كل الحالات</option>'+states.map((s,i)=>'<option value="'+i+'">'+s+'</option>').join('')+'</select><button class="solid">بحث</button></form>'+(query||state?'<div class="row helper"><span>نتائج مفلترة</span><button data-clear>مسح الفلاتر</button></div>':'')
+}
+function pager(){return count>limit?'<div class="navrow"><button data-step="-1" '+(!page?'disabled':'')+'>السابق</button><span>صفحة <bdi dir="ltr">'+fmt(page+1)+' / '+fmt(Math.ceil(count/limit))+'</bdi></span><button data-step="1" '+((page+1)*limit>=count?'disabled':'')+'>التالي</button></div>':''}
+function list(sel){
+ if(layout==='wide')return '<table><caption class="sr">قائمة الفواتير بالريال السعودي</caption><thead><tr><th>الفاتورة</th><th>المورد</th><th>الاستحقاق</th><th>المبلغ</th><th>الحالة</th></tr></thead><tbody>'+rows.map(r=>'<tr><td><button data-id="'+r.i+'" aria-label="فتح الفاتورة '+r.id+'">'+ref(r)+'</button></td><td>'+r.name+'</td><td>'+r.date+'</td><td>'+cash(r.sum)+'</td><td>'+badge(r)+'</td></tr>').join('')+'</tbody></table>'+pager();
+ return '<ul class="list">'+rows.map(r=>'<li><button data-id="'+r.i+'" class="item" '+(sel===r.i?'aria-current="true"':'')+'><span class="row">'+ref(r)+badge(r)+'</span><strong class="company">'+r.name+'</strong><span class="row"><span class="ident"><span class="sr">الاستحقاق </span>'+r.date+'</span>'+cash(r.sum)+'<span class="arrow" aria-hidden="true">←</span></span></button></li>').join('')+'</ul>'+pager()
+}
+function detail(r,solo){
+ return '<section class="details">'+(solo?'<button class="back" data-back>→ العودة للنتائج</button>':'')+'<div class="row">'+ref(r)+badge(r)+'</div><h3 id="record" tabindex="-1">'+r.name+'</h3><div class="hero"><span class="info">إجمالي الفاتورة</span>'+cash(r.sum)+'<span class="info">الاستحقاق في '+r.date+'</span></div><dl><div><dt>المشروع</dt><dd>'+r.project+'</dd></div><div><dt>قبل الضريبة</dt><dd>'+cash(r.net)+'</dd></div><div><dt>الضريبة</dt><dd>'+cash(r.tax)+'</dd></div></dl><details id="more" '+(extra?'open':'')+'><summary>بيانات إضافية</summary><p>مرجع أمر الشراء <bdi dir="ltr">PO-'+(3401+r.i)+'</bdi></p><p>فرع '+(r.i%2===0?'الرياض':'جدة')+'</p></details></section>'
+}
+function compare(){
+ const a=invoice(0),b=invoice(1);
+ const pair=(label,fn,changed=false)=>'<div class="crow '+(changed?'changed':'')+'"><dt>'+label+'</dt>'+[a,b].map(r=>'<dd><small>'+ref(r)+'</small>'+fn(r)+'</dd>').join('')+'</div>';
+ return bar('مقارنة فاتورتين','<span class="count">ريال سعودي</span>')+'<section class="compare"><h3>'+a.name+'</h3><p class="info">نفس المورد والمشروع، مع اختلاف القيمة والموعد.</p><div class="balance">تزيد قيمة <bdi dir="ltr">'+b.id+'</bdi> بمقدار '+cash(b.sum-a.sum)+'</div><dl>'+pair('الإجمالي',r=>cash(r.sum),true)+pair('قبل الضريبة',r=>cash(r.net))+pair('الضريبة',r=>cash(r.tax))+pair('تاريخ الاستحقاق',r=>r.date)+pair('الحالة',badge)+'</dl></section>'
+}
+function reason(){
+ const small=total===3,cmp=mode==='compare',tight=layout==='narrow',split=layout==='split';
+ let title=cmp?'المقارنة تحتاج القيم معًا':small?'ثلاث فواتير تكفيها قائمة بسيطة':'البحث يسبق قراءة التفاصيل';
+ let text=cmp?'يرى المحاسب المبلغين تحت البند نفسه، ورقم الفاتورة مع كل قيمة. يمكنه معرفة الفرق دون التنقّل بين سجلين.':small?'المجموعة كاملة، ويمكن تمييز كل فاتورة مباشرة. اختفت أدوات البحث والتصفية والتنقل بين الصفحات.':'يبدأ المستخدم برقم الفاتورة أو المورد والحالة. تُعرض دفعة محدودة ويظل إجمالي النتائج واضحًا.';
+ let on=cmp?'تظهر القيم المتناظرة مع العملة والفروق. تتراص القيم عند ضيق المساحة الشديد مع بقاء الرقم ملازمًا لكل قيمة.':tight?'تُفتح التفاصيل وحدها. عند العودة يبقى البحث ورقم الصفحة والتركيز على الفاتورة.':split?'تُعرض القائمة والتفاصيل معًا. عند تضييق النافذة يظل السجل المفتوح أمام المستخدم.':'تسمح المساحة بمحاذاة الأعمدة في جدول. يفتح رقم الفاتورة تفاصيل السجل، ثم تظهر النتائج بالترتيب نفسه عند الرجوع.';
+ let tryit=cmp?'ارجع إلى الاستعراض. ستجد البحث السابق محفوظًا، لأن المقارنة هنا مثال ثابت بين أول فاتورتين.':small?'غيّر حجم المصدر إلى ٥٠ ألفًا ولاحظ ظهور أدوات البحث. ثم بدّل المهمة إلى المقارنة.':'ابحث عن 1025 أو «أفق»، وافتح الفاتورة. بدّل بين الجوال والتابلت ثم عُد إلى النتائج.';
+ let rule=(num,h,p)=>'<div class="rule"><span>'+num+'</span><section><h3>'+h+'</h3><p>'+p+'</p></section></div>';
+ notes.innerHTML='<div class="why"><div class="eyebrow">سبب الاختيار</div><h2>'+title+'</h2><p>'+text+'</p></div>'+rule('01','تنظيم المساحة',on)+rule('02','المعلومات الأساسية',cmp?'الفاتورتان بالعملة نفسها. يظهر فرق الإجمالي قبل تفصيل الضريبة وموعد السداد.':'تظهر هوية المورد ورقم الفاتورة والمبلغ والعملة والحالة وتاريخ الاستحقاق. ينتقل مرجع أمر الشراء إلى البيانات الإضافية.')+'<div class="exercise"><h3>جرّب بنفسك</h3><p>'+tryit+'</p></div>'
+}
+function updateSize(){
+ const w=Math.round(device.getBoundingClientRect().width);
+ const l=w>=790?'wide':w>=625?'split':'narrow';
+ $('dim').textContent=w+' CSS px';
+ $('viewLabel').textContent=(mode==='compare'?'قيم متناظرة':l==='narrow'?(opened===null?'قائمة مختصرة':'تفاصيل الفاتورة'):l==='split'?'قائمة وتفاصيل':'جدول تشغيلي')+(w+1<target?' · المساحة المتاحة أضيق':'');
+ return l
+}
+function render(focus){
+ layout=updateSize();
+ document.querySelectorAll('[data-mode],[data-vol],[data-size]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode||+b.dataset.vol===total||+b.dataset.size===target)));
+ $('volume').style.display=mode==='compare'?'none':'';
+ if(mode==='compare')app.innerHTML=compare();
+ else{
+ getRows();
+ if(opened!==null&&!rows.some(r=>r.i===opened))opened=null;
+ let html=bar('الفواتير','<span class="count">'+(count===total?'عدد الفواتير ':'نتائج البحث ')+'<bdi>'+fmt(count)+'</bdi></span>')+filters();
+ if(!rows.length)html+='<div class="empty"><h3>لا توجد فواتير مطابقة</h3><p>جرّب رقمًا آخر أو غيّر حالة الفاتورة.</p><button data-clear>عرض جميع الفواتير</button></div>';
+ else if(layout==='split'){
+ const curr=opened??rows[0].i;
+ html+='<div class="twopane"><section aria-label="نتائج البحث">'+list(curr)+'</section>'+detail(invoice(curr),false)+'</div>';
+ }else{
+ html+=list(null);
+ if(opened!==null)html=detail(invoice(opened),true);
+ }
+ app.innerHTML=html;
+ if($('q')){$('q').value=draftQ;$('st').value=draftSt}
+ if($('more'))$('more').ontoggle=e=>{if(e.target===$('more'))extra=e.target.open};
+ }
+ reason();
+ if(focus){const next=app.querySelector(focus);if(next)next.focus()}
+}
+app.addEventListener('input',e=>{if(e.target.id==='q')draftQ=e.target.value;if(e.target.id==='st')draftSt=e.target.value});
+function reset(){draftQ='';draftSt='';page=0;opened=null;extra=false;query='';state=''}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const d=b.dataset;
+ if(d.size){target=+d.size;device.style.setProperty('--w',target+'px');render()}
+ else if(d.mode){mode=d.mode;render()}
+ else if(d.vol){if(total!==+d.vol){total=+d.vol;reset();render()}}
+ else if(d.id!=null){opened=+d.id;extra=false;render(layout==='split'?'[data-id="'+opened+'"]':'#record');$('live').textContent='تفاصيل الفاتورة '+invoice(opened).id;return}
+ else if(d.back!=null){let old=opened;opened=null;extra=false;render('[data-id="'+old+'"]');return}
+ else if(d.step){page+=+d.step;opened=null;extra=false;render('#heading');$('live').textContent='الصفحة '+(page+1);return}
+ else if(d.clear!=null){reset();render('#q');$('live').textContent='جميع الفواتير';return}
+ else return;
+ $('live').textContent=$('viewLabel').textContent+'، '+$('dim').textContent;
+});
+app.addEventListener('submit',e=>{
+ e.preventDefault();query=draftQ=$('q').value.trim();state=draftSt=$('st').value;page=0;opened=null;extra=false;render('#heading');$('live').textContent='عدد النتائج '+fmt(count);
+});
+render();
+new ResizeObserver(()=>{if(updateSize()!==layout){let current=document.activeElement;let sel=current.id&&app.contains(current)?'#'+current.id:current.dataset.id?'[data-id="'+current.dataset.id+'"]':null;render(sel)}}).observe(device);
+</script>
+</body></html>

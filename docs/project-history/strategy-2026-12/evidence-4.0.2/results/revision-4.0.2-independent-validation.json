@@ -1,0 +1,319 @@
+{
+  "$comment": "SPDX-FileCopyrightText: 2026 Eng. Hamada Sami; SPDX-License-Identifier: Apache-2.0",
+  "as_of": "2026-12-25T23:59:59.999999+00:00",
+  "checks": {
+    "batches": {
+      "errors": 0,
+      "mandatory": true,
+      "measured": {
+        "lanes": 7,
+        "references": 166
+      },
+      "note": null,
+      "status": "PASS"
+    },
+    "branch_register": {
+      "errors": 0,
+      "mandatory": true,
+      "measured": {
+        "applicability_decided": 0,
+        "designed": 0,
+        "named": 966,
+        "not_applicable": 0,
+        "passed": 0,
+        "run": 0
+      },
+      "note": null,
+      "status": "PASS"
+    },
+    "branch_template": {
+      "errors": 0,
+      "mandatory": true,
+      "measured": {
+        "named": 966
+      },
+      "note": null,
+      "status": "PASS"
+    },
+    "decisions": {
+      "errors": 0,
+      "mandatory": true,
+      "measured": {
+        "external_decisions": 0,
+        "table_decisions": 3
+      },
+      "note": null,
+      "status": "PASS"
+    },
+    "file_links": {
+      "errors": 0,
+      "mandatory": true,
+      "measured": {
+        "links": 81
+      },
+      "note": null,
+      "status": "PASS"
+    },
+    "gates": {
+      "errors": 0,
+      "mandatory": true,
+      "measured": {
+        "gates": 8
+      },
+      "note": null,
+      "status": "PASS"
+    },
+    "history": {
+      "errors": 0,
+      "mandatory": false,
+      "measured": {},
+      "note": null,
+      "status": "NOT_REQUESTED"
+    },
+    "inputs": {
+      "errors": 0,
+      "mandatory": true,
+      "measured": {},
+      "note": null,
+      "status": "PASS"
+    },
+    "invoice": {
+      "errors": 0,
+      "mandatory": true,
+      "measured": {
+        "payload_lines": 156
+      },
+      "note": null,
+      "status": "PASS"
+    },
+    "journeys": {
+      "errors": 0,
+      "mandatory": true,
+      "measured": {
+        "otp": 17,
+        "t": 24,
+        "t_rule_edges": 184,
+        "x": 10
+      },
+      "note": null,
+      "status": "PASS"
+    },
+    "json_contracts": {
+      "errors": 0,
+      "mandatory": true,
+      "measured": {
+        "examples": {
+          "local_trace_record": 1,
+          "wp_record": 2
+        },
+        "external": 0,
+        "schema_version": "2.0.0"
+      },
+      "note": null,
+      "status": "PASS"
+    },
+    "matrix": {
+      "errors": 0,
+      "mandatory": true,
+      "measured": {
+        "packages": 28,
+        "references": 322
+      },
+      "note": null,
+      "status": "PASS"
+    },
+    "packages": {
+      "errors": 0,
+      "mandatory": true,
+      "measured": {
+        "dependencies": 142,
+        "packages": 66,
+        "research": 5
+      },
+      "note": null,
+      "status": "PASS"
+    },
+    "preservation": {
+      "errors": 0,
+      "mandatory": true,
+      "measured": {
+        "added": 408,
+        "base_lines": 8284,
+        "compatibility": 4,
+        "declared_drops": {
+          "K01": [
+            "4.0.1"
+          ],
+          "K02": [],
+          "K03": [],
+          "K04": [],
+          "K05": [],
+          "K06": [],
+          "K07": [
+            "4.0.1"
+          ],
+          "K08": [],
+          "K09": [],
+          "K10": [
+            "4.0.1"
+          ],
+          "K11": [],
+          "K12": [],
+          "K13": [],
+          "K14": [],
+          "K15": [],
+          "K16": [
+            "1.0.0"
+          ],
+          "K17": [
+            "4.0.1"
+          ],
+          "K18": [
+            "NOT_STARTED"
+          ],
+          "K19": [],
+          "K20": [
+            "لا"
+          ],
+          "K21": [
+            "NOT_STARTED",
+            "غير"
+          ],
+          "K22": [],
+          "K23": [],
+          "K24": [],
+          "K25": [
+            "4.0.1"
+          ],
+          "K26": [
+            "لم"
+          ],
+          "K27": [],
+          "K28": [],
+          "K29": [],
+          "K30": [],
+          "K31": [
+            "1.0.0"
+          ],
+          "K32": [
+            "4.0.1"
+          ],
+          "K33": [
+            "NOT_STARTED"
+          ],
+          "K34": [
+            "1.0.0"
+          ],
+          "K35": [
+            "4.0.1"
+          ],
+          "K36": []
+        },
+        "document_lines": 8696,
+        "edited": 36,
+        "identical": 8248,
+        "lost": 0
+      },
+      "note": null,
+      "status": "PASS"
+    },
+    "records": {
+      "errors": 0,
+      "mandatory": false,
+      "measured": {},
+      "note": null,
+      "status": "NOT_REQUESTED"
+    },
+    "reverse_index": {
+      "errors": 0,
+      "mandatory": true,
+      "measured": {
+        "packages": 28,
+        "references": 322
+      },
+      "note": null,
+      "status": "PASS"
+    },
+    "run_log": {
+      "errors": 0,
+      "mandatory": true,
+      "measured": {
+        "passed": 0,
+        "rows": 0,
+        "run": 0
+      },
+      "note": null,
+      "status": "PASS"
+    },
+    "statements": {
+      "errors": 0,
+      "mandatory": true,
+      "measured": {
+        "release_snapshot": false
+      },
+      "note": null,
+      "status": "PASS"
+    },
+    "structure": {
+      "errors": 0,
+      "mandatory": true,
+      "measured": {
+        "anchors": 874,
+        "headings": 561,
+        "tables": 261
+      },
+      "note": null,
+      "status": "PASS"
+    }
+  },
+  "error_codes": [],
+  "error_count": 0,
+  "errors": [],
+  "exit_code": 0,
+  "inputs": {
+    "docs/project-history/strategy-2026-12/annex-invoice-ux-demo.html": {
+      "bytes": 24324,
+      "sha256": "d8cf5bcadee307bab618f8c9a81b297ab46c724d5fbaf152707984d05ef9a352"
+    },
+    "docs/project-history/strategy-2026-12/r401/revision-4.0.1.ar.md.txt": {
+      "bytes": 1155680,
+      "sha256": "433a8cd4678b096082680110730cd909ba9c59b2af0986af14fe8e05f88a3cc1"
+    },
+    "docs/project-history/strategy-2026-12/r401/vcgf-local-branch-register-4.0.1.csv": {
+      "bytes": 90804,
+      "sha256": "08265e272c31d3a9ed2c4b7305f00d39f47098f1358f9ada7d740d1eba3fb881"
+    },
+    "docs/strategy/branch-register/vcgf-branch-run-log.csv": {
+      "bytes": 239,
+      "sha256": "9e5361443c93b27942d7897c4e25aee7f13d86e177584da80776f30a97db151f"
+    },
+    "docs/strategy/branch-register/vcgf-branch-template.csv": {
+      "bytes": 38426,
+      "sha256": "7c338912f721c04e404ef3e6c722e147aa386e6e47e757638e19baa3766f1991"
+    },
+    "docs/strategy/schemas/decision_record.schema.json": {
+      "bytes": 4573,
+      "sha256": "8e15e3266122685ab907818f06d10dddcdf1bf32d8282b3d400fd5ffacf0223e"
+    },
+    "docs/strategy/schemas/local_trace_record.schema.json": {
+      "bytes": 3042,
+      "sha256": "fe9f874bb7bee13dba690d78eb4cdee197099036b6ea1d2c42646a268b99fb75"
+    },
+    "docs/strategy/schemas/wp_record.schema.json": {
+      "bytes": 3917,
+      "sha256": "a51cea8b6ef457e9b6d4d877d7f0aed8c8823ab1bc1008c45ef11138763171d8"
+    },
+    "docs/strategy/vcgf-local-branch-register.csv": {
+      "bytes": 74356,
+      "sha256": "a589f5e13936d8a8351c90f24ede811ef1c852fe2e76efab8a622966619f44f2"
+    },
+    "docs/strategy/vcgf-unified-master-blueprint.ar.md": {
+      "bytes": 1201587,
+      "sha256": "ca69e5e8fa249df2916b898ce38a7e34e638309d9bca0964fca8ead289c1fb91"
+    }
+  },
+  "mode": "strict",
+  "tool": "verify_r402_independent.py",
+  "tool_version": "4.0.2",
+  "verdict": "PASS"
+}
