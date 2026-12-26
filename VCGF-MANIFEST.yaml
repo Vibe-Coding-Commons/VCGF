@@ -9,7 +9,7 @@ framework_name: Vibe Coding Governance Framework
 framework_acronym: VCGF
 framework_version: 1.4.1
 specification_version: 1.0.0
-release_status: release-candidate
+release_status: stable
 release_date: '2026-12-26'
 maintainer: Eng. Hamada Sami
 license: Apache-2.0
