@@ -11,7 +11,7 @@ GitHub: https://github.com/Vibe-Coding-Commons
 
 [English → README.md](README.md)
 
-![Version](https://img.shields.io/badge/version-1.4.0-blue) ![Release candidate](https://img.shields.io/badge/v1.4.0-release_candidate-orange) ![License](https://img.shields.io/badge/license-Apache--2.0-blue)
+![Version](https://img.shields.io/badge/version-1.4.1-blue) ![Release candidate](https://img.shields.io/badge/v1.4.1-release_candidate-orange) ![License](https://img.shields.io/badge/license-Apache--2.0-blue)
 
 **طوّر أسرع بالذكاء الاصطناعي — من غير ما تفقد السيطرة على الأمان والمعمارية والبيانات وجودة الإصدار.**
 
@@ -21,7 +21,7 @@ VCGF هو إطار مفتوح ومحايد تجاه المنصات يجمع **Go
 
 ## ما الجديد في VCGF v1.4.0؟
 
-**حالة المصدر بتاريخ 26 أكتوبر 2026:** دُمجت شفرة v1.4.0 في الفرع `main`، ويشير ملفا `VERSION` و`CITATION.cff` إلى الإصدار 1.4.0، بينما ما زالت حالته في `VCGF-MANIFEST.yaml` هي `release-candidate`. **لم أجد Tag موقّعًا باسم `v1.4.0` أو GitHub Release منشورًا بهذا الاسم.** آخر إصدار ظاهر في صفحة الإصدارات الرسمية هو [v1.3.0](https://github.com/Vibe-Coding-Commons/VCGF/releases/tag/v1.3.0). إتاحة الشفرة للجمهور لا تعني وحدها اكتمال إصدار موقّع أو اعتماد أي مشروع للإنتاج.
+**حالة المصدر بتاريخ 26 ديسمبر 2026:** تعرّف هذه الشفرة نفسها بأنها **v1.4.1، وهي مرشح إصدار**: إصدار تصحيحي فوق v1.4.0 يرفض المفاتيح المكررة في ملفات YAML ويضيّق صلاحية واحدة في CI ([ملاحظات الإصدار](docs/quality/v1.4/release-notes-v1.4.1.ar.md)). لم يُوقَّع ولم يُنشر. آخر إصدار منشور على GitHub هو [v1.4.0](https://github.com/Vibe-Coding-Commons/VCGF/releases/tag/v1.4.0) بتاريخ 27 أكتوبر 2026. إتاحة الشفرة للجمهور لا تعني وحدها اكتمال إصدار موقّع أو اعتماد أي مشروع للإنتاج.
 
 **أهم ما يميز v1.4.0:** انتقل الإطار من توثيق ضوابط التطوير الذكي إلى آليات أكثر دقة لاختيار الضوابط وتفسير انطباقها وإثبات الاختبارات والامتثال، مع تقليل السياق الذي يُحمَّل إلى مساعد البرمجة. يبني هذا الإصدار على مكتبة معايير Smart UI المقدمة في v1.3.0؛ لكنه لا يدّعي توفير مكتبة مكونات واجهة تشغيلية جاهزة أو منح شهادة امتثال تلقائية للتطبيقات.
 

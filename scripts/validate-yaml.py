@@ -6,16 +6,14 @@
 # GitHub: https://github.com/Vibe-Coding-Commons
 
 from pathlib import Path
-import yaml
-from vcgf_lib import ROOT, rel, fail_if, parse_frontmatter, control_files, all_files
+from vcgf_lib import ROOT, rel, fail_if, parse_frontmatter, control_files, all_files, strict_yaml
 
 
 def main():
     errors=[]
     for p in (q for q in all_files() if q.suffix.lower() in {'.yaml','.yml','.cff'}):
         try:
-            with p.open(encoding='utf-8') as f:
-                yaml.safe_load(f)
+            strict_yaml.load_file(p)
         except Exception as e:
             errors.append(f"{rel(p)}: invalid YAML/CFF: {e}")
     for p in control_files():
@@ -34,7 +32,7 @@ def main():
             errors.append(f"{rel(p)}: unterminated GitHub issue template front matter")
             continue
         try:
-            data=yaml.safe_load(text[4:end]) or {}
+            data=strict_yaml.load(text[4:end], f'{rel(p)} (front matter)') or {}
             for key in ('name','about'):
                 if key not in data:
                     errors.append(f"{rel(p)}: missing issue template key {key}")

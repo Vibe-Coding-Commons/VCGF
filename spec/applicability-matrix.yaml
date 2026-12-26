@@ -454,23 +454,3 @@ controls:
     triggers:
       capabilities: [adaptive-ux, ux-accessibility]
     rationale: Responsive strategy and density apply when screens are composed or redesigned.
-  VCGF-UX-001:
-    load_point: route
-    triggers:
-      capabilities: [ux-accessibility, adaptive-ux, public-discovery]
-    rationale: Accessibility conformance applies to every user-facing interface task.
-  VCGF-UX-002:
-    load_point: route
-    triggers:
-      capabilities: [ux-accessibility, adaptive-ux, public-discovery]
-    rationale: Localization and bidirectional text apply to every user-facing interface task in multilingual or RTL products.
-  VCGF-UX-003:
-    load_point: route
-    triggers:
-      capabilities: [ux-accessibility, adaptive-ux, fields]
-    rationale: Interaction-state integrity applies to interactive screens and forms.
-  VCGF-UX-004:
-    load_point: route
-    triggers:
-      capabilities: [adaptive-ux, ux-accessibility]
-    rationale: Responsive strategy and density apply when screens are composed or redesigned.

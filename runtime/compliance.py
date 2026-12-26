@@ -13,10 +13,10 @@ import hashlib
 from datetime import datetime, timezone
 from pathlib import Path
 
-import yaml
 
 from .acceptance import acceptance_index
 from .context import instant
+from . import strict_yaml
 from .contracts import ROOT, validate_contract
 from .loader import confined
 
@@ -36,7 +36,7 @@ def applicable_controls(route_result=None, profile=None, root=ROOT):
     path = Path(root) / 'profiles' / profile / 'profile.yaml'
     if not path.is_file():
         raise ValueError('unknown profile: ' + str(profile))
-    return sorted(yaml.safe_load(path.read_text(encoding='utf-8'))['required_controls']), profile
+    return sorted(strict_yaml.load_file(path)['required_controls']), profile
 
 
 def evaluate_compliance(results_record, artifact_root, controls, expected=None, now=None, root=ROOT):

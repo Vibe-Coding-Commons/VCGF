@@ -16,10 +16,10 @@ import sys
 import tempfile
 from pathlib import Path
 
-import yaml
 from jsonschema import Draft202012Validator
 from referencing import Registry
 
+from . import strict_yaml
 from .acceptance import acceptance_index
 from .context import digest
 from .contracts import FORMATS, ROOT, validate_contract, _offline_only
@@ -93,7 +93,7 @@ def infer_signals(binding, route_result, screen_context):
 
 
 def bindings(root=ROOT):
-    return yaml.safe_load((Path(root) / 'runtime' / 'ui-bindings.yaml').read_text(encoding='utf-8'))
+    return strict_yaml.load_file(Path(root) / 'runtime' / 'ui-bindings.yaml')
 
 
 def governing_controls(binding):

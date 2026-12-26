@@ -11,7 +11,7 @@ GitHub: https://github.com/Vibe-Coding-Commons
 
 [العربية → README.ar.md](README.ar.md)
 
-![Version](https://img.shields.io/badge/version-1.4.0-blue) ![Release candidate](https://img.shields.io/badge/v1.4.0-release_candidate-orange) ![License](https://img.shields.io/badge/license-Apache--2.0-blue)
+![Version](https://img.shields.io/badge/version-1.4.1-blue) ![Release candidate](https://img.shields.io/badge/v1.4.1-release_candidate-orange) ![License](https://img.shields.io/badge/license-Apache--2.0-blue)
 
 **Build faster with AI — without giving up control of security, architecture, data, and release quality.**
 
@@ -21,7 +21,7 @@ VCGF is an open, vendor-neutral governance, security, privacy, and engineering f
 
 ## VCGF v1.4.0 — what's new in the repository
 
-**Source status (26 October 2026):** The v1.4.0 source has been merged into `main`. `VERSION` and `CITATION.cff` identify 1.4.0; the canonical manifest still marks it `release-candidate`. **A signed `v1.4.0` Git tag and a published GitHub Release are not yet present.** The latest published GitHub Release is [v1.3.0](https://github.com/Vibe-Coding-Commons/VCGF/releases/tag/v1.3.0). Public source availability, a signed release, and production acceptance are different milestones.
+**Source status (26 December 2026):** This source identifies itself as **v1.4.1, a release candidate**: a patch over v1.4.0 that rejects duplicate YAML keys and narrows one CI permission ([release notes](docs/quality/v1.4/release-notes-v1.4.1.md)). It is not signed or published. The latest published GitHub Release is [v1.4.0](https://github.com/Vibe-Coding-Commons/VCGF/releases/tag/v1.4.0) (27 October 2026). Public source availability, a signed release, and production acceptance are different milestones.
 
 **The main improvement:** v1.4.0 turns VCGF's standards into a more selective, testable, evidence-aware engineering workflow. It improves *which* controls are loaded, *why* they apply, *how* compliance can be checked, and *how much* context an AI agent needs. It builds on the Smart UI standards introduced in v1.3.0; it does **not** claim to ship a production UI component library or certify any downstream application.
 
