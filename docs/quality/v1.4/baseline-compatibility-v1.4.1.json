@@ -8,10 +8,10 @@
   "owner_approval": {
     "status": "APPROVED",
     "approved_by": "founder",
-    "approved_at": "2026-12-26T04:22:09+03:00",
-    "reference": "Owner message in the working session: «نعم، أعتمد السجل المحدّث باسم founder وادمجه بعد نجاح الفحوص». Identity taken from the session context; not signed in the repository."
+    "approved_at": "2026-12-26T06:12:15+03:00",
+    "reference": "Owner message in the working session: «نعم، غيّرها إلى stable وادمجها بعد نجاح الفحوص», in answer to a question that asked to refresh the record with approval as founder. Identity taken from the session context; not signed in the repository."
   },
-  "notes": "Patch over v1.4.0 for gaps G25 (duplicate YAML keys) and G29 (workflow permission). This record is a cumulative delta over the earlier immutable records and does not rewrite them. No control, profile, schema, contract or routing rule changes. It does not imply publication, signature, independent review or production admission. The two listings enumerate tracked files: adding, removing or renaming a tracked file requires regenerating them and refreshing this record. Addendum (2026-12-26): the README.md, README.ar.md and CHANGELOG.md entries were refreshed before the tag, at the owner's request to describe the release in both languages; the list of files did not change. The first approval, by founder at 2026-12-26T03:35:17+03:00, covered the hashes merged in 4b653c4.",
+  "notes": "Patch over v1.4.0 for gaps G25 (duplicate YAML keys) and G29 (workflow permission). This record is a cumulative delta over the earlier immutable records and does not rewrite them. No control, profile, schema, contract or routing rule changes. It does not imply publication, signature, independent review or production admission. The two listings enumerate tracked files: adding, removing or renaming a tracked file requires regenerating them and refreshing this record. Addendum (2026-12-26): the README.md, README.ar.md and CHANGELOG.md entries were refreshed before the tag, at the owner's request to describe the release in both languages; the list of files did not change. The first approval, by founder at 2026-12-26T03:35:17+03:00, covered the hashes merged in 4b653c4. Second addendum (2026-12-26): the VCGF-MANIFEST.yaml entry was refreshed for release_status stable, at the owner's decision; the second approval, by founder at 2026-12-26T04:22:09+03:00, covered the hashes merged in 9dc5971.",
   "allowed_original_file_changes": {
     "CHANGELOG.md": {
       "sha256_lf": "8eecf6612f90add33e26921fb25d7335e88eb46e0497d2884b511090cff31661",
@@ -38,8 +38,8 @@
       "reason": "Regenerated with the repository generators for the 1.4.1 version column and the added files; path listing only, no original file added, removed or renamed."
     },
     "VCGF-MANIFEST.yaml": {
-      "sha256_lf": "4201d494bed707f1f1f6855a01f449cd5b640bd3c5b86c8ecf404819925ee4ea",
-      "reason": "framework_version 1.4.1 and candidate date; release_status stays release-candidate."
+      "sha256_lf": "cd5e576d90c390e705571ee41af25f2cc9a11d8fc7544358d8d81eb29bc58168",
+      "reason": "framework_version 1.4.1, release date and release_status stable, so that the signed source does not call itself a candidate."
     },
     "VERSION": {
       "sha256_lf": "7d072b48526b023950e4c48db01e8c273554a6401119f5691e7589ba9bc65d9d",
