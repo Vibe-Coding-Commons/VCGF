@@ -1,0 +1,10 @@
+register_mode=migrate
+a589f5e13936d8a8351c90f24ede811ef1c852fe2e76efab8a622966619f44f2  docs/strategy/vcgf-local-branch-register.csv
+f39fae0ac9f36f91b00b546bf5aec3b0eebebecdb81bf5fd2cd5685bd888ea18  docs/strategy/vcgf-unified-master-blueprint.ar.md
+03260fcae2298b0f0dd4114cd433c5f6660d76811374f43f7e66af4498bdf382  docs/strategy/branch-register/MIGRATION-4.0.2.md
+9e5361443c93b27942d7897c4e25aee7f13d86e177584da80776f30a97db151f  docs/strategy/branch-register/vcgf-branch-run-log.csv
+7c338912f721c04e404ef3e6c722e147aa386e6e47e757638e19baa3766f1991  docs/strategy/branch-register/vcgf-branch-template.csv
+8e15e3266122685ab907818f06d10dddcdf1bf32d8282b3d400fd5ffacf0223e  docs/strategy/schemas/decision_record.schema.json
+fe9f874bb7bee13dba690d78eb4cdee197099036b6ea1d2c42646a268b99fb75  docs/strategy/schemas/local_trace_record.schema.json
+a51cea8b6ef457e9b6d4d877d7f0aed8c8823ab1bc1008c45ef11138763171d8  docs/strategy/schemas/wp_record.schema.json
+

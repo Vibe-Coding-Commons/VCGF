@@ -1,0 +1,51 @@
+{
+ "$comment": "SPDX-FileCopyrightText: 2026 Eng. Hamada Sami; SPDX-License-Identifier: Apache-2.0",
+ "what": "نموذج الفواتير (الحمولة الأصلية 22ca574b…7aaf1b) في متصفح Chromium فعلي من خادم محلي مؤقت، ببيانات النموذج الاصطناعية",
+ "date": "2026-12-25",
+ "console_errors": 0,
+ "results": [
+  {
+   "case": "INV-01",
+   "observed": "3 فواتير: بلا مرشحات. 50 ألفًا: بحث وتصفح والعدد 50,000",
+   "matches_document": true
+  },
+  {
+   "case": "INV-02",
+   "observed": "INV-1024 و١٠٢٤ يعيدان الفاتورة نفسها، وبقي البحث محفوظًا بعد فتح التفاصيل والعودة",
+   "matches_document": true
+  },
+  {
+   "case": "INV-04",
+   "observed": "المقارنة تعرض 13,800 و14,375 والفرق 575",
+   "matches_document": true
+  },
+  {
+   "case": "INV-05",
+   "observed": "رقم خارج العينة: صفر نتائج وحالة فارغة، والمسح يعيد 50,000",
+   "matches_document": true
+  },
+  {
+   "case": "INV-03/INV-07",
+   "observed": "JavaScript: 624.4 ضيق، و624.6 و625 منقسم، و789.4 منقسم، و789.6 و790 جدول. حد CSS هو 625 تمامًا، فيختلفان بين 624.5 و625",
+   "matches_document": true,
+   "note": "فرق موثق في النموذج، لم يُصلح لأن النموذج محفوظ بايتيًا"
+  },
+  {
+   "case": "INV-08",
+   "observed": "۱۰۲۴ (أرقام فارسية) يعيد صفرًا",
+   "matches_document": true,
+   "note": "قيد معلن في 10.9"
+  },
+  {
+   "case": "INV-09",
+   "observed": "01024 يطابق INV-1024",
+   "matches_document": true,
+   "note": "قيد معلن في 10.9"
+  }
+ ],
+ "not_covered": [
+  "INV-06: يحتاج تطبيقًا مرجعيًا بنسختين",
+  "قارئ الشاشة والأجهزة الحقيقية"
+ ],
+ "scope": "تشغيل للمثال المحفوظ وحده. لا يُحتسب تشغيلًا لأي فرع من الفروع الـ966"
+}

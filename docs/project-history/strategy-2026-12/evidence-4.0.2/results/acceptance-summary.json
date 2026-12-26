@@ -1,0 +1,30 @@
+{
+ "$comment": "SPDX-FileCopyrightText: 2026 Eng. Hamada Sami; SPDX-License-Identifier: Apache-2.0",
+ "environment": "Python 3.14.7; Windows 11",
+ "validator_sha256": "b054e07e28cd9cb6ed0bd724f707849cf028723be29a51866b019c7da72de201",
+ "total": 116,
+ "pass": 116,
+ "fail": 0,
+ "faulty_samples": 92,
+ "faulty_rejected_for_expected_reason": 92,
+ "faulty_passed_undetected": 0,
+ "laundered_samples": 41,
+ "clean_controls": 16,
+ "tool_failure_tests": 8,
+ "first_validator_compared": 69,
+ "first_validator_missed": [
+  "AC-N01-05",
+  "AC-N02-06",
+  "AC-N04-02",
+  "AC-N04-06",
+  "AC-N04-07",
+  "AC-N07-03",
+  "AC-N09-03",
+  "AC-N09-06",
+  "AC-N10-03",
+  "AC-S-01",
+  "AC-S-02",
+  "AC-S-03",
+  "AC-S-05"
+ ]
+}

@@ -211,6 +211,16 @@ VCGF/
 │       ├── vcgf-ux-003-interaction-state-integrity.md
 │       └── vcgf-ux-004-responsive-strategy-and-density.md
 ├── docs
+│   ├── kickoff
+│   │   ├── tools
+│   │   │   ├── apply_to_repo.sh
+│   │   │   └── kickoff402.py
+│   │   ├── .gitattributes
+│   │   ├── backlog-issues.csv
+│   │   ├── decisions-checklist.ar.md
+│   │   ├── gates.csv
+│   │   ├── README.ar.md
+│   │   └── work-packages.csv
 │   ├── platform-guides
 │   │   ├── bolt.md
 │   │   ├── claude.md
@@ -221,6 +231,155 @@ VCGF/
 │   │   ├── replit.md
 │   │   └── v0.md
 │   ├── project-history
+│   │   ├── strategy-2026-12
+│   │   │   ├── evidence-4.0.1
+│   │   │   │   ├── logs
+│   │   │   │   │   ├── annex_block.tsv
+│   │   │   │   │   ├── dropped.tsv
+│   │   │   │   │   ├── emitted.json
+│   │   │   │   │   ├── fix_edit.tsv
+│   │   │   │   │   ├── fix_path.tsv
+│   │   │   │   │   ├── fix_u41_row.tsv
+│   │   │   │   │   ├── fix_u41_table.tsv
+│   │   │   │   │   ├── fix_u42_row.tsv
+│   │   │   │   │   ├── line-provenance.csv
+│   │   │   │   │   ├── line_changed.tsv
+│   │   │   │   │   ├── master_patched.json
+│   │   │   │   │   ├── merges.json
+│   │   │   │   │   ├── numap.json
+│   │   │   │   │   ├── ref.tsv
+│   │   │   │   │   └── secmap.json
+│   │   │   │   ├── tools
+│   │   │   │   │   ├── audit_r401.py
+│   │   │   │   │   ├── auth_blocks.py
+│   │   │   │   │   ├── blocks401.py
+│   │   │   │   │   ├── build_r4.py
+│   │   │   │   │   ├── r3parse.py
+│   │   │   │   │   ├── r401.py
+│   │   │   │   │   ├── r4_auth.py
+│   │   │   │   │   └── r4_verify.py
+│   │   │   │   ├── audit.json
+│   │   │   │   └── README.md
+│   │   │   ├── evidence-4.0.2
+│   │   │   │   ├── independent
+│   │   │   │   │   ├── tests
+│   │   │   │   │   │   └── test_verify_r402_independent.py
+│   │   │   │   │   ├── acceptance_r402.py
+│   │   │   │   │   ├── CONTRACT.md
+│   │   │   │   │   └── verify_r402_independent.py
+│   │   │   │   ├── logs
+│   │   │   │   │   ├── acceptance-logs.jsonl
+│   │   │   │   │   ├── finalize-steps.log
+│   │   │   │   │   ├── invoice-browser-check.json
+│   │   │   │   │   ├── mutation-logs.jsonl
+│   │   │   │   │   ├── r402-edits.json
+│   │   │   │   │   └── r402-linemap.json
+│   │   │   │   ├── results
+│   │   │   │   │   ├── acceptance-summary.json
+│   │   │   │   │   ├── mutation-summary.json
+│   │   │   │   │   ├── revision-4.0.2-acceptance-tests.csv
+│   │   │   │   │   ├── revision-4.0.2-findings-closure.csv
+│   │   │   │   │   ├── revision-4.0.2-independent-validation.json
+│   │   │   │   │   ├── revision-4.0.2-mutation-tests.csv
+│   │   │   │   │   ├── revision-4.0.2-source-traceability.csv
+│   │   │   │   │   ├── revision-4.0.2-validation-results.json
+│   │   │   │   │   └── trace-proofs.json
+│   │   │   │   ├── tools
+│   │   │   │   │   ├── docs
+│   │   │   │   │   │   ├── EVIDENCE-README.md
+│   │   │   │   │   │   └── MIGRATION-4.0.2.md
+│   │   │   │   │   ├── schemas
+│   │   │   │   │   │   ├── decision_record.schema.json
+│   │   │   │   │   │   ├── local_trace_record.schema.json
+│   │   │   │   │   │   └── wp_record.schema.json
+│   │   │   │   │   ├── assemble402.py
+│   │   │   │   │   ├── audit_r401.py
+│   │   │   │   │   ├── auth_blocks.py
+│   │   │   │   │   ├── blocks401.py
+│   │   │   │   │   ├── branch_store.py
+│   │   │   │   │   ├── build402.py
+│   │   │   │   │   ├── build_r4.py
+│   │   │   │   │   ├── closure402.py
+│   │   │   │   │   ├── finalize402.py
+│   │   │   │   │   ├── lint402.py
+│   │   │   │   │   ├── mutate_r402.py
+│   │   │   │   │   ├── prepare_inputs.py
+│   │   │   │   │   ├── r3parse.py
+│   │   │   │   │   ├── r401.py
+│   │   │   │   │   ├── r402.py
+│   │   │   │   │   ├── r402_blocks.py
+│   │   │   │   │   ├── r402_text.py
+│   │   │   │   │   ├── r4_auth.py
+│   │   │   │   │   ├── r4_verify.py
+│   │   │   │   │   ├── trace402.py
+│   │   │   │   │   └── validate_r402.py
+│   │   │   │   └── README.md
+│   │   │   ├── inputs
+│   │   │   │   ├── excerpt-from-previous-message.ar.txt
+│   │   │   │   ├── README.md
+│   │   │   │   ├── revision-4.0-independent-audit-message.ar.txt
+│   │   │   │   ├── revision-4.0.2-brief-long.ar.txt
+│   │   │   │   └── unified-master-blueprint-review-draft.ar.md.txt
+│   │   │   ├── r401
+│   │   │   │   ├── revision-4.0.1-review-notes.ar.md.txt
+│   │   │   │   ├── revision-4.0.1.ar.md.txt
+│   │   │   │   ├── revision-4.0.2-brief.ar.txt
+│   │   │   │   └── vcgf-local-branch-register-4.0.1.csv
+│   │   │   ├── r402-round1
+│   │   │   │   ├── logs
+│   │   │   │   │   ├── build
+│   │   │   │   │   │   ├── r402
+│   │   │   │   │   │   │   ├── r402-edits.json
+│   │   │   │   │   │   │   └── r402-linemap.json
+│   │   │   │   │   │   ├── build-steps.log
+│   │   │   │   │   │   └── build-summary.log
+│   │   │   │   │   ├── mutation
+│   │   │   │   │   │   └── mutation-logs.jsonl
+│   │   │   │   │   └── validation
+│   │   │   │   │       ├── build-c.log
+│   │   │   │   │       ├── build-d.log
+│   │   │   │   │       ├── lint.json
+│   │   │   │   │       ├── lint.log
+│   │   │   │   │       ├── mermaid.log
+│   │   │   │   │       ├── mut.log
+│   │   │   │   │       ├── prep-d.log
+│   │   │   │   │       ├── report.log
+│   │   │   │   │       ├── steps.log
+│   │   │   │   │       ├── strict-norepo.log
+│   │   │   │   │       ├── strict.log
+│   │   │   │   │       ├── trace.log
+│   │   │   │   │       ├── validator-report-mode.json
+│   │   │   │   │       ├── validator-strict-without-repo.json
+│   │   │   │   │       └── validator-strict.json
+│   │   │   │   ├── results
+│   │   │   │   │   ├── mutation-summary.json
+│   │   │   │   │   ├── revision-4.0.2-findings-closure.csv
+│   │   │   │   │   ├── revision-4.0.2-mutation-tests.csv
+│   │   │   │   │   ├── revision-4.0.2-source-traceability.csv
+│   │   │   │   │   ├── revision-4.0.2-validation-results.json
+│   │   │   │   │   └── trace-proofs.json
+│   │   │   │   ├── README.md
+│   │   │   │   ├── revision-4.0.2-round1-audit.ar.md
+│   │   │   │   ├── revision-4.0.2-round1.ar.md.txt
+│   │   │   │   └── tools-round1-to-round2.diff
+│   │   │   ├── .gitattributes
+│   │   │   ├── annex-adaptive-ux.ar.md
+│   │   │   ├── annex-invoice-ux-demo.html
+│   │   │   ├── annex-operations-governance.ar.md
+│   │   │   ├── annex-platform-settings.ar.md
+│   │   │   ├── annex-software-quality.ar.md
+│   │   │   ├── ARCHIVES-OUTSIDE-REPO.md
+│   │   │   ├── master-blueprint-1.1.0.ar.md.txt
+│   │   │   ├── README.md
+│   │   │   ├── revision-2.0.ar.md
+│   │   │   ├── revision-3.0.ar.md
+│   │   │   ├── revision-4.0-audit.ar.md
+│   │   │   ├── revision-4.0.1-audit.ar.md
+│   │   │   ├── revision-4.0.2-audit.ar.md
+│   │   │   ├── revision-4.0.ar.md.txt
+│   │   │   ├── source-a-strategic-report.ar.md
+│   │   │   ├── source-b-technical-report.ar.md
+│   │   │   └── source-c-merged-technical-report.ar.md
 │   │   ├── v1.0.0
 │   │   │   ├── architecture-report.md
 │   │   │   ├── conflict-report.md
@@ -306,6 +465,7 @@ VCGF/
 │   │   │   ├── release-notes-v1.3.1.md
 │   │   │   └── release-validation-local.json
 │   │   └── v1.4
+│   │       ├── baseline-compatibility-v1.4.0-strategy-r4.0.2.json
 │   │       ├── baseline-compatibility-v1.4.json
 │   │       ├── PULL-REQUEST-v1.4.0.md
 │   │       ├── release-checklist-v1.4.0.md
@@ -316,6 +476,18 @@ VCGF/
 │   ├── references
 │   │   ├── owasp-asvs-5-mapping.md
 │   │   └── sources-and-standards.md
+│   ├── strategy
+│   │   ├── branch-register
+│   │   │   ├── MIGRATION-4.0.2.md
+│   │   │   ├── vcgf-branch-run-log.csv
+│   │   │   └── vcgf-branch-template.csv
+│   │   ├── schemas
+│   │   │   ├── decision_record.schema.json
+│   │   │   ├── local_trace_record.schema.json
+│   │   │   └── wp_record.schema.json
+│   │   ├── .gitattributes
+│   │   ├── vcgf-local-branch-register.csv
+│   │   └── vcgf-unified-master-blueprint.ar.md
 │   ├── adapter-model.md
 │   ├── adoption-guide.md
 │   ├── architecture.md

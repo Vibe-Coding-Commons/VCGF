@@ -1,0 +1,234 @@
+{
+  "$comment": "SPDX-FileCopyrightText: 2026 Eng. Hamada Sami; SPDX-License-Identifier: Apache-2.0; VCGF Revision 4.0.2",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Vibe-Coding-Commons/VCGF/blob/main/docs/strategy/schemas/decision_record.schema.json",
+  "title": "VCGF decision and authorization record",
+  "type": "object",
+  "required": [
+    "record_type",
+    "record_schema_version",
+    "decision_id",
+    "decision_type",
+    "verdict",
+    "effect_status",
+    "scope",
+    "authority",
+    "approver_id",
+    "reviewer_id",
+    "decided_at",
+    "effective_from",
+    "expires_at",
+    "revoked_by",
+    "supersedes",
+    "superseded_by",
+    "evidence_refs",
+    "conditions"
+  ],
+  "properties": {
+    "record_type": {
+      "const": "decision_record"
+    },
+    "record_schema_version": {
+      "const": "2.0.0"
+    },
+    "decision_id": {
+      "type": "string",
+      "pattern": "^DEC-\\d{4}-\\d{3}$"
+    },
+    "decision_type": {
+      "enum": [
+        "annex_content_acceptance",
+        "document_adoption",
+        "u49_decision",
+        "phase_acceptance",
+        "release_authorization",
+        "deployment_authorization",
+        "research_promotion",
+        "remediation_approval",
+        "exception_grant"
+      ]
+    },
+    "verdict": {
+      "enum": [
+        "APPROVED",
+        "REJECTED",
+        "DEFERRED"
+      ]
+    },
+    "effect_status": {
+      "enum": [
+        "EFFECTIVE",
+        "PENDING_CONDITIONS",
+        "EXPIRED",
+        "REVOKED",
+        "SUPERSEDED"
+      ]
+    },
+    "scope": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "authority": {
+      "type": "string",
+      "minLength": 1
+    },
+    "approver_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewer_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "decided_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "effective_from": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "format": "date-time"
+        }
+      ]
+    },
+    "revoked_by": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^DEC-\\d{4}-\\d{3}$"
+        }
+      ]
+    },
+    "supersedes": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^DEC-\\d{4}-\\d{3}$"
+        }
+      ]
+    },
+    "superseded_by": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^DEC-\\d{4}-\\d{3}$"
+        }
+      ]
+    },
+    "artifact_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "environment_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "release_authorization_ref": {
+      "type": "string",
+      "pattern": "^DEC-\\d{4}-\\d{3}$"
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "conditions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "decision_type": {
+            "const": "release_authorization"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "artifact_sha256"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "decision_type": {
+            "const": "deployment_authorization"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "environment_id",
+          "release_authorization_ref"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "decision_type": {
+            "const": "exception_grant"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "conditions": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "decision_type": {
+            "enum": [
+              "document_adoption",
+              "phase_acceptance"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "reviewer_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

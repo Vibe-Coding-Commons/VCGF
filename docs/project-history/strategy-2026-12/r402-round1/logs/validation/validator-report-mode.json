@@ -1,0 +1,91 @@
+{
+ "$comment": "SPDX-FileCopyrightText: 2026 Eng. Hamada Sami; SPDX-License-Identifier: Apache-2.0",
+ "tool": "4.0.2-validator-1",
+ "mode": "report",
+ "as_of": "2026-12-25",
+ "inputs": {
+  "docs/strategy/vcgf-unified-master-blueprint.ar.md": "f39fae0ac9f36f91b00b546bf5aec3b0eebebecdb81bf5fd2cd5685bd888ea18",
+  "docs/strategy/vcgf-local-branch-register.csv": "a589f5e13936d8a8351c90f24ede811ef1c852fe2e76efab8a622966619f44f2",
+  "docs/strategy/branch-register/vcgf-branch-template.csv": "7c338912f721c04e404ef3e6c722e147aa386e6e47e757638e19baa3766f1991",
+  "docs/strategy/branch-register/vcgf-branch-run-log.csv": "9e5361443c93b27942d7897c4e25aee7f13d86e177584da80776f30a97db151f",
+  "docs/project-history/strategy-2026-12/r401/revision-4.0.1.ar.md.txt": "433a8cd4678b096082680110730cd909ba9c59b2af0986af14fe8e05f88a3cc1",
+  "docs/strategy/schemas/wp_record.schema.json": "a51cea8b6ef457e9b6d4d877d7f0aed8c8823ab1bc1008c45ef11138763171d8",
+  "docs/strategy/schemas/local_trace_record.schema.json": "fe9f874bb7bee13dba690d78eb4cdee197099036b6ea1d2c42646a268b99fb75",
+  "docs/strategy/schemas/decision_record.schema.json": "8e15e3266122685ab907818f06d10dddcdf1bf32d8282b3d400fd5ffacf0223e"
+ },
+ "checks": {
+  "preservation": {
+   "status": "PASS",
+   "errors": 0
+  },
+  "structure": {
+   "status": "PASS",
+   "errors": 0
+  },
+  "file_links": {
+   "status": "PASS",
+   "errors": 0
+  },
+  "matrix": {
+   "status": "PASS",
+   "errors": 0
+  },
+  "dependencies": {
+   "status": "PASS",
+   "errors": 0
+  },
+  "gates": {
+   "status": "PASS",
+   "errors": 0
+  },
+  "reverse_index": {
+   "status": "PASS",
+   "errors": 0
+  },
+  "batches": {
+   "status": "PASS",
+   "errors": 0
+  },
+  "journeys": {
+   "status": "PASS",
+   "errors": 0
+  },
+  "branch_register": {
+   "status": "PASS",
+   "errors": 0
+  },
+  "decisions": {
+   "status": "PASS",
+   "errors": 0
+  },
+  "json_contracts": {
+   "status": "PASS",
+   "errors": 0
+  },
+  "governance": {
+   "status": "PASS",
+   "errors": 0
+  },
+  "invoice_render": {
+   "status": "PASS",
+   "errors": 0
+  },
+  "invoice_demo": {
+   "status": "PASS",
+   "errors": 0
+  },
+  "counts": {
+   "status": "INFO",
+   "refs": 322,
+   "packages": 66,
+   "research": 5,
+   "doc_lines": 8681
+  }
+ },
+ "error_count": 0,
+ "error_codes": [],
+ "errors": [],
+ "verdict": "PASS",
+ "exit_code": 0,
+ "seconds": 5.53
+}

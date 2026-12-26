@@ -266,10 +266,24 @@ class CompatibilityTests(unittest.TestCase):
         self.assertEqual(v14["review_status"], "PENDING_INDEPENDENT_REVIEW")
         self.assertTrue(v14_files, "v1.4 record must list its changed original files")
 
+        # Documentation-only addition after v1.4.0: strategy Revision 4.0.2. It inherits v1.4, never rewrites
+        # earlier records, may change the two generated listings only, and counts only once the owner approved it.
+        strategy = json.loads((ROOT / "docs/quality/v1.4/baseline-compatibility-v1.4.0-strategy-r4.0.2.json").read_text(encoding="utf-8"))
+        strategy_files = strategy["allowed_original_file_changes"]
+        self.assertEqual(strategy["candidate_version"], "1.4.0")
+        self.assertEqual(strategy["inherits"], "docs/quality/v1.4/baseline-compatibility-v1.4.json")
+        self.assertEqual(strategy["review_status"], "PENDING_INDEPENDENT_REVIEW")
+        self.assertEqual(set(strategy_files), {"FILE-MANIFEST.md", "REPOSITORY-TREE.md"})
+        approval_record = strategy["owner_approval"]
+        self.assertEqual(approval_record["status"], "APPROVED", "the owner has not approved the r4.0.2 compatibility record")
+        for field in ("approved_by", "approved_at", "reference"):
+            self.assertTrue(approval_record[field], f"owner approval needs {field}")
+
         cumulative = dict(v12_files)
         cumulative.update(v13_files)
         cumulative.update(v131_files)
         cumulative.update(v14_files)
+        cumulative.update(strategy_files)
         self.assertTrue(set(cumulative) <= set(snapshot))
         for name, record in cumulative.items():
             self.assertTrue(record["reason"].strip())

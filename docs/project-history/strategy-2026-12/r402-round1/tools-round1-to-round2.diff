@@ -1,0 +1,772 @@
+--- round1/tools/build402.py
++++ round2/tools/build402.py
+@@ -22,8 +22,8 @@
+ 
+ def run(args, work):
+     env = {'PATH': os.environ.get('PATH', '/usr/bin:/bin'), 'R4_WORKDIR': work, 'LC_ALL': 'C.UTF-8',
+-           'PYTHONHASHSEED': '0', 'PYTHONDONTWRITEBYTECODE': '1'}
+-    r = subprocess.run([sys.executable] + args, cwd=work, env=env, capture_output=True, text=True)
++           'PYTHONHASHSEED': '0', 'PYTHONDONTWRITEBYTECODE': '1', 'PYTHONUTF8': '1'}
++    r = subprocess.run([sys.executable] + args, cwd=work, env=env, capture_output=True, text=True, encoding='utf-8')
+     log = os.path.join(work, 'logs', 'build-steps.log')
+     with open(log, 'a', encoding='utf-8') as fh:
+         fh.write(f'$ {" ".join(args)}\n[exit {r.returncode}]\n{r.stdout}{r.stderr}\n')
+@@ -77,7 +77,7 @@
+         for root, _, files in sorted(os.walk(os.path.join(work, 'out'))):
+             for f in sorted(files):
+                 p = os.path.join(root, f)
+-                fh.write(f'{h(p)}  {os.path.relpath(p, os.path.join(work, "out"))}\n')
++                fh.write(f'{h(p)}  {os.path.relpath(p, os.path.join(work, "out")).replace(os.sep, "/")}\n')
+     print(open(os.path.join(work, 'logs', 'build-summary.log'), encoding='utf-8').read())
+ 
+ 
+--- round1/tools/build_r4.py
++++ round2/tools/build_r4.py
+@@ -296,14 +296,14 @@
+ with open(LOGDIR + 'line-provenance.csv', 'w', encoding='utf-8', newline='') as fh:
+     w = _csv.writer(fh); w.writerow(['r4_line', 'provenance', 'text_prefix'])
+     for i, (x, p) in enumerate(zip(final, PROV), 1): w.writerow([i, p, x[:60]])
+-open(OUT, 'w', encoding='utf-8').write(txt)
++open(OUT, 'w', encoding='utf-8', newline='\n').write(txt)
+ r3parse.dumpj(NUMAP, LOGDIR+'numap.json')
+ r3parse.dumpj([re.sub(r'\x03\d+$', '', x) for x in AUTH.B.PATCHED], LOGDIR+'master_patched.json')
+ r3parse.dumpj([[a, b] for m in AUTH.MERGES for a, b in m['parts']], LOGDIR+'merges.json')
+ r3parse.dumpj(SECMAP, LOGDIR+'secmap.json')
+ r3parse.dumpj(sorted(emitted_r3), LOGDIR+'emitted.json')
+ for k, v in LOG.items():
+-    open(LOGDIR+k+'.tsv', 'w', encoding='utf-8').write('\n'.join(v)+'\n')
++    open(LOGDIR+k+'.tsv', 'w', encoding='utf-8', newline='\n').write('\n'.join(v)+'\n')
+ import r401 as _r401
+ # 4.0.2: the generator writes only a regenerable 4.0.1-format base file; manual work data lives in the
+ # work register, which branch_store.py merges and never overwrites (RN-L44).
+--- round1/tools/closure402.py
++++ round2/tools/closure402.py
+@@ -5,12 +5,13 @@
+ """Findings closure table for Revision 4.0.2.
+ 
+ Every non-heading, non-table-header line of the review notes gets a row (RN-Lnn).
+-D01-D30 get a regression row each; new gaps H01-H04 and repository gaps G25-G29
++D01-D30 get a regression row each; new gaps H01-H10 and repository gaps G25-G29
+ are listed too. A status of VERIFIED_FIXED is only kept when every cited test
+-passed in the mutation matrix and the strict validation passed; otherwise it
+-is downgraded to IMPLEMENTED_NOT_VERIFIED.
++passed on the final document; otherwise it is downgraded to
++IMPLEMENTED_NOT_VERIFIED. AC-* tests come from independent/acceptance_r402.py, O* from the
++first suite (defects of the 4.0.1 auditor), other names are checks of the independent validator.
+ 
+-usage: closure402.py REVIEW_NOTES DOC MUTATION_CSV VALIDATION_JSON OUT_CSV
++usage: closure402.py ROOT MUTATION_CSV ACCEPTANCE_CSV VALIDATION_JSON OUT_CSV
+ """
+ import csv, json, re, sys
+ 
+@@ -21,30 +22,30 @@
+  12: ('confirmation', '7', 'VERIFIED_FIXED', 'prepare_inputs.py', '', 'rebuild', ''),
+  13: ('confirmation', '7', 'VERIFIED_FIXED', 'build402.py', '', 'rebuild', ''),
+  14: ('confirmation', '1', 'PARTIALLY_FIXED', '19.3 دون تغيير', '', 'preservation', 'إصلاحات المستودع G25–G29 لم تُنفذ ولم تُختبر'),
+- 15: ('confirmation', '3.3', 'VERIFIED_FIXED', '23.1', 'K06 K09 K29', 'N04-01 N04-02 N04-03 N04-04 N04-05 N04-06 N11-04', ''),
+- 16: ('confirmation', '7', 'VERIFIED_FIXED', '22.18 و22.20 و14.12.2 و14.13', '', 'N03-01 N09-01 N09-02 N09-03 N09-04 N09-05', ''),
++ 15: ('confirmation', '3.3', 'VERIFIED_FIXED', '23.1', 'K06 K09 K29', 'AC-N04-01 AC-N04-02 AC-N04-03 AC-N04-04 AC-N04-05 AC-N04-06 AC-N04-07 AC-N04-08 AC-N04-09 AC-N04-10 AC-N11-13', ''),
++ 16: ('confirmation', '7', 'VERIFIED_FIXED', '22.18 و22.20 و14.12.2 و14.13', '', 'AC-N03-01 AC-N03-02 AC-N09-01 AC-N09-02 AC-N09-03 AC-N09-04 AC-N09-05 AC-N09-06 AC-N09-07 AC-N09-08', ''),
+  17: ('confirmation', '3.7', 'VERIFIED_FIXED', '22.17.1', 'A10', 'branch_register', ''),
+- 18: ('confirmation', '7', 'VERIFIED_FIXED', '10.x سياج النموذج', '', 'N10-01 N10-02 N10-04', 'لم يُشغَّل النموذج في متصفح'),
++ 18: ('confirmation', '7', 'VERIFIED_FIXED', '10.x سياج النموذج', '', 'AC-N10-01 AC-N10-02 AC-N10-03', 'لم يُشغَّل النموذج في متصفح'),
+  20: ('information', '11', 'NO_ACTION_REQUIRED', 'تقرير 4.0.2', '', '', 'استُعملت الأوزان نفسها في تقييم 4.0.2'),
+  24: ('information', '5', 'NO_ACTION_REQUIRED', '', '', '', ''),
+- 28: ('tool_defect', '4/N01', 'VERIFIED_FIXED', 'validate_r402.py', '', 'O01 N01-01 N01-02 N01-03 N01-04 N01-05', ''),
+- 29: ('tool_defect', '4/N02', 'VERIFIED_FIXED', 'validate_r402.py', '', 'O02 N02-01 N02-02 N02-03 N02-04 N02-05', ''),
+- 30: ('tool_defect', '4/N03', 'VERIFIED_FIXED', 'validate_r402.py', '', 'O03 N03-01', ''),
+- 31: ('tool_defect', '4/N04', 'VERIFIED_FIXED', 'validate_r402.py', '', 'O04 N04-01 N04-02 N04-03 N04-04 N04-05 N04-06', ''),
+- 32: ('tool_defect', '4/N05', 'VERIFIED_FIXED', 'validate_r402.py', '', 'O05 N05-01 N05-02 N05-03 N05-04 N05-05 N05-06', ''),
+- 33: ('tool_defect', '4/N06', 'VERIFIED_FIXED', 'validate_r402.py', '', 'O06 N06-01 N06-02 N06-03 N06-04 N06-05', ''),
+- 34: ('tool_defect', '4/N07', 'VERIFIED_FIXED', 'validate_r402.py والمخططات', '', 'O07 N07-01 N07-02 N07-03 N07-04 N07-05 N07-06', ''),
+- 35: ('tool_defect', '3.6/N08', 'VERIFIED_FIXED', 'branch_store.py و22.17.2', 'A10 K24', 'O08 N08-01 N08-02 N08-03 N08-04 N08-05 N08-06 N08-07 N08-08', ''),
++ 28: ('tool_defect', '4/N01', 'VERIFIED_FIXED', 'المدققان', '', 'O01 AC-N01-01 AC-N01-02 AC-N01-03 AC-N01-04 AC-N01-05 AC-N01-06 AC-N01-07 AC-N01-08', ''),
++ 29: ('tool_defect', '4/N02', 'VERIFIED_FIXED', 'المدققان', '', 'O02 AC-N02-01 AC-N02-02 AC-N02-03 AC-N02-04 AC-N02-05 AC-N02-06', ''),
++ 30: ('tool_defect', '4/N03', 'VERIFIED_FIXED', 'المدققان', '', 'O03 AC-N03-01 AC-N03-02', ''),
++ 31: ('tool_defect', '4/N04', 'VERIFIED_FIXED', 'المدققان', '', 'O04 AC-N04-01 AC-N04-02 AC-N04-03 AC-N04-04 AC-N04-05 AC-N04-06 AC-N04-07 AC-N04-08 AC-N04-09 AC-N04-10', ''),
++ 32: ('tool_defect', '4/N05', 'VERIFIED_FIXED', 'المدققان', '', 'O05 AC-N05-01 AC-N05-02 AC-N05-03 AC-N05-04 AC-N05-05 AC-N05-06 AC-N05-07 AC-N05-08 AC-N05-09 AC-N05-10 AC-N05-11 AC-N05-12 AC-N05-13 AC-N05-14 AC-N05-15', ''),
++ 33: ('tool_defect', '4/N06', 'VERIFIED_FIXED', 'المدققان', '', 'O06 AC-N06-01 AC-N06-02 AC-N06-03 AC-N06-04 AC-N06-05 AC-N06-06', ''),
++ 34: ('tool_defect', '4/N07', 'VERIFIED_FIXED', 'المدققان والمخططات', '', 'O07 AC-N07-01 AC-N07-02 AC-N07-03 AC-N07-04 AC-N07-05 AC-N07-06 AC-N07-07 AC-N07-08 AC-N07-09 AC-N07-10 AC-N07-11 AC-N07-12 AC-N07-13 AC-N07-14 AC-N07-15 AC-N07-16 AC-N07-17 AC-N07-18 AC-N07-19 AC-N07-20', ''),
++ 35: ('tool_defect', '3.6/N08', 'VERIFIED_FIXED', 'branch_store.py و22.17.2', 'A10 K24', 'O08 AC-N08-01 AC-N08-02 AC-N08-03 AC-N08-04 AC-N08-05 AC-N08-06 AC-N08-07', ''),
+  39: ('information', '4', 'NO_ACTION_REQUIRED', '', '', '', ''),
+- 41: ('tool_defect', '4', 'VERIFIED_FIXED', 'validate_r402.py check_json', '', 'N07-01 N07-02 N07-03 N07-04 N07-05 N07-06', ''),
+- 42: ('tool_defect', '4', 'VERIFIED_FIXED', 'validate_r402.py', '', 'N03-01 N04-01 N05-01 N09-02', ''),
+- 43: ('tool_defect', '4/N12', 'VERIFIED_FIXED', 'validate_r402.py finish', '', 'N12-01 N12-02 N12-03 N12-04 N12-05 N12-06', ''),
+- 44: ('tool_defect', '3.6', 'VERIFIED_FIXED', 'build_r4.py (نسخة 4.0.2) وbranch_store.py', '', 'N08-01 N08-07', ''),
+- 50: ('document', '3.2', 'VERIFIED_FIXED', '0.7 و0.7.1 و0.7.2', 'K10 K11 K12 A04 A05', 'N07-03 N07-05 N07-06 N11-01 N11-05 N11-06', 'النموذج موثق ومتحقق في الوثيقة؛ لا آلية قرار في المستودع بعد'),
+- 51: ('document', '3.3', 'VERIFIED_FIXED', '15.9 و23.1 و23.2', 'K15 K30 A11 A12', 'N11-02 dependencies', ''),
+- 52: ('document', '3.4', 'DOCUMENTATION_FIXED', '20.7 والأمثلة', 'K16 K17 K18 K19 K20 K21 K31 K32 K33 K34 K35', 'N07-02', 'قاعدة ترحيل wp_record موثقة ومخططها منشور؛ أداة ترحيل wp_record لم تُكتب'),
+- 53: ('document', '3.5', 'DOCUMENTATION_FIXED', '14.3 و22.16 و22.16.1 و23.6', 'K14 K22 K23 A07 A08 A09 A13', 'N07-04', 'منع استنتاج القرار من الأثر قاعدة موثقة؛ لا منتِج قرار حقيقي يُختبر'),
+- 54: ('document', '3.7', 'VERIFIED_FIXED', '12.1 و22.17 و22.17.1', 'K13 K24 K25 K26 K27 K28 A10', 'branch_register', ''),
++ 41: ('tool_defect', '4', 'VERIFIED_FIXED', 'المدققان والمخططات', '', 'AC-N07-01 AC-N07-02 AC-N07-03 AC-N07-04 AC-N07-05', ''),
++ 42: ('tool_defect', '4', 'VERIFIED_FIXED', 'المدققان', '', 'AC-N03-01 AC-N04-01 AC-N05-01 AC-N09-03', ''),
++ 43: ('tool_defect', '4/N12', 'VERIFIED_FIXED', 'المدققان', '', 'AC-N12-01 AC-N12-02 AC-N12-03 AC-N12-04 AC-N12-05 AC-N12-06 AC-N12-07 AC-N12-08', ''),
++ 44: ('tool_defect', '3.6', 'VERIFIED_FIXED', 'build_r4.py (نسخة 4.0.2) وbranch_store.py', '', 'AC-N08-01 AC-N08-02', ''),
++ 50: ('document', '3.2', 'VERIFIED_FIXED', '0.7 و0.7.1 و0.7.2', 'K10 K11 K12 A04 A05', 'AC-N07-06 AC-N07-07 AC-N07-08 AC-N07-09 AC-N07-10 AC-N07-11 AC-N07-12 AC-N07-13 AC-N07-14 AC-N07-15 AC-N07-16 AC-N07-17 AC-N11-01 AC-N11-02 AC-N11-07 AC-N11-08 AC-N11-09', 'النموذج موثق ومتحقق في الوثيقة؛ لا آلية قرار في المستودع بعد'),
++ 51: ('document', '3.3', 'VERIFIED_FIXED', '15.9 و23.1 و23.2', 'K15 K30 A11 A12', 'AC-N11-03 AC-N11-04 AC-N11-11 AC-N11-12', ''),
++ 52: ('document', '3.4', 'DOCUMENTATION_FIXED', '20.7 والأمثلة', 'K16 K17 K18 K19 K20 K21 K31 K32 K33 K34 K35', 'AC-S-01 AC-N07-02', 'قاعدة ترحيل wp_record موثقة ومخططها منشور؛ أداة ترحيل wp_record لم تُكتب'),
++ 53: ('document', '3.5', 'DOCUMENTATION_FIXED', '14.3 و22.16 و22.16.1 و23.6', 'K14 K22 K23 A07 A08 A09 A13', 'AC-N05-10 AC-N05-11 AC-N05-12 AC-N05-13 AC-N05-14 AC-N05-15', 'منع استنتاج القرار من الأثر قاعدة موثقة؛ لا منتِج قرار حقيقي يُختبر'),
++ 54: ('document', '3.7', 'VERIFIED_FIXED', '12.1 و22.17 و22.17.1', 'K13 K24 K25 K26 K27 K28 A10', 'branch_register AC-S-04', ''),
+  55: ('document', '3.1', 'DOCUMENTATION_FIXED', 'المقدمة و0.6 و24.7.1', 'K04 K05 K06 K08 K09 A03 A14', 'preservation', ''),
+  56: ('document', '3.2', 'DOCUMENTATION_FIXED', '0.7.2 وتقرير 4.0.2', 'A04 A05', 'decisions', 'تقرير 4.0.1 المؤرشف لم يُعدل؛ التوضيح في تقرير 4.0.2'),
+  60: ('assignment', 'كل الأقسام', 'IMPLEMENTED_NOT_VERIFIED', 'الحزمة كاملة', '', 'final_gate', 'يحسمها البوابة النهائية في تقرير 4.0.2'),
+@@ -52,24 +53,35 @@
+  64: ('confirmation', '1', 'VERIFIED_FIXED', 'build402.py وprepare_inputs.py', '', 'byte_restorability', ''),
+ }
+ H = {
+- 'H01': ('new_gap', '3.3', 'VERIFIED_FIXED', '23.1 (U40-full)', 'K29', 'N11-04', ''),
++ 'H01': ('new_gap', '3.3', 'VERIFIED_FIXED', '23.1 (U40-full)', 'K29', 'AC-N04-07 AC-N11-13', ''),
+  'H02': ('new_gap', '3.1', 'DOCUMENTATION_FIXED', '24.7.1', 'A14', 'rebuild', ''),
+  'H03': ('new_gap', '3.2', 'DOCUMENTATION_FIXED', '0.8', 'K12', 'preservation', ''),
+- 'H04': ('new_gap', '4', 'VERIFIED_FIXED', 'validate_r402.py', '', 'N01-04 N10-02', ''),
++ 'H04': ('new_gap', '4', 'VERIFIED_FIXED', 'المدققان', '', 'AC-N02-04 AC-N10-02', ''),
++ 'H05': ('new_gap', '3.4', 'VERIFIED_FIXED', '20.7', 'K36', 'AC-S-01', ''),
++ 'H06': ('new_gap', '3.8', 'VERIFIED_FIXED', '23.1 (U43-full)', 'K30', 'AC-S-03', ''),
++ 'H07': ('new_gap', '3.8', 'VERIFIED_FIXED', '0.8', 'A06', 'AC-S-02', ''),
++ 'H08': ('new_gap', '6', 'VERIFIED_FIXED', 'apply_to_repo.sh و.gitattributes وأدوات البناء', '', 'rebuild', 'إعادة توليد القوائم وسجل توافق جديد يعتمده صاحب المستودع قبل الإيداع'),
++ 'H09': ('new_gap', '2', 'VERIFIED_FIXED', 'r402.py وtrace402.py والمدقق الثاني', '', 'AC-N01-05', 'المدقق الأول ما زال يقارن مجموعات'),
++ 'H10': ('new_gap', '3.1', 'VERIFIED_FIXED', '24.11', 'A15', 'AC-S-05', ''),
+ }
+ G = {g: ('repository_gap', 'قيود التفويض', 'OPEN', 'المستودع', '', '', 'خارج التفويض: لا تعديل للمستودع') for g in ('G25', 'G26', 'G27', 'G28', 'G29')}
+ D_REPO = {'D16': 'G25', 'D17': 'G26', 'D18': 'G27', 'D28': 'G28', 'D29': 'G29'}
+-D_TEST = {'D02': 'N04-01 N04-05', 'D03': 'N04-06', 'D04': 'N07-04', 'D06': 'N04-03', 'D09': 'N07-01 N07-02', 'D10': 'N11-02',
+-          'D11': 'N03-01', 'D12': 'N05-01', 'D13': 'N10-01 N10-02', 'D22': 'N09-01 N09-03', 'D27': 'N09-03'}
++D_TEST = {'D02': 'AC-N04-01 AC-N04-05', 'D03': 'AC-N04-07 AC-N04-08', 'D04': 'AC-N05-10 AC-N05-13', 'D06': 'AC-N04-03', 'D09': 'AC-N07-01 AC-N07-02',
++          'D10': 'AC-N11-03', 'D11': 'AC-N03-01', 'D12': 'AC-N05-01', 'D13': 'AC-N10-01 AC-N10-02', 'D22': 'AC-N09-01 AC-N09-02', 'D27': 'AC-N09-04'}
+ FIELDS = ['finding_id', 'source', 'source_line', 'note_type', 'summary', 'requirement', 'status', 'where_fixed',
+           'correction_ids', 'test_ids', 'tests_passed', 'residual']
+ 
+ 
+-def main(notes, doc, mut, val, out):
+-    mt = {r['Test ID']: r for r in csv.DictReader(open(mut, encoding='utf-8'))}
++NOTES = 'docs/project-history/strategy-2026-12/r401/revision-4.0.1-review-notes.ar.md.txt'      # original text starts on line 12
++
++
++def main(root, mut, acc, val, out):
++    doc = f'{root}/docs/strategy/vcgf-unified-master-blueprint.ar.md'
++    mt = {r['Test ID']: r['Test Result'] for r in csv.DictReader(open(mut, encoding='utf-8', newline='')) if r['Test ID'].startswith('O')}
++    mt.update({r['test_id']: r['test_verdict'] for r in csv.DictReader(open(acc, encoding='utf-8', newline=''))})
+     vj = json.load(open(val, encoding='utf-8'))
+-    checks = vj['strict']['checks']
+-    special = {'preservation': vj['proofs']['in_body_completeness']['ok'] and checks['preservation']['status'] == 'PASS',
++    checks = vj['validators']['independent-strict']['checks']
++    special = {'preservation': vj['proofs']['in_body_completeness']['ok'] and checks['preservation'] == 'PASS',
+                'byte_restorability': vj['proofs']['byte_restorability']['ok'],
+                'rebuild': vj['rebuild']['identical'],
+                'final_gate': vj['final_gate']['status'] == 'VERIFIED'}
+@@ -78,11 +90,11 @@
+         res = []
+         for t in tests.split():
+             if t in mt:
+-                res.append(mt[t]['Test Result'] == 'PASS' and (t + '-C' not in mt or mt[t + '-C']['Test Result'] == 'PASS'))
++                res.append(mt[t] == 'PASS')          # an AC test already includes its corrected sample
+             elif t in special:
+                 res.append(special[t])
+             elif t in checks:
+-                res.append(checks[t]['status'] == 'PASS')
++                res.append(checks[t] == 'PASS')
+             else:
+                 res.append(False)
+         return all(res) if res else None
+@@ -99,7 +111,7 @@
+         rows.append(dict(finding_id=fid, source=src, source_line=ln, note_type=nt, summary=summary[:160], requirement=req,
+                          status=st, where_fixed=where, correction_ids=corr, test_ids=tests,
+                          tests_passed='' if ok is None else ('yes' if ok else 'no'), residual=resid))
+-    L = open(notes, encoding='utf-8').read().split('\n')
++    L = open(f'{root}/{NOTES}', encoding='utf-8').read().split('\n')[11:]
+     for i, l in enumerate(L, 1):
+         s = l.strip()
+         if not s or s.startswith('#') or re.fullmatch(r'\|[-| ]+\|', s) or s.startswith(('| الفحص |', '| التجربة |', '| الموضع |')) or i in (1, 3):
+@@ -109,7 +121,10 @@
+         add(f'RN-L{i:02d}', 'review-notes-4.0.1', i, RN[i], re.sub(r'[*`|]', '', s).strip())
+     for k, v in H.items():
+         add(k, 'revision-4.0.2', '', v, {'H01': 'حافة نصية ضمنية من U40-full إلى U39', 'H02': 'جدول 24.7 من مدقق يخرج بالرمز 0',
+-                                         'H03': 'عدد أنواع القرار في 0.8', 'H04': 'تعطل المدقق أمام جدول ناقص وقسم مفقود'}[k])
++                                         'H03': 'عدد أنواع القرار في 0.8', 'H04': 'تعطل المدقق أمام جدول ناقص وقسم مفقود',
++                                         'H05': 'إصدار المخطط في افتتاح 20.7 يناقض المخططات', 'H06': 'صف U43-full يغفل Q089 وQ091',
++                                         'H07': 'نطاق الإضافات في 0.8 أقصر من المستعمل', 'H08': 'الدمج يُسقط أرشيفات ZIP ويغيّر بايتات CSV، والبناء يفشل على Windows',
++                                         'H09': 'فحص الرموز الحرجة لا يرى حذف نفي من سطر فيه نفيان', 'H10': 'جدول أعداد الحفظ في 24.11 لا يُجمع'}[k])
+     D = open(doc, encoding='utf-8').read().split('\n')
+     for l in D:
+         m = re.match(r'^\| (C\d\d) \| تدقيق مستقل (D\d\d) \((P\d)\): ([^|]+)\|', l)
+--- round1/tools/docs/EVIDENCE-README.md
++++ round2/tools/docs/EVIDENCE-README.md
+@@ -18,15 +18,27 @@
+ | `tools/build402.py` | البناء الكامل في مجلد نظيف: مولد 4.0.1 مرتين مع مدققه، ثم التحقق من بصمة 4.0.1، ثم مرحلة 4.0.2 وسجل الفروع والمخططات |
+ | `tools/r402.py` و`r402_text.py` و`r402_blocks.py` | مرحلة 4.0.2: كل تعديل مُعلن بمعرّفه، والنص السابق يُكتب في 24.10 |
+ | `tools/branch_store.py` | القالب وسجل العمل وسجل التشغيل: ترحيل، ودمج لا يمس البيانات اليدوية، ورجوع |
+-| `tools/validate_r402.py` | المدقق المستقل؛ لا يستورد شيئًا من المولد |
++| `tools/validate_r402.py` | المدقق الأول؛ لا يستورد شيئًا من المولد |
++| `independent/CONTRACT.md` | عقد المدقق الثاني: مدخلاته ورموزه وقواعده |
++| `independent/verify_r402_independent.py` و`independent/tests/` | المدقق الثاني واختبارات وحداته. كتبهما منفّذ لم يُعطَ المدقق الأول ولا المولد |
++| `independent/acceptance_r402.py` | عينات القبول وتوقعاتها ومشغّلها، منفصلة عن المدقق الثاني |
+ | `tools/mutate_r402.py` | مولد الطفرات الحتمي ومشغّلها، وإعادة تجارب المراجعة على مدقق 4.0.1 |
+ | `tools/trace402.py` | خريطة التتبع وإثباتا الاكتمال داخل المتن وقابلية الاستعادة بايتيًا |
+ | `tools/prepare_inputs.py` | يستخرج مدخلات البناء من الأرشيف بعد التحقق من بصماتها |
+ | `tools/schemas/` | مصدر مخططات JSON المنشورة في `docs/strategy/schemas/` |
+-| `logs/` | سجلات البناء والتشغيل. الطوابع الزمنية والمدد فيها تتغير بين التشغيلات |
++| `tools/finalize402.py` | أمر واحد يعيد البناء مرتين، والتتبع، والمدققين، واختبارات الوحدات، وعينات القبول، وجدول الإغلاق |
++| `logs/` | سجلات التشغيل. الطوابع الزمنية والمدد فيها تتغير بين التشغيلات |
+ | `results/` | نسخ من مخرجات التحقق وملفات الإغلاق والتتبع والطفرات |
+ 
+ ## الإعادة
++
++الطريقة المختصرة، ومجلد العمل جديد في كل مرة:
++
++```bash
++python3 docs/project-history/strategy-2026-12/evidence-4.0.2/tools/finalize402.py . <نسخة من المستودع> /tmp/vcgf-final
++```
++
++تخرج بالرمز 0 إذا تحققت كل شروط البوابة النهائية فقط. وهذه الخطوات نفسها منفصلة.
+ 
+ من جذر المستودع، وفي مجلدات مؤقتة جديدة:
+ 
+@@ -37,9 +49,15 @@
+ diff -r /tmp/vcgf-build/out/docs/strategy docs/strategy && echo identical
+ python3 -I $H/validate_r402.py . --mode strict --report /tmp/v.json --repo .
+ python3 $H/mutate_r402.py . <مجلد بناء 4.0.1> . /tmp/vcgf-mut
++I=docs/project-history/strategy-2026-12/evidence-4.0.2/independent
++python3 $I/verify_r402_independent.py . --mode strict --report /tmp/v2.json --repo .
++python3 -m pytest $I/tests -q -p no:cacheprovider
++python3 $I/acceptance_r402.py . . /tmp/vcgf-acc
+ ```
+ 
+-مجلد بناء 4.0.1 لاختبارات O01–O08 يُنشأ بالخطوتين الأوليين من `build402.py`، أو بتشغيل أدوات `../evidence-4.0.1/tools/` على المدخلات نفسها.
++المتطلبات: Python 3.12 فأحدث و`jsonschema` كما في `requirements-dev.txt`. ويحتاج المدقق الأول `pandoc` لفحص `invoice_render`، ودونه يرجع 11. ويعزل الخيار `-I` مكتبات المستخدم، فإن كانت `jsonschema` مثبتة هناك وحدها فاستعمل بيئة `venv`.
++
++مجلد بناء 4.0.1 لاختبارات O01–O08 يُنشأ بتشغيل أدوات `../evidence-4.0.1/tools/` على المدخلات نفسها، مرتين للبناء والتدقيق. مجلد `build402.py` لا يصلح لها، لأن مولد 4.0.2 يكتب السجل باسم آخر (`base-r401-format-branch-register.csv`).
+ 
+ ## رموز خروج المدقق
+ 
+@@ -52,7 +70,7 @@
+ | 13 | تعذرت كتابة التقرير |
+ | غيرها | تعطل الأداة، ولا يُعد رفضًا صحيحًا |
+ 
+-خطاف الاختبار `VCGF_VALIDATOR_FAULT=crash|hang` موجود لاختبارات N12 وحدها، ولا أثر له إن لم يُضبط.
++المدقق الثاني يستعمل الرموز نفسها، ويرجع 70 عند تعطل الأداة. خطافا الاختبار `VCGF_VALIDATOR_FAULT` و`VCGF_INDEPENDENT_FAULT` بقيمتي `crash` و`hang` لاختبارات N12 وحدها، ولا أثر لهما إن لم يُضبطا.
+ 
+ ## ما لا تثبته هذه الأدلة
+ 
+--- round1/tools/finalize402.py
++++ round2/tools/finalize402.py
+@@ -0,0 +1,183 @@
++# VCGF — Vibe Coding Governance Framework
++# SPDX-FileCopyrightText: 2026 Eng. Hamada Sami
++# SPDX-License-Identifier: Apache-2.0
++# Founder & Maintainer: Eng. Hamada Sami
++"""Reproduce every 4.0.2 result from a delivered tree, in one command.
++
++usage: finalize402.py ROOT REPO WORK [--write]
++
++ROOT  delivered tree (docs/strategy and docs/project-history/strategy-2026-12)
++REPO  checkout of the VCGF repository, used to resolve file links and repository rules
++WORK  new folder for builds, samples and logs
++--write copies results and logs into ROOT/.../evidence-4.0.2/{results,logs}. Without it nothing in ROOT changes.
++
++Exit 0 only when the final gate is VERIFIED. A step that could not run is reported as such, never as a pass.
++"""
++import csv, hashlib, json, os, platform, re, shutil, subprocess, sys
++
++H = 'docs/project-history/strategy-2026-12'
++NOTE = {'$comment': 'SPDX-FileCopyrightText: 2026 Eng. Hamada Sami; SPDX-License-Identifier: Apache-2.0'}
++# The archived 4.0.1 tools write text without fixing the newline. They are history and stay untouched, so on
++# Windows they run behind this shim, which gives text writes the LF behaviour they had where they were written.
++SHIM = ('import builtins, runpy, sys\n_o = builtins.open\n'
++        'def open(f, mode="r", buffering=-1, encoding=None, errors=None, newline=None, closefd=True, opener=None):\n'
++        '    if newline is None and "b" not in mode and set(mode) & set("wax"): newline = ""\n'
++        '    return _o(f, mode, buffering, encoding, errors, newline, closefd, opener)\n'
++        'builtins.open = open\nsys.argv = sys.argv[1:]\nsys.path.insert(0, "tools")\nrunpy.run_path(sys.argv[0], run_name="__main__")\n')
++
++
++def sha(p):
++    with open(p, 'rb') as fh:
++        return hashlib.sha256(fh.read()).hexdigest()
++
++
++def tree(root):
++    out = {}
++    for d, dirs, files in os.walk(root):
++        dirs.sort()
++        for f in files:
++            if f != '.gitattributes':
++                p = os.path.join(d, f)
++                out[os.path.relpath(p, root).replace(os.sep, '/')] = sha(p)
++    return out
++
++
++def main(root, repo, work, write):
++    if os.path.exists(work):
++        sys.exit(f'{work} exists; give a new folder')
++    os.makedirs(os.path.join(work, 'logs'))
++    ev = os.path.join(root, H, 'evidence-4.0.2')
++    tools, ind = os.path.join(ev, 'tools'), os.path.join(ev, 'independent')
++    env = dict(os.environ, PYTHONUTF8='1', PYTHONDONTWRITEBYTECODE='1', PYTHONHASHSEED='0')
++    res, steps = os.path.join(work, 'results'), []
++    os.makedirs(res)
++    W = lambda *p: os.path.join(work, *p)
++
++    def run(name, *args, cwd=None, extra=None):
++        p = subprocess.run([sys.executable, *args], cwd=cwd, env={**env, **(extra or {})}, capture_output=True, text=True, encoding='utf-8', errors='replace')
++        shown = [a if len(a) < 200 and '\n' not in a else '<shim>' for a in args]
++        shown = [a.replace(work, '<work>').replace(root, '<root>').replace(repo, '<repo>').replace(os.sep, '/') for a in shown]
++        steps.append(dict(step=name, command=' '.join(['python', *shown]), exit=p.returncode))
++        with open(W('logs', f'{name}.log'), 'w', encoding='utf-8', newline='\n') as fh:
++            fh.write(f'$ {steps[-1]["command"]}\n[exit {p.returncode}]\n{p.stdout}{p.stderr}')
++        print(f'{name}: exit {p.returncode}', flush=True)
++        return p
++
++    def load(p):
++        try:
++            with open(p, encoding='utf-8') as fh:
++                return json.load(fh)
++        except (OSError, ValueError):
++            return {}
++
++    # 1. two clean builds from the archived sources
++    for n in 'ab':
++        run(f'prepare-{n}', os.path.join(tools, 'prepare_inputs.py'), root, W('src-' + n))
++        run(f'build-{n}', os.path.join(tools, 'build402.py'), W('src-' + n), W('build-' + n))
++    a, b, d = tree(W('build-a', 'out')), tree(W('build-b', 'out')), {f'docs/strategy/{k}': v for k, v in tree(os.path.join(root, 'docs/strategy')).items()}
++    rebuild = dict(clean_build_1_vs_2=bool(a) and a == b, delivered_vs_build=bool(a) and a == d, files=len(a), identical=bool(a) and a == b == d)
++    # 2. line map in both directions
++    run('trace', os.path.join(tools, 'trace402.py'), root, W('build-a', 'logs', 'r402', 'r402-linemap.json'),
++        os.path.join(root, H, 'evidence-4.0.1/logs/line-provenance.csv'), os.path.join(res, 'revision-4.0.2-source-traceability.csv'),
++        os.path.join(res, 'trace-proofs.json'))
++    proofs = load(os.path.join(res, 'trace-proofs.json'))
++    # 3. validators, each as a separate process
++    v2, v1 = os.path.join(ind, 'verify_r402_independent.py'), os.path.join(tools, 'validate_r402.py')
++    rep = {}
++    for name, tool, args in (('independent-strict', v2, ['--mode', 'strict', '--repo', repo]), ('independent-report', v2, ['--mode', 'report', '--repo', repo]),
++                             ('independent-strict-without-repo', v2, ['--mode', 'strict']), ('first-strict', v1, ['--mode', 'strict', '--repo', repo])):
++        p = run(name, tool, root, *args, '--report', W('logs', name + '.json'))
++        j = load(W('logs', name + '.json'))
++        rep[name] = dict(verdict=j.get('verdict'), exit_code=p.returncode, error_codes=j.get('error_codes'),
++                         checks={k: v['status'] for k, v in j.get('checks', {}).items()})
++    strict = load(W('logs', 'independent-strict.json'))
++    shutil.copyfile(W('logs', 'independent-strict.json'), os.path.join(res, 'revision-4.0.2-independent-validation.json'))
++    # 4. unit tests of the independent validator, where they live: the package laid over a copy of the repository
++    over = W('overlay')
++    shutil.copytree(repo, over, ignore=shutil.ignore_patterns('.git', '__pycache__', '.pytest_cache'))
++    for sub in ('docs/strategy', H, 'docs/kickoff'):
++        if os.path.isdir(os.path.join(root, sub)):
++            shutil.copytree(os.path.join(root, sub), os.path.join(over, sub), dirs_exist_ok=True)
++    p = run('unit-tests', '-m', 'pytest', f'{H}/evidence-4.0.2/independent/tests', '-q', '-p', 'no:cacheprovider', cwd=over)
++    m = re.search(r'(\d+) passed', p.stdout)
++    unit = dict(exit=p.returncode, passed=int(m.group(1)) if m else 0, summary=re.sub(r' in [\d.]+s.*$', '', p.stdout.strip().split('\n')[-1]))
++    # 5. acceptance samples, with the first validator alongside for comparison
++    run('acceptance', os.path.join(ind, 'acceptance_r402.py'), root, repo, W('acceptance'), '--first', v1)
++    for f in ('revision-4.0.2-acceptance-tests.csv', 'acceptance-summary.json'):
++        shutil.copyfile(W('acceptance', f), os.path.join(res, f))
++    acc = load(os.path.join(res, 'acceptance-summary.json'))
++    # 6. first suite, on a 4.0.1 folder made by the archived 4.0.1 tools
++    old = W('r401')
++    os.makedirs(os.path.join(old, 'logs')); os.makedirs(os.path.join(old, 'build'))
++    shutil.copytree(W('src-a', 'in'), os.path.join(old, 'in'))
++    shutil.copytree(os.path.join(root, H, 'evidence-4.0.1/tools'), os.path.join(old, 'tools'))
++    for n in (1, 2):
++        run(f'r401-build-{n}', '-c', SHIM, 'tools/build_r4.py', cwd=old, extra={'R4_WORKDIR': old})
++        run(f'r401-audit-{n}', '-c', SHIM, 'tools/audit_r401.py', cwd=old, extra={'R4_WORKDIR': old})
++    run('first-suite', os.path.join(tools, 'mutate_r402.py'), root, old, repo, W('first-suite'))
++    for f in ('revision-4.0.2-mutation-tests.csv', 'mutation-summary.json'):
++        shutil.copyfile(W('first-suite', f), os.path.join(res, f))
++    first = load(os.path.join(res, 'mutation-summary.json'))
++    pandoc = shutil.which('pandoc') is not None
++    blocked = 0
++    with open(os.path.join(res, 'revision-4.0.2-mutation-tests.csv'), encoding='utf-8', newline='') as fh:
++        rows = list(csv.DictReader(fh))
++    fails = [r for r in rows if r['Test Result'] == 'FAIL']
++    if not pandoc:                       # these can only be decided with pandoc: undecided clean samples, and the render check itself
++        blocked = sum(r['Actual Result'] == 'BLOCKED_UNDECIDED' or r['Test ID'] == 'N10-04' for r in fails)
++    # 7. repository rules
++    run('lint', os.path.join(tools, 'lint402.py'), root, repo, W('logs', 'lint.json'))
++    lint = load(W('logs', 'lint.json'))
++    meas = {k: v['measured'] for k, v in strict.get('checks', {}).items()}
++    recount = dict(references=meas.get('matrix', {}).get('references'), branches=meas.get('branch_template', {}).get('named'), t_journeys=meas.get('journeys', {}).get('t'),
++                   t_rule_links=meas.get('journeys', {}).get('t_rule_edges'), x_journeys=meas.get('journeys', {}).get('x'), otp=meas.get('journeys', {}).get('otp'),
++                   packages=meas.get('packages', {}).get('packages'), research=meas.get('packages', {}).get('research'), gate2=meas.get('batches', {}).get('references'))
++    want = dict(references=322, branches=966, t_journeys=24, t_rule_links=184, x_journeys=10, otp=17, packages=66, research=5, gate2=166)
++    conditions = {
++        'clean_tree_passes_independent_strict': rep['independent-strict']['exit_code'] == 0 and strict.get('verdict') == 'PASS',
++        'undecidable_check_blocks': rep['independent-strict-without-repo']['exit_code'] == 11,
++        'every_faulty_sample_rejected_for_expected_reason': acc.get('fail') == 0 and acc.get('faulty_samples') == acc.get('faulty_rejected_for_expected_reason'),
++        'unit_tests_pass': unit['exit'] == 0 and unit['passed'] > 0,
++        'content_preserved_in_body': proofs.get('in_body_completeness', {}).get('ok') is True and not proofs.get('undeclared_token_losses', ['?']),
++        'history_bytes_restorable': proofs.get('byte_restorability', {}).get('ok') is True,
++        'build_reproducible': rebuild['identical'],
++        'first_suite_has_no_undetected_defect': first.get('faulty_passed_undetected') == 0 and len(fails) == blocked,
++        'repository_rules': lint.get('ok') is True,
++        'recount_matches': recount == want,
++    }
++    out = dict(NOTE, revision='4.0.2', document_sha256=sha(os.path.join(root, 'docs/strategy/vcgf-unified-master-blueprint.ar.md')),
++               environment=dict(python=platform.python_version(), system=f'{platform.system()} {platform.release()}', pandoc=pandoc),
++               validators=rep, unit_tests=unit, acceptance={k: v for k, v in acc.items() if k != '$comment'},
++               first_suite=dict({k: v for k, v in first.items() if k != '$comment'}, undecidable_without_pandoc=blocked),
++               rebuild=rebuild, proofs={k: v for k, v in proofs.items() if k != '$comment'}, lint=dict(files_checked=lint.get('files_checked'), errors=lint.get('errors')),
++               recount=recount, steps=steps,
++               not_run=['الفروع الـ966 في منتج', 'إصلاحات G25–G29 في المستودع', 'أداة ترحيل wp_record من 1.0.0 إلى 2.0.0']
++               + ([] if pandoc else ['فحص invoice_render في المدقق الأول، لأن pandoc غير مثبت في بيئة التشغيل؛ يغطيه المدقق الثاني بقراءة السياج مباشرة']),
++               final_gate=dict(conditions=conditions, status='VERIFIED' if all(conditions.values()) else 'BLOCKED',
++                               scope='تحقق تقني من الوثيقة وأدواتها. لا يعتمد النسخة ولا يقبل مرحلة ولا يحل محل المراجع البشري (17.6)'))
++    with open(os.path.join(res, 'revision-4.0.2-validation-results.json'), 'w', encoding='utf-8', newline='\n') as fh:
++        json.dump(out, fh, ensure_ascii=False, indent=1)
++    # 8. closure table, downgraded automatically when a cited test failed
++    run('closure', os.path.join(tools, 'closure402.py'), root, os.path.join(res, 'revision-4.0.2-mutation-tests.csv'),
++        os.path.join(res, 'revision-4.0.2-acceptance-tests.csv'), os.path.join(res, 'revision-4.0.2-validation-results.json'),
++        os.path.join(res, 'revision-4.0.2-findings-closure.csv'))
++    if write:
++        for sub in ('results', 'logs'):
++            os.makedirs(os.path.join(ev, sub), exist_ok=True)
++        for f in sorted(os.listdir(res)):
++            shutil.copyfile(os.path.join(res, f), os.path.join(ev, 'results', f))
++        shutil.copyfile(W('acceptance', 'acceptance-logs.jsonl'), os.path.join(ev, 'logs', 'acceptance-logs.jsonl'))
++        shutil.copyfile(W('first-suite', 'mutation-logs.jsonl'), os.path.join(ev, 'logs', 'mutation-logs.jsonl'))
++        for f in ('r402-edits.json', 'r402-linemap.json'):
++            shutil.copyfile(W('build-a', 'logs', 'r402', f), os.path.join(ev, 'logs', f))
++        with open(os.path.join(ev, 'logs', 'finalize-steps.log'), 'w', encoding='utf-8', newline='\n') as fh:
++            fh.write(''.join(f'[exit {s["exit"]}] {s["step"]}: {s["command"]}\n' for s in steps))
++    print(json.dumps(dict(final_gate=out['final_gate']['status'], conditions=conditions), ensure_ascii=False, indent=1))
++    return 0 if all(conditions.values()) else 1
++
++
++if __name__ == '__main__':
++    args = [x for x in sys.argv[1:] if x != '--write']
++    if len(args) != 3:
++        sys.exit(__doc__)
++    sys.exit(main(*map(os.path.abspath, args), '--write' in sys.argv))
+--- round1/tools/lint402.py
++++ round2/tools/lint402.py
+@@ -4,7 +4,7 @@
+ # Founder & Maintainer: Eng. Hamada Sami
+ """Repository-rule checks on the delivery tree, re-implemented from the rules
+ observed in the VCGF repository (not by running its scripts): attribution in
+-text files (.md .yaml .yml .json .py .cff .mdc .txt), JSON top-level $comment,
++text files, LF line endings, (.md .yaml .yml .json .py .cff .mdc .txt), JSON top-level $comment,
+ forbidden placeholder markers outside docs/project-history, relative links.
+ 
+ usage: lint402.py ROOT REPO OUT_JSON
+@@ -21,7 +21,11 @@
+     for dp, _, fs in os.walk(root):
+         for f in sorted(fs):
+             p = os.path.join(dp, f)
+-            rel = os.path.relpath(p, root)
++            rel = os.path.relpath(p, root).replace(os.sep, '/')
++            if not f.endswith(('.csv', '.zip')):          # Git stores text with LF: CRLF here would change bytes on commit
++                with open(p, 'rb') as fh:
++                    if b'\r\n' in fh.read():
++                        errs.append(f'{rel}: CRLF line endings')
+             if not f.endswith(EXT) or f == 'SHA256SUMS.txt':
+                 continue
+             n += 1
+@@ -52,7 +56,7 @@
+                     elif not (os.path.exists(loc) or os.path.exists(os.path.join(repo, sub))):
+                         errs.append(f'{rel}: broken link {tgt}')
+     json.dump({'$comment': 'SPDX-FileCopyrightText: 2026 Eng. Hamada Sami; SPDX-License-Identifier: Apache-2.0',
+-               'files_checked': n, 'errors': errs, 'ok': not errs}, open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
++               'files_checked': n, 'errors': errs, 'ok': not errs}, open(out, 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=1)
+     print(f'{n} files; {len(errs)} errors'); print('\n'.join(errs[:20]))
+     return 0 if not errs else 1
+ 
+--- round1/tools/mutate_r402.py
++++ round2/tools/mutate_r402.py
+@@ -289,11 +289,11 @@
+ 
+ def run_validator(fx, repo, env_extra=None, report=None, timeout=120):
+     report = report or os.path.join(fx, '_report.json')
+-    env = {'PATH': os.environ['PATH'], 'LC_ALL': 'C.UTF-8', **(env_extra or {})}
++    env = {'PATH': os.environ['PATH'], 'LC_ALL': 'C.UTF-8', 'PYTHONUTF8': '1', **(env_extra or {})}
+     t0 = time.time()
+     try:
+         p = subprocess.run([sys.executable, '-I', VALIDATOR, fx, '--mode', 'strict', '--report', report, '--repo', repo],
+-                           capture_output=True, text=True, timeout=timeout, env=env, cwd='/')
++                           capture_output=True, text=True, encoding='utf-8', timeout=timeout, env=env, cwd='/')
+         code, out, err = p.returncode, p.stdout, p.stderr
+         cls = CLASS.get(code, 'TOOL_FAILURE')
+     except subprocess.TimeoutExpired:
+@@ -428,7 +428,7 @@
+     for tid, desc, fn, reproduced in exps:
+         w = os.path.join(tmp, tid)
+         shutil.copytree(old, w)
+-        env = {'PATH': os.environ['PATH'], 'R4_WORKDIR': w, 'LC_ALL': 'C.UTF-8'}
++        env = {'PATH': os.environ['PATH'], 'R4_WORKDIR': w, 'LC_ALL': 'C.UTF-8', 'PYTHONUTF8': '1'}
+         docp = os.path.join(w, 'build', 'vcgf-unified-master-blueprint.ar.md')
+         regp = os.path.join(w, 'build', 'vcgf-local-branch-register.csv')
+         b = sha(docp) + '|' + sha(regp)
+@@ -437,7 +437,7 @@
+                                                           'TC-A01-P,A01,A,P,U24-full,GATE-4,NAMED,NOT_DESIGNED,PENDING,manual-input,', 1)
+             open(regp, 'w', encoding='utf-8', newline='').write(t)
+             m = sha(docp) + '|' + sha(regp)
+-            p = subprocess.run([sys.executable, 'tools/build_r4.py'], cwd=w, env=env, capture_output=True, text=True)
++            p = subprocess.run([sys.executable, 'tools/build_r4.py'], cwd=w, env=env, capture_output=True, text=True, encoding='utf-8')
+             ok = 'manual-input' not in open(regp, encoding='utf-8').read() and p.returncode == 0
+             out.append(row(tid, 'R-4', 'RN-L35', tid, b, m, desc, 'DEFECT_REPRODUCED', [], 'DEFECT_REPRODUCED' if ok else 'NOT_REPRODUCED',
+                            [], p.returncode, 'RUN', 'PASS' if ok else 'FAIL', f'logs/mutation/mutation-logs.jsonl#{tid}', env_name + ' · audit_r401', ts, 0))
+@@ -446,7 +446,7 @@
+         fn(w)
+         m = sha(docp) + '|' + sha(regp)
+         t0 = time.time()
+-        p = subprocess.run([sys.executable, 'tools/audit_r401.py'], cwd=w, env=env, capture_output=True, text=True)
++        p = subprocess.run([sys.executable, 'tools/audit_r401.py'], cwd=w, env=env, capture_output=True, text=True, encoding='utf-8')
+         a = json.load(open(os.path.join(w, 'build', 'audit.json'), encoding='utf-8'))['data']
+         ok = reproduced(a, p.returncode)
+         out.append(row(tid, 'R-4', {'O01': 'RN-L28', 'O02': 'RN-L29', 'O03': 'RN-L30', 'O04': 'RN-L31', 'O05': 'RN-L32',
+@@ -483,7 +483,7 @@
+     elif kind == 'json':
+         i = next(k for k, l in enumerate(L) if l == '  "record_type": "local_trace_record",'); L[i] = '  "record_type": "mystery_record",'
+         j = next(k for k, l in enumerate(L) if l == '  "phase_acceptance": "NOT_STARTED",'); L[j] = '  "phase_acceptance": false,'
+-    open(docp, 'w', encoding='utf-8').write('\n'.join(L))
++    open(docp, 'w', encoding='utf-8', newline='\n').write('\n'.join(L))
+ 
+ 
+ def main(root, old, repo, outdir):
+@@ -529,8 +529,8 @@
+     s['faulty_rejected_for_expected_reason'] = sum(r['Test Result'] == 'PASS' for r in faulty)
+     s['faulty_passed_undetected'] = sum(r['Actual Result'] == 'PASSED_VALIDATION' for r in faulty)
+     s['$comment'] = 'SPDX-FileCopyrightText: 2026 Eng. Hamada Sami; SPDX-License-Identifier: Apache-2.0'
+-    json.dump(s, open(os.path.join(outdir, 'mutation-summary.json'), 'w'), indent=1)
+-    with open(os.path.join(outdir, 'mutation-logs.jsonl'), 'w', encoding='utf-8') as fh:
++    json.dump(s, open(os.path.join(outdir, 'mutation-summary.json'), 'w', encoding='utf-8', newline='\n'), indent=1)
++    with open(os.path.join(outdir, 'mutation-logs.jsonl'), 'w', encoding='utf-8', newline='\n') as fh:
+         for f in sorted(os.listdir(tmp)):
+             if f.endswith('.log.json'):
+                 fh.write(json.dumps({'test': f[:-9], **json.load(open(os.path.join(tmp, f), encoding='utf-8'))}, ensure_ascii=False) + '\n')
+--- round1/tools/r3parse.py
++++ round2/tools/r3parse.py
+@@ -5,7 +5,7 @@
+ SPDX = 'SPDX-FileCopyrightText: 2026 Eng. Hamada Sami; SPDX-License-Identifier: Apache-2.0; VCGF Revision 4.0.1 evidence'
+ 
+ def dumpj(obj, path):
+-    json.dump({'$comment': SPDX, 'data': obj}, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
++    json.dump({'$comment': SPDX, 'data': obj}, open(path, 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=0)
+ 
+ def loadj(path):
+     o = json.load(open(path, encoding='utf-8'))
+--- round1/tools/r402.py
++++ round2/tools/r402.py
+@@ -10,7 +10,7 @@
+ text of each edited line is written verbatim into section 24.10.
+ Usage: r402.py BASE_MD OUT_DIR
+ """
+-import hashlib, json, os, re, sys, unicodedata
++import collections, hashlib, json, os, re, sys, unicodedata
+ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+ import r402_text as T, r402_blocks as B
+ 
+@@ -63,7 +63,7 @@
+             first = len(out) + 1
+             for j, nl in enumerate(new):
+                 out.append(nl); src.append(('EDITED_IN_PLACE' if j == 0 else 'EDITED_CONTINUATION', n, e['id']))
+-            dropped = crit(line) - crit(' '.join(new))
++            dropped = set(crit(line) - crit(' '.join(new)))
+             assert dropped <= set(e.get('drops', [])), (e['id'], dropped)
+             assert set(e.get('drops', [])) <= dropped, (e['id'], 'declared but not dropped')
+             log.append(dict(id=e['id'], finding=e['f'], drops=sorted(dropped), base_line=n, base_sha256=sha(line), old=line,
+@@ -82,7 +82,7 @@
+                 out.append(nl); src.append(('ADDED', n, 'A15' if nl in B.S2411 else 'A16' if nl in B.S2412 else 'A17'))
+     assert sorted(e['id'] for e in log) == sorted(e['id'] for e in T.EDITS)
+     edited = len(log)
+-    fill = {'@@IDENT@@': str(len(base) - edited), '@@EDITED@@': str(edited), '@@TOTAL@@': str(len(out)),
++    fill = {'@@COMPAT@@': str(sum(1 for k in src if k[0] == 'ADDED_COMPAT_ANCHOR')), '@@IDENT@@': str(len(base) - edited), '@@EDITED@@': str(edited), '@@TOTAL@@': str(len(out)),
+             '@@ADDED@@': str(len(out) - len(base) - sum(e['new_lines'] - 1 for e in log)
+                              - sum(1 for k in src if k[0] == 'ADDED_COMPAT_ANCHOR'))}
+     out = [_fill(x, fill) for x in out]
+@@ -91,23 +91,24 @@
+     with open(os.path.join(out_dir, 'vcgf-unified-master-blueprint.ar.md'), 'w', encoding='utf-8', newline='\n') as fh:
+         fh.write(txt)
+     json.dump({'$comment': 'SPDX-FileCopyrightText: 2026 Eng. Hamada Sami; SPDX-License-Identifier: Apache-2.0', 'base_sha256': B.R401_SHA, 'edits': log},
+-              open(os.path.join(out_dir, 'r402-edits.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
++              open(os.path.join(out_dir, 'r402-edits.json'), 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=1)
+     json.dump({'$comment': 'SPDX-FileCopyrightText: 2026 Eng. Hamada Sami; SPDX-License-Identifier: Apache-2.0',
+                'map': [[i + 1, k, b, x] for i, (k, b, x) in enumerate(src)]},
+-              open(os.path.join(out_dir, 'r402-linemap.json'), 'w', encoding='utf-8'), ensure_ascii=False)
++              open(os.path.join(out_dir, 'r402-linemap.json'), 'w', encoding='utf-8', newline='\n'), ensure_ascii=False)
+     print('r402:', len(base), '->', len(out), 'lines;', edited, 'edits;', len(txt.encode()), 'bytes', sha(txt))
+ 
+ 
+-NEG = {'لا', 'ليس', 'ليست', 'لن', 'لم', 'غير', 'دون', 'بلا', 'بدون', 'ولا', 'ولم', 'ولن', 'وليس', 'NOT', 'not'}
+-IDRX = (r'(?:Q\d{3}|A\d{2}|PS-\d{2}|AUD-\d{2}|BIN-\d{2}|API-\d{2}|IMP-\d{2}|NUM-\d{2})|(?:W00|U\d{2}(?:-core|-full)?)'
+-        r'|GATE-\d\+?|[A-Z][A-Z_]{3,}')
++CRIT = re.compile(r'(?<![A-Za-z0-9_-])(?:Q\d{3}|(?:[ATX]|(?:PS|AUD|BIN|API|IMP|NUM|OTP|INV)-)\d{2}|U\d{2}(?:-core|-full)?|W00|GATE-\d\+?)(?![A-Za-z0-9_-])'
++                  r'|\b(?:لا|ليس|ليست|لن|لم|غير|دون|بلا|بدون|ولا|ولم|ولن|وليس|NOT|not)\b|(?<![A-Za-z0-9_])[A-Z][A-Z_]{3,}(?![A-Za-z0-9_])|\d+(?:[.,]\d+)*')
+ 
+ 
+ def crit(s):
+-    """Critical tokens whose loss must be declared: numbers, negations, IDs, enum values."""
+-    t = set(re.findall(r'\d+(?:[.,]\d+)*', s))
+-    t |= {w for w in re.findall(r'[\w\u0600-\u06FF]+', s) if w in NEG}
+-    return t | set(re.findall(IDRX, s))
++    """Critical tokens whose loss must be declared: IDs, negations, enum values, numbers.
++
++    Counted, not a set: dropping one of two negations in a line is a loss too (H09). Tokens do not
++    overlap, so Q016 is one token and not also the number 016 (same rule as independent/CONTRACT.md).
++    """
++    return collections.Counter(CRIT.findall(s))
+ 
+ 
+ def _fill(s, fill):
+--- round1/tools/r402_blocks.py
++++ round2/tools/r402_blocks.py
+@@ -52,8 +52,8 @@
+   'لم يُعيَّن مراجع بشري مستقل وفق 17.6 حتى إصدار هذه المراجعة. ولا يُعد محرر الوثيقة ولا أداة آلية مراجعًا مستقلًا.', '']),
+  dict(id='A06', f='REV', after=156, must='| قرارات الاعتماد |', lines=[
+   '| ملاحظات المراجعة على 4.0.1 | `RN-Lnn` برقم سطرها في مذكرة المراجعة | 24.11 | — · إضافة 4.0.2 (A06) |',
+-  '| تصحيحات 4.0.2 وإضافاتها | `K01`–`K35` و`A01`–`A16` | 24.10 و24.11 | — · إضافة 4.0.2 (A06) |',
+-  '| فجوات اكتُشفت في 4.0.2 | `H01`–`H04` | 24.11 | — · إضافة 4.0.2 (A06) |',
++  '| تصحيحات 4.0.2 وإضافاتها | `K01`–`K36` و`A01`–`A17` | 24.10 و24.11 | — · إضافة 4.0.2 (A06) |',
++  '| فجوات اكتُشفت في 4.0.2 | `H01`–`H10` | 24.11 | — · إضافة 4.0.2 (A06) |',
+   '| مجموعات اختبار الطفرات | `N01`–`N12`، وحالاتها `Nxx-yy` | 24.12 | — · إضافة 4.0.2 (A06) |']),
+  dict(id='A07', f='RN-L53', after=4266, must='`enforcement_outcome`', lines=[
+   '   - `observed_decision`: القرار الذي سجله منتِج القرار فعلًا، أو `null` إذا لم يُرصد قرار. لا يُستنتج من الأثر: كتابة محظورة قد تقع بعد `DENY` إذا فشلت نقطة الفرض.',
+@@ -121,7 +121,13 @@
+  '| H01 | صف U40-full في 23.1 ربط «الجواز بعد اعتماد U39» بحزمة مخططة في المرحلة 3 دون إعلان حافة مشروطة | أُعلنت الحافة المشروطة وأُخرج الجواز من GATE-3 (K29)، ويفحص المدقق الحواف النصية الضمنية |',
+  '| H02 | جدول 24.7 ناتج مدقق يخرج بالرمز 0 دائمًا، فلم يكن حكمًا بوابيًا | 24.7.1، وإعادة البناء المطابق، والتحقق المستقل |',
+  '| H03 | سجل 0.8 كان يذكر سبعة أنواع قرار، وصار النموذج تسعة | K12 |',
+- '| H04 | تعطل المدقق الجديد في أول تشغيل للطفرات أمام جدول ناقص الخلايا وقسم مفقود، فصُنف تعطلًا لا رفضًا | تحصين المدقق وإعادة اختبار N01-04 وN10-02 (24.12) |', '',
++ '| H04 | تعطل المدقق الجديد في أول تشغيل للطفرات أمام جدول ناقص الخلايا وقسم مفقود، فصُنف تعطلًا لا رفضًا | تحصين المدقق وإعادة اختبار N01-04 وN10-02 (24.12) |',
++ '| H05 | فقرة الافتتاح في 20.7 ذكرت إصدار المخطط `1.0.0` بينما جدوله وأمثلته ومخططاته المنشورة `2.0.0` | K36، ويقارن المدقق الثاني التصريح بالمخططات |',
++ '| H06 | صف U43-full في 23.1 لم يذكر Q089 وQ091 مع إسنادهما إليه في 22.6 و22.18 | K30، ويقارن المدقق الثاني مراجع كل صف بالمصفوفة |',
++ '| H07 | نطاق الإضافات في 0.8 توقف عند `A16` مع استعمال `A17` في 24.10 | A06، ويقارن المدقق الثاني النطاق بالاستعمال |',
++ '| H08 | الدمج في المستودع كان يُسقط ثلاثة أرشيفات ZIP دون إعلان، لأن قواعد المستودع تمنعها، ويغيّر بايتات ثلاثة ملفات CSV في `docs/kickoff`. والبناء يفشل على Windows بسبب نهايات الأسطر | تبقى الأرشيفات في حزمة التسليم، ويثبت سجل متتبَّع أسماءها وبصماتها، وتعلنها أداة الدمج. وأُضيف `.gitattributes` وكتابة LF صريحة. لا تغيير في قواعد المستودع |',
++ '| H09 | فحص الرموز الحرجة كان يقارن مجموعات لا أعدادًا، فلا يرى حذف نفي من سطر فيه نفيان | مقارنة بالأعداد في المولد وخريطة التتبع والمدقق الثاني. بقي المدقق الأول كما هو، ويغطي الثاني هذا الفحص |',
++ '| H10 | جدول أعداد الحفظ أدناه لم يكن يُجمع: أغفل أسطر مراسي التوافق، فنقص المجموع أربعة أسطر | صف مستقل لها، ويطابق المدقق الثاني كل عدد بما يقيسه |', '',
+  '**حفظ المحتوى.** خريطة التتبع `revision-4.0.2-source-traceability.csv` ثنائية الاتجاه. لكل سطر من 4.0.1 صف يذكر بصمته ورقمه وموضعه في 4.0.2 ونوع التحويل وسببه ومعرّف التصحيح ومصدره الأصلي في سجل 4.0.1. ولكل سطر في 4.0.2 صف يذكر أصله. وللأسطر المعدّلة صفوف على مستوى الخلية والرمز الحرج. الأعداد:', '',
+  '| البند | العدد |', '| --- | ---: |',
+  '| أسطر 4.0.1 | 8284 |',
+@@ -129,7 +135,8 @@
+  '| معدّلة في موضعها ونصها السابق في 24.10 | @@EDITED@@ |',
+  '| محذوفة أو مدمجة دون توثيق | 0 |',
+  '| أسطر 4.0.2 | @@TOTAL@@ |',
+- '| أسطر مضافة (منها سجل النصوص السابقة) | @@ADDED@@ |', '']
++ '| أسطر مضافة (منها سجل النصوص السابقة) | @@ADDED@@ |',
++ '| أسطر مراسي التوافق قبل عنوانين تغيّرا | @@COMPAT@@ |', '']
+ 
+ S2412 = [
+  '### 24.12 التحقق المستقل واختبارات الطفرات', '', mark('A16', 'RN-L28–RN-L44 · N01–N12'), '',
+@@ -143,4 +150,5 @@
+  '| أي رمز آخر | تعطل الأداة، ولا يُعد رفضًا صحيحًا |', '',
+  '**عائلات الفحص:** حفظ أسطر 4.0.1 ورموزها الحرجة؛ والبنية (العناوين وتسلسلها، والمراسي، والروابط الداخلية، وشكل الجداول، والأقسام الإلزامية)؛ والحزم ومالكوها ومراحلها وحوافها الإلزامية والمشروطة والنصية والمتعدية؛ وشروط البوابات؛ والفهرس العكسي عضوًا عضوًا؛ ودفعات GATE-2 وصلات T وX؛ وسجلات الفروع الثلاثة؛ وأمثلة JSON ومخططاتها ودلالاتها؛ وسجل القرارات وحوكمته؛ ونموذج الفواتير بايتيًا وخلو تحويله من عناصر تنفيذية.', '',
+  '**الطفرات.** يولّد `mutate_r402.py` عينات معيبة حتمية من المخرج النهائي، لا من المولد، في اثنتي عشرة مجموعة: N01 فقد المحتوى، وN02 البنية، وN03 الفهرس العكسي، وN04 الاعتماديات، وN05 بيانات الفروع، وN06 اكتمال السجل، وN07 العقود، وN08 الحفظ عبر إعادة التوليد، وN09 الدفعات والرحلات، وN10 نموذج الفواتير، وN11 الحوكمة، وN12 تعطل المدقق. لكل عيب عينة منفردة وعينة سليمة مقابلة، ثم عينة مركبة، ثم العينة المصححة. ولا ينجح اختبار عينة معيبة إلا إذا رُفضت للسبب المتوقع برمز الخطأ المتوقع؛ فاختلاف البصمة وحده لا يكفي، والتعطل لا يُعد رفضًا. وأُعيدت أولًا تجارب المراجعة الثماني على مدقق 4.0.1 لإثبات عيوبه.', '',
+- 'نتائج التشغيل خارج هذه الوثيقة، كي لا تحكم الوثيقة على نفسها: `revision-4.0.2-validation-results.json` و`revision-4.0.2-mutation-tests.csv` في حزمة التسليم.', '']
++ 'نتائج التشغيل خارج هذه الوثيقة، كي لا تحكم الوثيقة على نفسها: `revision-4.0.2-validation-results.json` و`revision-4.0.2-mutation-tests.csv` في حزمة التسليم.', '',
++ '**مدقق ثانٍ.** كتب منفّذ آخر `verify_r402_independent.py` من عقد مكتوب (`CONTRACT.md`)، دون أن يُعطى المدقق الأول ولا المولد، لأن المؤلف الواحد قد يكرر الفهم الخاطئ نفسه في الأداتين. يستعمل رموز الخروج نفسها، ولا يحتاج أداة خارجية لفحص نموذج الفواتير. وكُتبت عينات قبوله وتوقعاتها منفصلة عنه، ومنها عينات يُسجَّل فيها التعديل المعيب في 24.10 كي لا يكشفها فحص الحفظ وحده. ملفاته في `evidence-4.0.2/independent/`، ونتائجه في `revision-4.0.2-independent-validation.json` و`revision-4.0.2-acceptance-tests.csv`. ولا يُعد أي من المدققين مراجعًا بشريًا مستقلًا (17.6).', '']
+--- round1/tools/r402_text.py
++++ round2/tools/r402_text.py
+@@ -85,12 +85,15 @@
+     dict(id='K29', f='H01', line=7502, kind='sub', old='| حماية السياق عبر المحولات والجواز بعد اعتماد U39 |',
+          new='| حماية السياق عبر المحولات. جزء الجواز مشروط: لا يُقبل ولا يدخل GATE-3 قبل RFC البند U39 وقبول حزمته (حافة مشروطة) |',
+          why='النص كان يربط حزمة مخططة ببند بحثي دون إعلان الحافة المشروطة.'),
+-    dict(id='K30', f='RN-L51', line=7515, kind='sub', old='| تتبع كامل للأثر والمتطلبات والاختبارات |',
+-         new='| تتبع كامل للأثر والمتطلبات والاختبارات. لا يصلح بديلًا لسجل U49-core ومدققه عند رفض U49، لأنه في المرحلة 4 (15.9) |',
+-         why='توضيح أن U43-full ليس مسار الرفض.'),
++    dict(id='K30', f='RN-L51', line=7515, kind='sub',
++         old='| تتبع كامل للأثر والمتطلبات والاختبارات | كشف فقد بند أو معيار أو نتيجة في جدول التتبع الكامل · PS-64 ·',
++         new='| تتبع كامل للأثر والمتطلبات والاختبارات. لا يصلح بديلًا لسجل U49-core ومدققه عند رفض U49، لأنه في المرحلة 4 (15.9) | كشف فقد بند أو معيار أو نتيجة في جدول التتبع الكامل · Q089، Q091، PS-64 ·',
++         why='توضيح أن U43-full ليس مسار الرفض، وإكمال مراجع الصف: Q089 وQ091 مسندان إليه في 22.6 و22.18 ولم يذكرهما (H06).'),
+     dict(id='K31', drops=['1.0.0'], f='RN-L52', line=7691, kind='sub', old='"record_schema_version": "1.0.0"', new='"record_schema_version": "2.0.0"', why='توحيد إصدار المخطط في الأمثلة.'),
+     dict(id='K32', drops=['4.0.1'], f='RN-L52', line=7692, kind='sub', old='"document_revision": "4.0.1"', new='"document_revision": "4.0.2"', why='توحيد مراجعة الوثيقة في الأمثلة.'),
+     dict(id='K33', drops=['NOT_STARTED'], f='RN-L52', line=7793, kind='sub', old='"phase_acceptance": "NOT_STARTED"', new='"phase_acceptance": null', why='قبول المرحلة مرجع قرار أو `null`.'),
+     dict(id='K34', drops=['1.0.0'], f='RN-L52', line=7811, kind='sub', old='"record_schema_version": "1.0.0"', new='"record_schema_version": "2.0.0"', why='توحيد إصدار المخطط في الأمثلة.'),
+     dict(id='K35', drops=['4.0.1'], f='RN-L52', line=7820, kind='sub', old='"source_revision": "4.0.1"', new='"source_revision": "4.0.2"', why='توحيد مراجعة الوثيقة في الأمثلة.'),
++    dict(id='K36', f='H05', line=5999, kind='sub', old='إصداره `1.0.0`، ويُنشر', new='إصداره `2.0.0` (كان `1.0.0` في 4.0.1)، ويُنشر',
++         why='فقرة الافتتاح في 20.7 بقيت على إصدار المخطط السابق، فناقضت الجدول والأمثلة والمخططات المنشورة.'),
+ ]
+--- round1/tools/trace402.py
++++ round2/tools/trace402.py
+@@ -8,16 +8,15 @@
+ 
+ usage: trace402.py ROOT LINEMAP_JSON PROVENANCE_401_CSV OUT_CSV OUT_JSON
+ """
+-import csv, difflib, hashlib, json, re, sys
++import collections, csv, difflib, hashlib, json, os, re, sys
+ 
+ DOC = 'docs/strategy/vcgf-unified-master-blueprint.ar.md'
+ ARCH = 'docs/project-history/strategy-2026-12/r401/revision-4.0.1.ar.md.txt'
+ ZIP = 'docs/project-history/strategy-2026-12/r401/VCGF-docs-strategy-2026-12-r4.zip'
+ BASE_SHA = 'f0d0b5469b6beb8a2c04a612650684658994068ae62ffd3e3167b9e5b71e96e6'
+ ZIP_SHA = '5061505b8e0f590f7b5f57282ebe2a56113e64a96e870ace435435aba77c440b'
+-NEG = {'لا', 'ليس', 'ليست', 'لن', 'لم', 'غير', 'دون', 'بلا', 'بدون', 'ولا', 'ولم', 'ولن', 'وليس', 'NOT', 'not'}
+-IDRX = (r'(?:Q\d{3}|A\d{2}|PS-\d{2}|AUD-\d{2}|BIN-\d{2}|API-\d{2}|IMP-\d{2}|NUM-\d{2})|(?:W00|U\d{2}(?:-core|-full)?)'
+-        r'|GATE-\d\+?|[A-Z][A-Z_]{3,}')
++CRIT = re.compile(r'(?<![A-Za-z0-9_-])(?:Q\d{3}|(?:[ATX]|(?:PS|AUD|BIN|API|IMP|NUM|OTP|INV)-)\d{2}|U\d{2}(?:-core|-full)?|W00|GATE-\d\+?)(?![A-Za-z0-9_-])'
++                  r'|\b(?:لا|ليس|ليست|لن|لم|غير|دون|بلا|بدون|ولا|ولم|ولن|وليس|NOT|not)\b|(?<![A-Za-z0-9_])[A-Z][A-Z_]{3,}(?![A-Za-z0-9_])|\d+(?:[.,]\d+)*')
+ 
+ 
+ def h(s):
+@@ -25,9 +24,8 @@
+ 
+ 
+ def crit(s):
+-    t = set(re.findall(r'\d+(?:[.,]\d+)*', s))
+-    t |= {w for w in re.findall(r'[\w\u0600-\u06FF]+', s) if w in NEG}
+-    return t | set(re.findall(IDRX, s))
++    """Counted, non-overlapping tokens; same rule as r402.py and independent/CONTRACT.md."""
++    return collections.Counter(CRIT.findall(s))
+ 
+ 
+ def cells(row):
+@@ -55,6 +53,10 @@
+     for nl, kind, bl, xid in lm:
+         if kind in ('IDENTICAL', 'EDITED_IN_PLACE'):
+             fwd[bl] = (nl, kind, xid)
++    repl = collections.defaultdict(list)          # only the lines that replace a corrected line, never its neighbours
++    for nl, kind, bl, xid in lm:
++        if kind in ('EDITED_IN_PLACE', 'EDITED_CONTINUATION'):
++            repl[bl].append(new[nl - 1])
+     rows = []
+     restored = []
+     for bl, text in enumerate(base, 1):
+@@ -68,7 +70,7 @@
+         else:
+             assert e and e['k'] == xid and e['old'] == text, bl
+             restored.append(e['old'])
+-            miss = sorted(crit(text) - crit(new[nl - 1] + ' ' + ' '.join(new[nl:nl + 3])))
++            miss = sorted(crit(text) - crit(' '.join(repl[bl])))
+             tok = 'kept' if not miss else ('declared-drop:' + ' '.join(miss) if set(miss) <= set(e['drops']) else 'UNDECLARED:' + ' '.join(miss))
+             reason = e['why']
+         rows.append(dict(direction='FWD', granularity='line', r401_line=bl, r401_sha256=h(text), r402_line=nl,
+@@ -92,14 +94,15 @@
+     rtxt = '\n'.join(restored) + '\n'
+     sm = difflib.SequenceMatcher(None, base, new, autojunk=False)
+     diff_changed = sorted({bl for op, a1, a2, _, _ in sm.get_opcodes() if op != 'equal' for bl in range(a1 + 1, a2 + 1)})
++    zip_sha = hashlib.sha256(open(f'{root}/{ZIP}', 'rb').read()).hexdigest() if os.path.isfile(f'{root}/{ZIP}') else None
+     proof = {
+         '$comment': 'SPDX-FileCopyrightText: 2026 Eng. Hamada Sami; SPDX-License-Identifier: Apache-2.0',
+         'in_body_completeness': {'method': '4.0.1 rebuilt from the 4.0.2 body: identical lines by the line map, edited lines from the 24.10 history fences',
+                                  'restored_sha256': h(rtxt), 'expected_sha256': BASE_SHA, 'ok': h(rtxt) == BASE_SHA},
+         'byte_restorability': {'archive_body_sha256': hashlib.sha256(base_bytes).hexdigest(),
+-                               'zip_sha256': hashlib.sha256(open(f'{root}/{ZIP}', 'rb').read()).hexdigest(),
++                               'zip_sha256': zip_sha,        # None inside the repository, which does not accept ZIP files (ARCHIVES-OUTSIDE-REPO.md)
+                                'ok': hashlib.sha256(base_bytes).hexdigest() == BASE_SHA and
+-                               hashlib.sha256(open(f'{root}/{ZIP}', 'rb').read()).hexdigest() == ZIP_SHA},
++                               zip_sha in (None, ZIP_SHA)},
+         'cross_check': {'edited_lines_by_line_map': sorted(hist), 'changed_lines_by_independent_diff': diff_changed,
+                         'ok': sorted(hist) == diff_changed},
+         'undeclared_token_losses': [r for r in rows if r['tokens_status'].startswith('UNDECLARED')],
+@@ -108,7 +111,7 @@
+     with open(out_csv, 'w', encoding='utf-8', newline='') as fh:
+         w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
+         w.writeheader(); w.writerows(rows)
+-    json.dump(proof, open(out_json, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
++    json.dump(proof, open(out_json, 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=1)
+     print(json.dumps({k: v.get('ok') if isinstance(v, dict) else len(v) if isinstance(v, list) else v for k, v in proof.items() if k != '$comment'}, ensure_ascii=False))
+     return 0 if all(proof[k]['ok'] for k in ('in_body_completeness', 'byte_restorability', 'cross_check')) and not proof['undeclared_token_losses'] else 1
+ 
+--- round1/tools/validate_r402.py
++++ round2/tools/validate_r402.py
+@@ -888,7 +888,7 @@
+     else:
+         lo = max([h for h, _, _ in d.heads if h < a] or [0])
+         snippet = '\n'.join(L[lo:b + 1]) + '\n'
+-        r = subprocess.run(['pandoc', '-f', 'gfm', '-t', 'html'], input=snippet, capture_output=True, text=True, timeout=60)
++        r = subprocess.run(['pandoc', '-f', 'gfm', '-t', 'html'], input=snippet, capture_output=True, text=True, encoding='utf-8', timeout=60)
+         if r.returncode != 0:
+             C.checks['invoice_render'] = dict(status='UNDECIDED', errors=0, note='pandoc failed')
+         else:
+@@ -960,7 +960,7 @@
+            'error_codes': sorted({e['code'] for e in C.errors}), 'errors': C.errors,
+            'verdict': verdict, 'exit_code': code, 'seconds': round(time.time() - t0, 2)}
+     try:
+-        with open(a.report, 'w', encoding='utf-8') as fh:
++        with open(a.report, 'w', encoding='utf-8', newline='\n') as fh:
+             json.dump(rep, fh, ensure_ascii=False, indent=1)
+     except OSError as e:
+         print(f'cannot write report: {e}', file=sys.stderr)

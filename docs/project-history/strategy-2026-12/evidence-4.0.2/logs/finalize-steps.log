@@ -1,0 +1,18 @@
+[exit 0] prepare-a: python <root>/docs/project-history/strategy-2026-12/evidence-4.0.2/tools/prepare_inputs.py <root> <work>/src-a
+[exit 0] build-a: python <root>/docs/project-history/strategy-2026-12/evidence-4.0.2/tools/build402.py <work>/src-a <work>/build-a
+[exit 0] prepare-b: python <root>/docs/project-history/strategy-2026-12/evidence-4.0.2/tools/prepare_inputs.py <root> <work>/src-b
+[exit 0] build-b: python <root>/docs/project-history/strategy-2026-12/evidence-4.0.2/tools/build402.py <work>/src-b <work>/build-b
+[exit 0] trace: python <root>/docs/project-history/strategy-2026-12/evidence-4.0.2/tools/trace402.py <root> <work>/build-a/logs/r402/r402-linemap.json <root>/docs/project-history/strategy-2026-12/evidence-4.0.1/logs/line-provenance.csv <work>/results/revision-4.0.2-source-traceability.csv <work>/results/trace-proofs.json
+[exit 0] independent-strict: python <root>/docs/project-history/strategy-2026-12/evidence-4.0.2/independent/verify_r402_independent.py <root> --mode strict --repo <repo> --report <work>/logs/independent-strict.json
+[exit 0] independent-report: python <root>/docs/project-history/strategy-2026-12/evidence-4.0.2/independent/verify_r402_independent.py <root> --mode report --repo <repo> --report <work>/logs/independent-report.json
+[exit 11] independent-strict-without-repo: python <root>/docs/project-history/strategy-2026-12/evidence-4.0.2/independent/verify_r402_independent.py <root> --mode strict --report <work>/logs/independent-strict-without-repo.json
+[exit 0] first-strict: python <root>/docs/project-history/strategy-2026-12/evidence-4.0.2/tools/validate_r402.py <root> --mode strict --repo <repo> --report <work>/logs/first-strict.json
+[exit 0] unit-tests: python -m pytest docs/project-history/strategy-2026-12/evidence-4.0.2/independent/tests -q -p no:cacheprovider
+[exit 0] acceptance: python <root>/docs/project-history/strategy-2026-12/evidence-4.0.2/independent/acceptance_r402.py <root> <repo> <work>/acceptance --first <root>/docs/project-history/strategy-2026-12/evidence-4.0.2/tools/validate_r402.py
+[exit 0] r401-build-1: python -c <shim> tools/build_r4.py
+[exit 0] r401-audit-1: python -c <shim> tools/audit_r401.py
+[exit 0] r401-build-2: python -c <shim> tools/build_r4.py
+[exit 0] r401-audit-2: python -c <shim> tools/audit_r401.py
+[exit 0] first-suite: python <root>/docs/project-history/strategy-2026-12/evidence-4.0.2/tools/mutate_r402.py <root> <work>/r401 <repo> <work>/first-suite
+[exit 0] lint: python <root>/docs/project-history/strategy-2026-12/evidence-4.0.2/tools/lint402.py <root> <repo> <work>/logs/lint.json
+[exit 0] closure: python <root>/docs/project-history/strategy-2026-12/evidence-4.0.2/tools/closure402.py <root> <work>/results/revision-4.0.2-mutation-tests.csv <work>/results/revision-4.0.2-acceptance-tests.csv <work>/results/revision-4.0.2-validation-results.json <work>/results/revision-4.0.2-findings-closure.csv

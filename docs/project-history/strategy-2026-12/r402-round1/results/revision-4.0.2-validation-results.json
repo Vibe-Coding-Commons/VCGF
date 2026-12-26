@@ -1,0 +1,288 @@
+{
+ "$comment": "SPDX-FileCopyrightText: 2026 Eng. Hamada Sami; SPDX-License-Identifier: Apache-2.0",
+ "revision": "4.0.2",
+ "as_of": "2026-12-25",
+ "strict": {
+  "tool": "4.0.2-validator-1",
+  "mode": "strict",
+  "verdict": "PASS",
+  "exit_code": 0,
+  "error_count": 0,
+  "error_codes": [],
+  "checks": {
+   "preservation": {
+    "status": "PASS",
+    "errors": 0
+   },
+   "structure": {
+    "status": "PASS",
+    "errors": 0
+   },
+   "file_links": {
+    "status": "PASS",
+    "errors": 0
+   },
+   "matrix": {
+    "status": "PASS",
+    "errors": 0
+   },
+   "dependencies": {
+    "status": "PASS",
+    "errors": 0
+   },
+   "gates": {
+    "status": "PASS",
+    "errors": 0
+   },
+   "reverse_index": {
+    "status": "PASS",
+    "errors": 0
+   },
+   "batches": {
+    "status": "PASS",
+    "errors": 0
+   },
+   "journeys": {
+    "status": "PASS",
+    "errors": 0
+   },
+   "branch_register": {
+    "status": "PASS",
+    "errors": 0
+   },
+   "decisions": {
+    "status": "PASS",
+    "errors": 0
+   },
+   "json_contracts": {
+    "status": "PASS",
+    "errors": 0
+   },
+   "governance": {
+    "status": "PASS",
+    "errors": 0
+   },
+   "invoice_render": {
+    "status": "PASS",
+    "errors": 0
+   },
+   "invoice_demo": {
+    "status": "PASS",
+    "errors": 0
+   },
+   "counts": {
+    "status": "INFO",
+    "refs": 322,
+    "packages": 66,
+    "research": 5,
+    "doc_lines": 8681
+   }
+  },
+  "inputs": {
+   "docs/strategy/vcgf-unified-master-blueprint.ar.md": "f39fae0ac9f36f91b00b546bf5aec3b0eebebecdb81bf5fd2cd5685bd888ea18",
+   "docs/strategy/vcgf-local-branch-register.csv": "a589f5e13936d8a8351c90f24ede811ef1c852fe2e76efab8a622966619f44f2",
+   "docs/strategy/branch-register/vcgf-branch-template.csv": "7c338912f721c04e404ef3e6c722e147aa386e6e47e757638e19baa3766f1991",
+   "docs/strategy/branch-register/vcgf-branch-run-log.csv": "9e5361443c93b27942d7897c4e25aee7f13d86e177584da80776f30a97db151f",
+   "docs/project-history/strategy-2026-12/r401/revision-4.0.1.ar.md.txt": "433a8cd4678b096082680110730cd909ba9c59b2af0986af14fe8e05f88a3cc1",
+   "docs/strategy/schemas/wp_record.schema.json": "a51cea8b6ef457e9b6d4d877d7f0aed8c8823ab1bc1008c45ef11138763171d8",
+   "docs/strategy/schemas/local_trace_record.schema.json": "fe9f874bb7bee13dba690d78eb4cdee197099036b6ea1d2c42646a268b99fb75",
+   "docs/strategy/schemas/decision_record.schema.json": "8e15e3266122685ab907818f06d10dddcdf1bf32d8282b3d400fd5ffacf0223e"
+  },
+  "seconds": 5.67
+ },
+ "report_mode": {
+  "verdict": "PASS",
+  "exit_code": 0,
+  "error_count": 0
+ },
+ "strict_without_repository": {
+  "verdict": "BLOCKED_UNDECIDED",
+  "exit_code": 11,
+  "note": "روابط الملفات إلى المستودع لا تُحسم دون --repo، فيرجع المدقق 11 ولا يدّعي اجتيازًا"
+ },
+ "proofs": {
+  "in_body_completeness": {
+   "method": "4.0.1 rebuilt from the 4.0.2 body: identical lines by the line map, edited lines from the 24.10 history fences",
+   "restored_sha256": "f0d0b5469b6beb8a2c04a612650684658994068ae62ffd3e3167b9e5b71e96e6",
+   "expected_sha256": "f0d0b5469b6beb8a2c04a612650684658994068ae62ffd3e3167b9e5b71e96e6",
+   "ok": true
+  },
+  "byte_restorability": {
+   "archive_body_sha256": "f0d0b5469b6beb8a2c04a612650684658994068ae62ffd3e3167b9e5b71e96e6",
+   "zip_sha256": "5061505b8e0f590f7b5f57282ebe2a56113e64a96e870ace435435aba77c440b",
+   "ok": true
+  },
+  "cross_check": {
+   "edited_lines_by_line_map": [
+    10,
+    17,
+    23,
+    43,
+    45,
+    46,
+    116,
+    120,
+    125,
+    137,
+    144,
+    156,
+    4032,
+    4262,
+    5008,
+    5926,
+    5927,
+    5948,
+    6004,
+    6007,
+    6015,
+    7328,
+    7342,
+    7350,
+    7352,
+    7354,
+    7355,
+    7356,
+    7502,
+    7515,
+    7691,
+    7692,
+    7793,
+    7811,
+    7820
+   ],
+   "changed_lines_by_independent_diff": [
+    10,
+    17,
+    23,
+    43,
+    45,
+    46,
+    116,
+    120,
+    125,
+    137,
+    144,
+    156,
+    4032,
+    4262,
+    5008,
+    5926,
+    5927,
+    5948,
+    6004,
+    6007,
+    6015,
+    7328,
+    7342,
+    7350,
+    7352,
+    7354,
+    7355,
+    7356,
+    7502,
+    7515,
+    7691,
+    7692,
+    7793,
+    7811,
+    7820
+   ],
+   "ok": true
+  },
+  "undeclared_token_losses": [],
+  "counts": {
+   "r401_lines": 8284,
+   "r402_lines": 8681,
+   "identical": 8249,
+   "edited": 35,
+   "rows": 17012
+  }
+ },
+ "rebuild": {
+  "identical": true,
+  "clean_build_1_vs_2": true,
+  "clean_build_vs_rebuild_from_delivered_tree": true,
+  "delivered_vs_build": true,
+  "files": 8,
+  "base_4.0.1_rebuild_matches_pin": true
+ },
+ "lint": {
+  "files_checked": 65,
+  "errors": 0
+ },
+ "mermaid": [
+  "0 OK svg 56101",
+  "1 OK svg 21831",
+  "2 OK svg 24568"
+ ],
+ "mutation": {
+  "total": 135,
+  "pass": 135,
+  "fail": 0,
+  "not_run": 1,
+  "faulty_samples": 52,
+  "faulty_rejected_for_expected_reason": 52,
+  "faulty_passed_undetected": 0,
+  "by_category": {
+   "clean_sample:PASS": 12,
+   "composite:PASS": 1,
+   "corrected_sample:PASS": 51,
+   "faulty_sample:PASS": 50,
+   "old_auditor_reproduction:PASS": 8,
+   "persistence_in_process:PASS": 7,
+   "validator_failure:PASS": 6
+  }
+ },
+ "recount": {
+  "refs": 322,
+  "packages_incl_optional": 66,
+  "research": 5,
+  "Q": 126,
+  "A": 12,
+  "PS": 64,
+  "ops_rules": 120,
+  "T": 24,
+  "X": 10,
+  "OTP": 17,
+  "INV": 9,
+  "branches_work_register": 966,
+  "doc_lines": 8681,
+  "doc_bytes": 1198108
+ },
+ "recount_ok": {
+  "refs": true,
+  "packages_incl_optional": true,
+  "research": true,
+  "Q": true,
+  "A": true,
+  "PS": true,
+  "ops_rules": true,
+  "T": true,
+  "X": true,
+  "OTP": true,
+  "INV": true,
+  "branches_work_register": true
+ },
+ "not_run": [
+  "تشغيل الفروع الـ966 في منتج",
+  "نموذج الفواتير في متصفح",
+  "CI المستودع واختباراته (pytest) وسكربتاته",
+  "إصلاحات G25–G29 في المستودع",
+  "أداة ترحيل سجلات wp_record من 1.0.0 إلى 2.0.0"
+ ],
+ "final_gate": {
+  "conditions": {
+   "clean_tree_passes_strict": true,
+   "every_faulty_sample_rejected_for_expected_reason": true,
+   "all_tests_passed": true,
+   "corrected_samples_pass": true,
+   "content_preserved_in_body": true,
+   "history_bytes_restorable": true,
+   "build_reproducible": true,
+   "repository_rules": true,
+   "recount_matches": true
+  },
+  "status": "VERIFIED",
+  "package_reverification": "يجري بعد إنشاء ZIP خارجها، لأن الحزمة لا تحمل نتيجة فحص نفسها"
+ }
+}
