@@ -11,7 +11,7 @@ GitHub: https://github.com/Vibe-Coding-Commons
 
 [العربية → README.ar.md](README.ar.md)
 
-![Version](https://img.shields.io/badge/version-1.4.1-blue) ![Release candidate](https://img.shields.io/badge/v1.4.1-release_candidate-orange) ![License](https://img.shields.io/badge/license-Apache--2.0-blue)
+![Version](https://img.shields.io/badge/version-1.4.1-blue) [![Latest release](https://img.shields.io/github/v/release/Vibe-Coding-Commons/VCGF?label=latest%20release)](https://github.com/Vibe-Coding-Commons/VCGF/releases) ![License](https://img.shields.io/badge/license-Apache--2.0-blue)
 
 **Build faster with AI — without giving up control of security, architecture, data, and release quality.**
 
@@ -19,9 +19,89 @@ VCGF is an open, vendor-neutral governance, security, privacy, and engineering f
 
 > **Start here:** [5-minute quick start](#5-minute-quick-start) · [Choose a platform](#supported-ai-coding-platforms) · [Install VCGF](#install-vcgf) · [Daily user guide](docs/user-guide.md) · [Technical specification](spec/VCGF-CORE.md)
 
+## What's new in VCGF v1.4.1
+
+**Status:** v1.4.1 is a patch release over v1.4.0. Signed releases, with checksums and an SBOM, are listed on the [Releases page](https://github.com/Vibe-Coding-Commons/VCGF/releases). If v1.4.1 is not listed there, this source is still a release candidate. A published release does not certify any application that uses VCGF.
+
+### In brief
+
+| Change | What it means for you |
+|---|---|
+| Duplicate YAML keys are rejected | An edit can no longer be ignored without a message because the same key appears again further down. The error names both lines. |
+| The applicability matrix is clean | Four UX controls were defined twice. Each has one definition now, and task routing gives the same result as before. |
+| CI permissions are narrower | Only the CodeQL job can write security results. The job that installs dependencies is read-only. |
+| The governance guard fails closed | If the guard cannot read its list of protected files, it blocks the edit instead of letting it through. |
+| Strategy document added | A long-term development plan (Revision 4.0.2, in Arabic) is available to read. It is a proposal and changes no rule. |
+
+**Nothing else changes:** no control, profile, schema, contract or routing rule. Everything described under [v1.4.0](#vcgf-v140--whats-new-in-the-repository) is part of v1.4.1.
+
+### In detail
+
+#### 1. Duplicate YAML keys are rejected
+
+YAML requires each key in a block to be unique, but the common Python loader keeps the last definition without a message. In v1.4.0, changing the first definition of `VCGF-UX-001` in `spec/applicability-matrix.yaml` had no effect, and the validator still passed.
+
+- `runtime/strict_yaml.py` is now the only YAML loader in `runtime/` and `scripts/`. It checks every level of the file and rejects a repeated key whether the two definitions are identical or different.
+- This covers routing, profiles, contracts, compliance, acceptance, UI selection, the governance guard and every validator.
+- The error gives the file, the key and both positions:
+
+```text
+profile.yaml: duplicate key 'required_controls' at line 14, column 1; first defined at line 9, column 1
+```
+
+- YAML merge keys (`<<`) still work. The exact policy is in the [runtime guide](docs/runtime-guide.md).
+
+#### 2. One definition for each UX control
+
+`VCGF-UX-001` to `VCGF-UX-004` appeared twice in the applicability matrix with identical text. The second copy is removed. The loaded data was compared before and after: 88 controls, same content, same order.
+
+#### 3. Narrower CI permissions
+
+The supply-chain workflow gave permission to write security results to all of its jobs, including the one that installs packages. The default is now read-only, and only the `codeql` job has the write permission. A test checks the permissions of every workflow and fails if one becomes wider.
+
+#### 4. The governance guard fails closed
+
+`scripts/hooks/guard-governance-files.py` blocks unapproved edits to protected files when you enable it. When it could not load the list of those files, it ended with a general error code instead of the block code. It now returns a block decision with the reason.
+
+#### 5. Strategy document (proposal)
+
+[Revision 4.0.2](docs/strategy/vcgf-unified-master-blueprint.ar.md) describes the planned development of VCGF: strategy, architecture, security, quality, user experience and operations, with work packages in [`docs/kickoff/`](docs/kickoff/README.ar.md) and its evidence in [`docs/project-history/strategy-2026-12/`](docs/project-history/strategy-2026-12/README.md). It is not adopted and is not part of the VCGF specification.
+
+### What v1.4.1 contains
+
+| Part | Contents |
+|---|---|
+| Controls | 88 in 18 domains: 77 MUST, 2 MUST NOT, 9 SHOULD |
+| Profiles | Baseline requires 25 controls, Production 79, High-Assurance 88 |
+| Platforms | 7 supported adapters: Generic, Lovable, Claude Code, Bolt, v0, Replit and Cursor. ChatGPT is a candidate |
+| Task Router | 29 capabilities and 21 task intents; it loads only the rules that the task needs |
+| Acceptance | 395 test definitions: 20 test VCGF itself and are executed here; 375 are for your application and need your evidence |
+| Smart UI standards | 36 components, 24 interaction patterns, 20 screen compositions, 18 journeys |
+| Working documents | 24 templates and prompts, 7 checklists, 4 playbooks |
+| Automation | 21 validators in the release gate, 10 GitHub workflows, dependency audit, SBOM and CodeQL |
+
+### Upgrade from v1.4.0
+
+1. Replace the framework files with the v1.4.1 files. Keep your own project context, profile choice and evidence.
+2. If you maintain your own VCGF YAML files, check each one from the VCGF folder. A file with a duplicate key loaded before and is now an error:
+
+```bash
+python -c "import sys; from runtime import strict_yaml; strict_yaml.load_file(sys.argv[1]); print('OK')" path/to/file.yaml
+```
+
+3. Run `python scripts/release-quality-gate.py`.
+
+### Known limits
+
+- No independent reviewer has reviewed this release.
+- Three known gaps inside the frozen Smart UI package (G26, G27 and G28) wait for a separate package revision.
+- Passing these checks says that the framework source is consistent. It does not certify your application.
+
+Full notes: [v1.4.1 release notes](docs/quality/v1.4/release-notes-v1.4.1.md) · [release checklist](docs/quality/v1.4/release-checklist-v1.4.1.md) · [CHANGELOG](CHANGELOG.md)
+
 ## VCGF v1.4.0 — what's new in the repository
 
-**Source status (26 December 2026):** This source identifies itself as **v1.4.1, a release candidate**: a patch over v1.4.0 that rejects duplicate YAML keys and narrows one CI permission ([release notes](docs/quality/v1.4/release-notes-v1.4.1.md)). It is not signed or published. The latest published GitHub Release is [v1.4.0](https://github.com/Vibe-Coding-Commons/VCGF/releases/tag/v1.4.0) (27 October 2026). Public source availability, a signed release, and production acceptance are different milestones.
+**Published:** 27 October 2026 as a [signed release](https://github.com/Vibe-Coding-Commons/VCGF/releases/tag/v1.4.0). v1.4.1 includes all of it.
 
 **The main improvement:** v1.4.0 turns VCGF's standards into a more selective, testable, evidence-aware engineering workflow. It improves *which* controls are loaded, *why* they apply, *how* compliance can be checked, and *how much* context an AI agent needs. It builds on the Smart UI standards introduced in v1.3.0; it does **not** claim to ship a production UI component library or certify any downstream application.
 
@@ -100,6 +180,7 @@ v1.3.0 introduced the Smart UI Components & Interaction Standards v1.0.0 specifi
 
 ## Table of contents
 
+- [What's new in VCGF v1.4.1](#whats-new-in-vcgf-v141)
 - [What's new in VCGF v1.4.0](#vcgf-v140--whats-new-in-the-repository)
 
 - [What is VCGF?](#what-is-vcgf)
@@ -248,7 +329,7 @@ Adapter status is read from each canonical `adapter.yaml`. A stable framework do
 7. Copy/paste/upload only the files listed by your platform guide.
 8. Start a new AI session and run the activation check.
 
-You do **not** need to copy all 84 control files into every AI chat.
+You do **not** need to copy all 88 control files into every AI chat.
 
 ## Developer setup — Git
 
@@ -263,11 +344,11 @@ Then follow the [platform setup guide](docs/platform-guides/README.md). Git is u
 
 # Choose a profile
 
-| Profile | Choose it when... | v1.0.0 control expectation |
+| Profile | Choose it when... | v1.4.1 control expectation |
 |---|---|---:|
 | **Baseline** | Prototype, experiment, internal PoC, or other low-risk use. | 25 required controls |
-| **Production** | Real users, employees, customers, business data, internet exposure, or planned production use. | 77 required controls |
-| **High-Assurance** | Sensitive institutional, regulated, or high-impact system. | All 84 controls |
+| **Production** | Real users, employees, customers, business data, internet exposure, or planned production use. | 79 required controls |
+| **High-Assurance** | Sensitive institutional, regulated, or high-impact system. | All 88 controls |
 
 Profiles are not marketing tiers. They change the required controls and evidence. The canonical requirements are in each `profiles/<profile>/profile.yaml`.
 

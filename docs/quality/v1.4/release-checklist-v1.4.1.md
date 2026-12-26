@@ -1,7 +1,7 @@
 <!-- SPDX-FileCopyrightText: 2026 Eng. Hamada Sami | SPDX-License-Identifier: Apache-2.0 | Founder & Maintainer: Eng. Hamada Sami -->
-# VCGF v1.4.1 — Release checklist (candidate; not signed, not published)
+# VCGF v1.4.1 — Release checklist
 
-Status values: DONE (verified; evidence named), PENDING (not done yet). Local results are not CI results. The rules in section C of the [v1.4.0 checklist](release-checklist-v1.4.0.md) apply here too.
+Status values: DONE (verified; evidence named), NOT DONE (skipped), PENDING (not done yet). Local results are not CI results. The rules in section C of the [v1.4.0 checklist](release-checklist-v1.4.0.md) apply here too.
 
 ## A. Local checks (Windows 11, Python 3.14)
 
@@ -20,10 +20,11 @@ The full suite and the CI commands ran on the candidate tree after the owner app
 
 | # | Action | Owner | Status |
 |---|---|---|---|
-| B1 | Approve the scope of `baseline-compatibility-v1.4.1.json` | repository owner | DONE (2026-12-26; recorded in the file, not signed) |
-| B2 | Merge pull request 25 (strategy document), which this candidate is based on | repository owner | PENDING |
-| B3 | Push `release/v1.4.1`, open its pull request and see every check pass. For G29, confirm that the dependency job passes and that CodeQL uploads its results | maintainer | PENDING |
-| B4 | Review by a non-author | repository owner | PENDING (finding V13-002 is open) |
-| B5 | Merge to `main` | repository owner | PENDING |
-| B6 | Create the signed tag `v1.4.1` on the merged commit | release maintainer | PENDING |
-| B7 | Run `release.yml` for the tag, review the draft, then publish it | release maintainer | PENDING |
+| B1 | Approve the scope of `baseline-compatibility-v1.4.1.json` | repository owner | DONE for the source merged in B4 (2026-12-26; recorded in the file, not signed) |
+| B2 | Merge pull request 25 (strategy document), which this candidate is based on | repository owner | DONE (2026-12-26, merge commit `ee9ffe0`) |
+| B3 | Push `release/v1.4.1`, open its pull request and see every check pass | maintainer | DONE (2026-12-26, pull request 26, 22 of 22 checks on `4b653c4`). For G29, [Supply chain run 51873405673](https://github.com/Vibe-Coding-Commons/VCGF/actions/runs/51873405673): the dependency job passed with `Contents: read` only, and CodeQL uploaded its results |
+| B4 | Merge to `main` | repository owner | DONE (2026-12-26, merge commit `fafd7f3`; its tree is identical to `4b653c4`) |
+| B5 | Review by a non-author | repository owner | NOT DONE (merged without it by owner decision; finding V13-002 is open) |
+| B6 | Update the READMEs, the notes and this checklist; approve the refreshed compatibility record; merge | repository owner | Record approved (2026-12-26; recorded in the file, not signed); DONE once this version of the checklist is on `main` |
+| B7 | Create the signed tag `v1.4.1` on the merge commit of B6 | release maintainer | PENDING |
+| B8 | Run `release.yml` for the tag, review the draft, then publish it | release maintainer | PENDING |
