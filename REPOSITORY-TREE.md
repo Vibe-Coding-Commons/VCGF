@@ -466,11 +466,15 @@ VCGF/
 │   │   │   └── release-validation-local.json
 │   │   └── v1.4
 │   │       ├── baseline-compatibility-v1.4.0-strategy-r4.0.2.json
+│   │       ├── baseline-compatibility-v1.4.1.json
 │   │       ├── baseline-compatibility-v1.4.json
 │   │       ├── PULL-REQUEST-v1.4.0.md
 │   │       ├── release-checklist-v1.4.0.md
+│   │       ├── release-checklist-v1.4.1.md
 │   │       ├── release-notes-v1.4.0.ar.md
 │   │       ├── release-notes-v1.4.0.md
+│   │       ├── release-notes-v1.4.1.ar.md
+│   │       ├── release-notes-v1.4.1.md
 │   │       ├── release-validation-local.json
 │   │       └── self-acceptance-results.json
 │   ├── references
@@ -1227,6 +1231,7 @@ VCGF/
 │   ├── router.py
 │   ├── routing-policy.yaml
 │   ├── scope_guard.py
+│   ├── strict_yaml.py
 │   ├── tokens.py
 │   ├── ui-bindings.yaml
 │   └── ui_select.py
@@ -1500,7 +1505,9 @@ VCGF/
 │       ├── test_integrations.py
 │       ├── test_profile_layer.py
 │       ├── test_runtime.py
-│       └── test_ui_select.py
+│       ├── test_strict_yaml.py
+│       ├── test_ui_select.py
+│       └── test_workflow_permissions.py
 ├── .editorconfig
 ├── .gitattributes
 ├── .gitignore

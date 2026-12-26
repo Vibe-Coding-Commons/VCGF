@@ -11,6 +11,22 @@ GitHub: https://github.com/Vibe-Coding-Commons
 
 This project follows a Keep a Changelog-style release history and Semantic Versioning.
 
+## [1.4.1] - 2026-12-26 — Duplicate YAML keys rejected, CI permission narrowed (release candidate; not signed or published)
+
+### Fixed
+- Duplicate keys in YAML are rejected at parse level, at every depth, whether the repeated definitions are identical or different; the error names both positions (gap G25). Before, the last definition won without a message, so an edit to the first one was lost while every validator passed. `runtime/strict_yaml.py` is now the only YAML loader in `runtime/` and `scripts/`; its merge policy (`<<`) is documented there and in `docs/runtime-guide.md`.
+- `spec/applicability-matrix.yaml` defined VCGF-UX-001 to VCGF-UX-004 twice with identical text. The second block is removed; the loaded data is unchanged (88 controls).
+- `.github/workflows/supply-chain.yml` gave `security-events: write` to every job. The workflow level is now `contents: read` only and the permission stays on the `codeql` job alone (gap G29).
+- The governance guard hook blocks the call when `platforms/enforcement-matrix.yaml` cannot be loaded. Before, the script ended with an exit code that is not a block.
+
+### Added
+- `tests/scenarios/test_strict_yaml.py` and `tests/scenarios/test_workflow_permissions.py`.
+- Strategy document Revision 4.0.2 with its evidence, under `docs/strategy/`, `docs/project-history/strategy-2026-12/` and `docs/kickoff/`. Adding it does not adopt it.
+
+### Unchanged
+- No control, profile, schema, contract or routing rule changes. A YAML file with a duplicate key that loaded before is now an error.
+- Details: [English release notes](docs/quality/v1.4/release-notes-v1.4.1.md), [Arabic release notes](docs/quality/v1.4/release-notes-v1.4.1.ar.md).
+
 ## [1.4.0] - 2026-10-26 — Architecture, governance, context efficiency, verification and enforcement (source merged to main; signed GitHub Release not yet published)
 
 ### Release state and verification

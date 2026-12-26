@@ -13,8 +13,7 @@ Defined is not executed. Every test carries an execution state:
 import json
 from pathlib import Path
 
-import yaml
-
+from . import strict_yaml
 from .contracts import ROOT
 
 CLAIM = 'acceptance definitions; framework_self results come from tests/acceptance, target_project execution and conformance belong to the target project'
@@ -56,7 +55,7 @@ def acceptance_index(root=ROOT):
     results, head = self_results(root)
     index = {}
     for path in sorted((Path(root) / 'spec' / 'acceptance').glob('*.yaml')):
-        document = yaml.safe_load(path.read_text(encoding='utf-8')) or {}
+        document = strict_yaml.load_file(path) or {}
         for control_id, entry in (document.get('controls') or {}).items():
             entry = entry or {}
             tests = [dict(t, execution=_execution(t, results, head)) for t in entry.get('tests') or []]

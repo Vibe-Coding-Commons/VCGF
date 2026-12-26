@@ -1,0 +1,93 @@
+{
+  "$comment": "SPDX-FileCopyrightText: 2026 Eng. Hamada Sami | SPDX-License-Identifier: Apache-2.0",
+  "candidate_version": "1.4.1",
+  "inherits": "docs/quality/v1.4/baseline-compatibility-v1.4.0-strategy-r4.0.2.json",
+  "baseline": "tests/fixtures/v1.0/baseline-hashes.json plus the immutable v1.2, v1.3, v1.3.1, v1.4 and strategy r4.0.2 compatibility records",
+  "review_status": "PENDING_INDEPENDENT_REVIEW",
+  "release_status": "RELEASE_CANDIDATE__NOT_PUBLISHED__NOT_SIGNED",
+  "owner_approval": {
+    "status": "APPROVED",
+    "approved_by": "founder",
+    "approved_at": "2026-12-26T03:35:17+03:00",
+    "reference": "Owner message in the working session: «نعم، أعتمد السجل باسم founder وأنشئ commit محليًا دون دفع». Identity taken from the session context; not signed in the repository."
+  },
+  "notes": "Patch over v1.4.0 for gaps G25 (duplicate YAML keys) and G29 (workflow permission). This record is a cumulative delta over the earlier immutable records and does not rewrite them. No control, profile, schema, contract or routing rule changes. It does not imply publication, signature, independent review or production admission. The two listings enumerate tracked files: adding, removing or renaming a tracked file requires regenerating them and refreshing this record.",
+  "allowed_original_file_changes": {
+    "CHANGELOG.md": {
+      "sha256_lf": "0198530ac379b5d17c52442e41811c50b74ffccbbfa7ab67de73cce19ebc0b84",
+      "reason": "Added the 1.4.1 entry; earlier entries unchanged."
+    },
+    "CITATION.cff": {
+      "sha256_lf": "fa7cefc580e70c47098276ff539e27d858129e4199bec0f1dc5943c445af42f5",
+      "reason": "Citation version and candidate date for 1.4.1."
+    },
+    "FILE-MANIFEST.md": {
+      "sha256_lf": "63a1d2b5c30e5e5af5f4fec1cf050882b17ed9094540d68d3b1aa439ab615b3d",
+      "reason": "Regenerated with the repository generators for the 1.4.1 version column and the added files; path listing only, no original file added, removed or renamed."
+    },
+    "README.ar.md": {
+      "sha256_lf": "8727c8fec7259541e84b89766eaedb05045a7bf93276cb46dad619abb3494051",
+      "reason": "Version badges and the source status paragraph: 1.4.1 is a candidate and v1.4.0 is the latest published release."
+    },
+    "README.md": {
+      "sha256_lf": "8182cf0f98193fe6e719f8d3c32ecad5450b3efe5f75e8dbfcd9cc1bf961ec5a",
+      "reason": "Version badges and the source status paragraph: 1.4.1 is a candidate and v1.4.0 is the latest published release."
+    },
+    "REPOSITORY-TREE.md": {
+      "sha256_lf": "1b23e0ef4ce2c4d90943a197f1b30fd4ecfd01f3162d3014c58d9149d42d956c",
+      "reason": "Regenerated with the repository generators for the 1.4.1 version column and the added files; path listing only, no original file added, removed or renamed."
+    },
+    "VCGF-MANIFEST.yaml": {
+      "sha256_lf": "4201d494bed707f1f1f6855a01f449cd5b640bd3c5b86c8ecf404819925ee4ea",
+      "reason": "framework_version 1.4.1 and candidate date; release_status stays release-candidate."
+    },
+    "VERSION": {
+      "sha256_lf": "7d072b48526b023950e4c48db01e8c273554a6401119f5691e7589ba9bc65d9d",
+      "reason": "Version 1.4.1."
+    },
+    "docs/platform-guides/bolt.md": {
+      "sha256_lf": "03ff57879566c45a807dd5e87ebe7dd302c043221acfc75fe8c2a3d4f2b8bccf",
+      "reason": "Current-version references updated from 1.4.0 to 1.4.1; no guidance changed."
+    },
+    "docs/platform-guides/claude.md": {
+      "sha256_lf": "6c27eb07058e38bb6f198c07eb5dc39947ba9be3bd56f85c75c027534d051580",
+      "reason": "Current-version references updated from 1.4.0 to 1.4.1; no guidance changed."
+    },
+    "docs/platform-guides/cursor.md": {
+      "sha256_lf": "2bbd5a33484d8cc6849ee43a072ae31bf56fa26b18bba4bbf12311de74b3769d",
+      "reason": "Current-version references updated from 1.4.0 to 1.4.1; no guidance changed."
+    },
+    "docs/platform-guides/generic.md": {
+      "sha256_lf": "4eacd8f6e760e68376f710cb77069cfa24437b6257be3b48f74cf538e7a51400",
+      "reason": "Current-version references updated from 1.4.0 to 1.4.1; no guidance changed."
+    },
+    "docs/platform-guides/lovable.md": {
+      "sha256_lf": "ed1ad757d2846cc84e7abf3d850e86c9174ea901beed92a87df44b4b6f64c353",
+      "reason": "Current-version references updated from 1.4.0 to 1.4.1; no guidance changed."
+    },
+    "docs/platform-guides/replit.md": {
+      "sha256_lf": "6660d816402d9c4657249646ebea7957add1b988d1c7308ed2f4a502d5b268f2",
+      "reason": "Current-version references updated from 1.4.0 to 1.4.1; no guidance changed."
+    },
+    "docs/platform-guides/v0.md": {
+      "sha256_lf": "b3b5b3699166d4fa522524c3be1fc49863a889f978709989826877165793511e",
+      "reason": "Current-version references updated from 1.4.0 to 1.4.1; no guidance changed."
+    },
+    "docs/user-guide.md": {
+      "sha256_lf": "575c9ac864649ae7cc5d3bfbcf6403c0454f3c2daa7fece0980e2a3c62eb3932",
+      "reason": "The version example names 1.4.1."
+    },
+    "scripts/validate-yaml.py": {
+      "sha256_lf": "b720181ca2e964d0afef8906f3005f66f0d14f5013726808acbffe10ffc2bcc3",
+      "reason": "Uses runtime/strict_yaml.py, so a duplicate key in any tracked YAML file or front matter fails the gate (G25)."
+    },
+    "scripts/vcgf_lib.py": {
+      "sha256_lf": "2f1d5c24e4b085ac9dcbddb37ef3273c72cf3cdc865d6cbbbec952ba1ba7ff08",
+      "reason": "load_yaml and parse_frontmatter use runtime/strict_yaml.py, which rejects duplicate keys (G25)."
+    },
+    "spec/control-catalog.yaml": {
+      "sha256_lf": "04a1847f71f665f5b1f346467a368685fa4a38e7d124143742498de3efb0a51e",
+      "reason": "Regenerated: framework_version 1.4.1 only; no control changed."
+    }
+  }
+}

@@ -32,8 +32,8 @@ SHELL_TOOLS = {'Bash', 'PowerShell', 'shell', 'run_command'}
 
 
 def protected_paths():
-    import yaml
-    doc = yaml.safe_load((ROOT / 'platforms' / 'enforcement-matrix.yaml').read_text(encoding='utf-8'))
+    from runtime import strict_yaml
+    doc = strict_yaml.load_file(ROOT / 'platforms' / 'enforcement-matrix.yaml')
     return [p.replace('\\', '/') for p in doc['protected_paths']]
 
 
@@ -105,7 +105,10 @@ def decide(call, prefixes, approval_path, now=None):
 
 def main():
     approval_path = os.environ.get('VCGF_GOVERNANCE_APPROVAL', '').strip()
-    prefixes = protected_paths()
+    try:
+        prefixes = protected_paths()
+    except Exception as exc:  # any other exit code would let the platform run the call unguarded
+        print(json.dumps({'decision': 'block', 'reason': f'protected paths unavailable, failing closed: {type(exc).__name__}: {exc}'}, ensure_ascii=False)); return 2
     if len(sys.argv) > 1:
         call = {'tool_name': 'Write', 'tool_input': {'file_path': sys.argv[1]}}
     else:

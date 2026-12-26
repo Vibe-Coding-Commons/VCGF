@@ -279,11 +279,30 @@ class CompatibilityTests(unittest.TestCase):
         for field in ("approved_by", "approved_at", "reference"):
             self.assertTrue(approval_record[field], f"owner approval needs {field}")
 
+        # v1.4.1 patch (duplicate YAML keys, workflow permission). It inherits the strategy record, never rewrites
+        # earlier records, changes no control or schema, and counts only once the owner approved it.
+        v141 = json.loads((ROOT / "docs/quality/v1.4/baseline-compatibility-v1.4.1.json").read_text(encoding="utf-8"))
+        v141_files = v141["allowed_original_file_changes"]
+        self.assertEqual(v141["candidate_version"], "1.4.1")
+        self.assertEqual(v141["inherits"], "docs/quality/v1.4/baseline-compatibility-v1.4.0-strategy-r4.0.2.json")
+        self.assertEqual(v141["review_status"], "PENDING_INDEPENDENT_REVIEW")
+        self.assertEqual(set(v141_files), {
+            "VERSION", "VCGF-MANIFEST.yaml", "CITATION.cff", "CHANGELOG.md", "README.md", "README.ar.md",
+            "FILE-MANIFEST.md", "REPOSITORY-TREE.md", "spec/control-catalog.yaml",
+            "scripts/vcgf_lib.py", "scripts/validate-yaml.py", "docs/user-guide.md",
+            *(f"docs/platform-guides/{name}.md" for name in ("bolt", "claude", "cursor", "generic", "lovable", "replit", "v0")),
+        })
+        approval_record = v141["owner_approval"]
+        self.assertEqual(approval_record["status"], "APPROVED", "the owner has not approved the v1.4.1 compatibility record")
+        for field in ("approved_by", "approved_at", "reference"):
+            self.assertTrue(approval_record[field], f"owner approval needs {field}")
+
         cumulative = dict(v12_files)
         cumulative.update(v13_files)
         cumulative.update(v131_files)
         cumulative.update(v14_files)
         cumulative.update(strategy_files)
+        cumulative.update(v141_files)
         self.assertTrue(set(cumulative) <= set(snapshot))
         for name, record in cumulative.items():
             self.assertTrue(record["reason"].strip())

@@ -16,9 +16,10 @@ from copy import deepcopy
 from datetime import datetime
 from pathlib import Path
 
-import yaml
 from jsonschema import Draft202012Validator, FormatChecker
 from referencing import Registry, Resource
+
+from . import strict_yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMAS = ROOT / "schemas" / "v1.1.0"
@@ -68,7 +69,7 @@ def _checked_schemas(sources):
 @lru_cache(maxsize=4)
 def _known_controls(catalog_bytes):
     # Content-keyed: a regenerated catalog invalidates the cache; avoids re-parsing 25 KB of YAML per validation.
-    return frozenset(row["id"] for row in yaml.safe_load(catalog_bytes.decode("utf-8"))["controls"])
+    return frozenset(row["id"] for row in strict_yaml.load(catalog_bytes.decode("utf-8"), "spec/control-catalog.yaml")["controls"])
 
 
 def _date(value):

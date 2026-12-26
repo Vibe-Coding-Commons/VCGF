@@ -1,8 +1,8 @@
 # SPDX-FileCopyrightText: 2026 Eng. Hamada Sami
 # SPDX-License-Identifier: Apache-2.0
 import hashlib
-import yaml
 from pathlib import Path
+from . import strict_yaml
 from .contracts import ROOT, validate_contract
 from .context import digest
 from .loader import confined
@@ -17,7 +17,7 @@ def _signature(root):
              root/'spec/applicability-matrix.yaml', root/'spec/control-cards/common-clauses.md']
     paths += sorted((root/'capabilities').glob('*.yaml')) + sorted((root/'profiles').glob('*/profile.yaml'))
     paths += sorted((root/'controls').rglob('*.md')) + sorted((root/'spec/control-cards').glob('*.md'))
-    pack_map = yaml.safe_load((root/'runtime/pack-map.yaml').read_text(encoding='utf-8'))
+    pack_map = strict_yaml.load_file(root/'runtime/pack-map.yaml')
     for mapping in pack_map.values():
         for files in mapping.values():
             paths += [confined(root, p) for p in files]
@@ -43,16 +43,16 @@ def build_registry(root=ROOT):
 
 
 def _build(root):
-    catalog = yaml.safe_load((root/'spec/control-catalog.yaml').read_text(encoding='utf-8'))
+    catalog = strict_yaml.load_file(root/'spec/control-catalog.yaml')
     controls = {c['id']: {**c, 'sha256': hashlib.sha256((root/c['path']).read_bytes()).hexdigest()} for c in catalog['controls']}
     capabilities = []
     for path in sorted((root/'capabilities').glob('*.yaml')):
-        record = yaml.safe_load(path.read_text(encoding='utf-8'))
+        record = strict_yaml.load_file(path)
         errors = validate_contract('capability', record)
         if errors:
             raise ValueError(path.name + ': ' + '; '.join(errors))
         capabilities.append(record)
-    profiles = {p.parent.name: yaml.safe_load(p.read_text(encoding='utf-8'))['required_controls'] for p in sorted((root/'profiles').glob('*/profile.yaml'))}
+    profiles = {p.parent.name: strict_yaml.load_file(p)['required_controls'] for p in sorted((root/'profiles').glob('*/profile.yaml'))}
     bootstrap = {'path': 'runtime/bootstrap.md', 'sha256': hashlib.sha256((root/'runtime/bootstrap.md').read_bytes()).hexdigest()}
     cards = {}
     for cid in controls:
@@ -61,9 +61,9 @@ def _build(root):
             raise ValueError(f'control card missing for {cid}; run scripts/generate-control-cards.py')
         cards[cid] = {'path': f'spec/control-cards/{cid}.md', 'sha256': hashlib.sha256(card.read_bytes()).hexdigest()}
     common = {'path': 'spec/control-cards/common-clauses.md', 'sha256': hashlib.sha256((root/'spec/control-cards/common-clauses.md').read_bytes()).hexdigest()}
-    policy = yaml.safe_load((root/'runtime/routing-policy.yaml').read_text(encoding='utf-8'))
-    pack_map = yaml.safe_load((root/'runtime/pack-map.yaml').read_text(encoding='utf-8'))
-    applicability = yaml.safe_load((root/'spec/applicability-matrix.yaml').read_text(encoding='utf-8'))
+    policy = strict_yaml.load_file(root/'runtime/routing-policy.yaml')
+    pack_map = strict_yaml.load_file(root/'runtime/pack-map.yaml')
+    applicability = strict_yaml.load_file(root/'spec/applicability-matrix.yaml')
     resources = {}
     for mapping in pack_map.values():
         for paths in mapping.values():

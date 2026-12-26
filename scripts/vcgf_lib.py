@@ -7,9 +7,11 @@
 
 from __future__ import annotations
 from pathlib import Path
-import re, json, yaml, subprocess
+import re, json, subprocess, sys
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from runtime import strict_yaml
 EXCLUDED_DIRS = {'.git', '__pycache__', '.pytest_cache', '.mypy_cache', '.venv', '.tox', '.coverage'}
 ALLOWED_MAPPING = {"NATIVE","CONFIGURABLE","PROMPT-ENFORCED","EXTERNAL","PARTIAL","UNSUPPORTED","NOT-APPLICABLE","UNVERIFIED"}
 DOMAINS = {"governance","ai-governance","architecture","security","identity-access","data-protection","privacy","database","api","secrets","dependencies","file-handling","logging-auditing","testing","release","operations","incident-response","user-experience"}
@@ -20,8 +22,7 @@ class ValidationError(RuntimeError):
     pass
 
 def load_yaml(path: Path):
-    with path.open(encoding="utf-8") as f:
-        return yaml.safe_load(f)
+    return strict_yaml.load_file(path)
 
 def load_json(path: Path):
     with path.open(encoding="utf-8") as f:
@@ -37,7 +38,7 @@ def parse_frontmatter(path: Path):
     end = text.find("\n---\n", 4)
     if end < 0:
         raise ValidationError(f"unterminated YAML front matter: {path.relative_to(ROOT)}")
-    data = yaml.safe_load(text[4:end]) or {}
+    data = strict_yaml.load(text[4:end], f"{path} (front matter)") or {}
     body = text[end+5:]
     return data, body
 

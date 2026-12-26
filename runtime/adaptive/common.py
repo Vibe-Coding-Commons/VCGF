@@ -15,10 +15,11 @@ from functools import lru_cache
 from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import Any
 
-import yaml
 from jsonschema import Draft202012Validator, FormatChecker
 from referencing import Registry
 from referencing.exceptions import Unresolvable
+
+from .. import strict_yaml
 
 MAX_BYTES = 1_048_576
 MAX_DEPTH = 32
@@ -146,7 +147,7 @@ def validate(schema_path: Path, data: Any) -> None:
 def _catalog(content: bytes) -> dict:
     if len(content) > MAX_BYTES:
         raise InputError('Catalog byte limit exceeded')
-    data = yaml.safe_load(content)
+    data = strict_yaml.load(content, 'catalog')
     bound_object(data)
     if not isinstance(data, dict):
         raise InputError('A mapping catalog is required')
