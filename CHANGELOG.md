@@ -11,7 +11,7 @@ GitHub: https://github.com/Vibe-Coding-Commons
 
 This project follows a Keep a Changelog-style release history and Semantic Versioning.
 
-## [1.4.1] - 2026-12-26 — Duplicate YAML keys rejected, CI permission narrowed (release candidate; not signed or published)
+## [1.4.1] - 2026-12-26 — Duplicate YAML keys rejected, CI permission narrowed
 
 ### Fixed
 - Duplicate keys in YAML are rejected at parse level, at every depth, whether the repeated definitions are identical or different; the error names both positions (gap G25). Before, the last definition won without a message, so an edit to the first one was lost while every validator passed. `runtime/strict_yaml.py` is now the only YAML loader in `runtime/` and `scripts/`; its merge policy (`<<`) is documented there and in `docs/runtime-guide.md`.
@@ -22,6 +22,7 @@ This project follows a Keep a Changelog-style release history and Semantic Versi
 ### Added
 - `tests/scenarios/test_strict_yaml.py` and `tests/scenarios/test_workflow_permissions.py`.
 - Strategy document Revision 4.0.2 with its evidence, under `docs/strategy/`, `docs/project-history/strategy-2026-12/` and `docs/kickoff/`. Adding it does not adopt it.
+- README sections in English and Arabic that describe v1.4.1 in brief and in detail, with its contents and upgrade steps. The profile tables and the install steps now give the current control counts (25, 79 and 88).
 
 ### Unchanged
 - No control, profile, schema, contract or routing rule changes. A YAML file with a duplicate key that loaded before is now an error.

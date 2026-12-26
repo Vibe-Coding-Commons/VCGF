@@ -8,13 +8,13 @@
   "owner_approval": {
     "status": "APPROVED",
     "approved_by": "founder",
-    "approved_at": "2026-12-26T03:35:17+03:00",
-    "reference": "Owner message in the working session: «نعم، أعتمد السجل باسم founder وأنشئ commit محليًا دون دفع». Identity taken from the session context; not signed in the repository."
+    "approved_at": "2026-12-26T04:22:09+03:00",
+    "reference": "Owner message in the working session: «نعم، أعتمد السجل المحدّث باسم founder وادمجه بعد نجاح الفحوص». Identity taken from the session context; not signed in the repository."
   },
-  "notes": "Patch over v1.4.0 for gaps G25 (duplicate YAML keys) and G29 (workflow permission). This record is a cumulative delta over the earlier immutable records and does not rewrite them. No control, profile, schema, contract or routing rule changes. It does not imply publication, signature, independent review or production admission. The two listings enumerate tracked files: adding, removing or renaming a tracked file requires regenerating them and refreshing this record.",
+  "notes": "Patch over v1.4.0 for gaps G25 (duplicate YAML keys) and G29 (workflow permission). This record is a cumulative delta over the earlier immutable records and does not rewrite them. No control, profile, schema, contract or routing rule changes. It does not imply publication, signature, independent review or production admission. The two listings enumerate tracked files: adding, removing or renaming a tracked file requires regenerating them and refreshing this record. Addendum (2026-12-26): the README.md, README.ar.md and CHANGELOG.md entries were refreshed before the tag, at the owner's request to describe the release in both languages; the list of files did not change. The first approval, by founder at 2026-12-26T03:35:17+03:00, covered the hashes merged in 4b653c4.",
   "allowed_original_file_changes": {
     "CHANGELOG.md": {
-      "sha256_lf": "0198530ac379b5d17c52442e41811c50b74ffccbbfa7ab67de73cce19ebc0b84",
+      "sha256_lf": "8eecf6612f90add33e26921fb25d7335e88eb46e0497d2884b511090cff31661",
       "reason": "Added the 1.4.1 entry; earlier entries unchanged."
     },
     "CITATION.cff": {
@@ -26,12 +26,12 @@
       "reason": "Regenerated with the repository generators for the 1.4.1 version column and the added files; path listing only, no original file added, removed or renamed."
     },
     "README.ar.md": {
-      "sha256_lf": "8727c8fec7259541e84b89766eaedb05045a7bf93276cb46dad619abb3494051",
-      "reason": "Version badges and the source status paragraph: 1.4.1 is a candidate and v1.4.0 is the latest published release."
+      "sha256_lf": "d3bb1100cf6355fb3cbc4b307a9b330d6c3ad3bbc5193644d85e8d5b52fb2d92",
+      "reason": "Version and latest-release badges, a section that describes 1.4.1 in brief and in detail, the publication line of v1.4.0, and current control counts in the profile table and install steps."
     },
     "README.md": {
-      "sha256_lf": "8182cf0f98193fe6e719f8d3c32ecad5450b3efe5f75e8dbfcd9cc1bf961ec5a",
-      "reason": "Version badges and the source status paragraph: 1.4.1 is a candidate and v1.4.0 is the latest published release."
+      "sha256_lf": "79b53a2bddf915e16d07b863bcc5ad0f4e5f23ff1c4e8080a37566b1f7c257b3",
+      "reason": "Version and latest-release badges, a section that describes 1.4.1 in brief and in detail, the publication line of v1.4.0, and current control counts in the profile table and install steps."
     },
     "REPOSITORY-TREE.md": {
       "sha256_lf": "1b23e0ef4ce2c4d90943a197f1b30fd4ecfd01f3162d3014c58d9149d42d956c",
