@@ -467,14 +467,18 @@ VCGF/
 │   │   └── v1.4
 │   │       ├── baseline-compatibility-v1.4.0-strategy-r4.0.2.json
 │   │       ├── baseline-compatibility-v1.4.1.json
+│   │       ├── baseline-compatibility-v1.4.2.json
 │   │       ├── baseline-compatibility-v1.4.json
 │   │       ├── PULL-REQUEST-v1.4.0.md
 │   │       ├── release-checklist-v1.4.0.md
 │   │       ├── release-checklist-v1.4.1.md
+│   │       ├── release-checklist-v1.4.2.md
 │   │       ├── release-notes-v1.4.0.ar.md
 │   │       ├── release-notes-v1.4.0.md
 │   │       ├── release-notes-v1.4.1.ar.md
 │   │       ├── release-notes-v1.4.1.md
+│   │       ├── release-notes-v1.4.2.ar.md
+│   │       ├── release-notes-v1.4.2.md
 │   │       ├── release-validation-local.json
 │   │       └── self-acceptance-results.json
 │   ├── references
@@ -504,6 +508,8 @@ VCGF/
 │   ├── principles.md
 │   ├── quick-start.ar.md
 │   ├── runtime-guide.md
+│   ├── smart-ui-known-limits.ar.md
+│   ├── smart-ui-known-limits.md
 │   ├── terminology.md
 │   ├── user-guide.md
 │   └── versioning-model.md

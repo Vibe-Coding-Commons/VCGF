@@ -11,7 +11,33 @@ GitHub: https://github.com/Vibe-Coding-Commons
 
 This project follows a Keep a Changelog-style release history and Semantic Versioning.
 
-## [1.4.1] - 2026-12-26 — Duplicate YAML keys rejected, CI permission narrowed
+## [1.4.2] - 2026-12-27 — Guard and YAML corrections, stricter release workflow
+
+v1.4.1 has a signed tag but no published release. This version contains it and corrects the defects that a review found after the tag.
+
+### Fixed
+- The governance guard hook exits with the block code on every error while it decides, and keeps that code when its answer cannot be written. In 1.4.1 an error during the approval check ended in exit code 1, and a duplicate key in `spec/control-catalog.yaml` was a new way to reach it (regression in 1.4.1). A block was also lost when the output encoding could not print the message, or when nothing read the output.
+- The guard blocks a call whose tool, target or command it cannot read, and blocks every edit when `protected_paths` is empty or malformed. The canonical paths stay protected if the matrix loses them. It recognises `rm -fr`, `git push -f` and similar short forms, and reads each command once, so a long command cannot use up the time limit.
+- The pre-commit hook lists a protected file that is renamed out of its folder or has a name that Git quotes, and stops when Git fails.
+- `runtime/strict_yaml.py` finds a duplicate written with the YAML value tag (`!!value name` beside `name`, or `=` twice), which 1.4.1 missed. It accepts a quoted `"<<"` key beside a merge, names the anchor when a key is repeated through an alias, and no longer lowers the nesting depth that PyYAML accepts.
+- The workflow permission test reads `.yaml` as well as `.yml` files and checks the permission that each job really holds. `release.yml` gives `contents: write` to its one job instead of the whole workflow.
+
+### Changed
+- `release.yml` names each required check instead of counting them, reads up to 500 results and stops if there are more, and is not stopped by its own earlier failed attempt. It accepts only a tag on `main`, runs only from `main`, builds the archives from the verified commit, checks that the remote tag is still the verified tag object, and does not repeat an invalid tag value in the log.
+- `scripts/validate-enforcement.py` rejects an unusable protection list and a list that lost one of the canonical paths.
+- The compatibility test pins the digest of the baseline and of each earlier record. Before, a protected file could change if a matching line was added to an old record. An approval now names the digest of the list it covers.
+- The Claude Code hook example sets `onFailure` to `block` (Claude Code 2.1.295 or later), finds the script from the project folder and covers the PowerShell tool.
+- The mail and operations tests run on Windows too; only the backup example still needs POSIX file locking. The test suite also runs in an extracted release archive, without Git data.
+
+### Documentation
+- `docs/smart-ui-known-limits.md` and its Arabic version describe gaps G26, G27 and G28 and what an application must check itself.
+- Corrected statements: the enrolled signer key in `.github/release-keys/README.md`, the publication state of 1.4.0, and what the guard and the permission test cover.
+
+### Unchanged
+- No control, profile, schema, contract or routing rule changes.
+- Details: [English release notes](docs/quality/v1.4/release-notes-v1.4.2.md), [Arabic release notes](docs/quality/v1.4/release-notes-v1.4.2.ar.md).
+
+## [1.4.1] - 2026-12-26 — Duplicate YAML keys rejected, CI permission narrowed (signed tag, no published release)
 
 ### Fixed
 - Duplicate keys in YAML are rejected at parse level, at every depth, whether the repeated definitions are identical or different; the error names both positions (gap G25). Before, the last definition won without a message, so an edit to the first one was lost while every validator passed. `runtime/strict_yaml.py` is now the only YAML loader in `runtime/` and `scripts/`; its merge policy (`<<`) is documented there and in `docs/runtime-guide.md`.
@@ -28,10 +54,10 @@ This project follows a Keep a Changelog-style release history and Semantic Versi
 - No control, profile, schema, contract or routing rule changes. A YAML file with a duplicate key that loaded before is now an error.
 - Details: [English release notes](docs/quality/v1.4/release-notes-v1.4.1.md), [Arabic release notes](docs/quality/v1.4/release-notes-v1.4.1.ar.md).
 
-## [1.4.0] - 2026-10-26 — Architecture, governance, context efficiency, verification and enforcement (source merged to main; signed GitHub Release not yet published)
+## [1.4.0] - 2026-10-26 — Architecture, governance, context efficiency, verification and enforcement
 
 ### Release state and verification
-- Source merged to `main` via PR #4. `VERSION` and `CITATION.cff` identify v1.4.0; `VCGF-MANIFEST.yaml` remains `release-candidate` pending a signed tag and GitHub Release.
+- Source merged to `main` via PR #4. `VERSION` and `CITATION.cff` identify v1.4.0; `VCGF-MANIFEST.yaml` says `release-candidate` at the tag. The signed GitHub Release was published on 2026-10-27.
 - GitHub CI on PR head `f67ddeb`: 22/22 checks passed on Ubuntu/Windows, Python 3.12/3.13, CodeQL, supply-chain checks and release gate. This evidence is commit-scoped, not production certification.
 - 395 acceptance definitions across 88 controls: 20 framework self-tests executed and recorded as passing; 375 target-project definitions require separate application evidence.
 - Documented 16-scenario context comparison: 2,800,412 to 1,480,014 UTF-8 bytes (−47.2%), not a measured reduction in provider billing.

@@ -6,7 +6,7 @@
 # Email: i@hamada.io
 # GitHub: https://github.com/Vibe-Coding-Commons
 """Git pre-commit hook: refuse a commit that changes canonical governance files without an explicit allowance, and run
-the fast validators on the staged tree.
+the fast validators on the working tree.
 
 Install (per clone, never automatically): copy or symlink this file to .git/hooks/pre-commit, or configure
 `git config core.hooksPath scripts/hooks` after reviewing the scripts. Exit 1 blocks the commit.
@@ -24,8 +24,9 @@ FAST_VALIDATORS = ['validate-controls.py', 'validate-profiles.py', 'validate-app
 
 
 def staged_paths(repo=ROOT):
-    out = subprocess.run(['git', 'diff', '--cached', '--name-only', '--diff-filter=ACMRD'], cwd=repo, capture_output=True, text=True)
-    return [line.strip().replace('\\', '/') for line in out.stdout.splitlines() if line.strip()]
+    # NUL-separated names are never quoted, and without rename detection a file that leaves a protected folder is listed there.
+    out = subprocess.run(['git', 'diff', '--cached', '--name-only', '--no-renames', '-z'], cwd=repo, capture_output=True, check=True)
+    return [name for name in out.stdout.decode('utf-8', 'surrogateescape').split('\0') if name]
 
 
 def main():
@@ -36,7 +37,11 @@ def main():
     spec = importlib.util.spec_from_file_location('guard', ROOT / 'scripts' / 'hooks' / 'guard-governance-files.py')
     guard = importlib.util.module_from_spec(spec); spec.loader.exec_module(guard)
     prefixes = guard.protected_paths(); approval_path = os.environ.get('VCGF_GOVERNANCE_APPROVAL', '').strip()
-    hits = [p for p in staged_paths() if guard.is_protected(p, prefixes)]
+    try:
+        staged = staged_paths()
+    except (OSError, subprocess.CalledProcessError) as exc:
+        print(f'pre-commit: Git could not list the staged files, so the commit stops: {exc}'); return 1
+    hits = [p for p in staged if guard.is_protected(p, prefixes)]
     if hits:
         decision = guard.decide({'tool_name': 'Write', 'tool_input': {'file_path': hits[0]}}, prefixes, approval_path)
         if decision['decision'] == 'block' or guard.covers(guard.load_approval(approval_path)[0] or {'resources': []}, hits):

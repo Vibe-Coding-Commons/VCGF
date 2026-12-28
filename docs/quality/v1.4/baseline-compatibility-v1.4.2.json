@@ -1,0 +1,86 @@
+{
+  "$comment": "SPDX-FileCopyrightText: 2026 Eng. Hamada Sami | SPDX-License-Identifier: Apache-2.0",
+  "candidate_version": "1.4.2",
+  "inherits": "docs/quality/v1.4/baseline-compatibility-v1.4.1.json",
+  "baseline": "tests/fixtures/v1.0/baseline-hashes.json plus the closed v1.2, v1.3, v1.3.1, v1.4, strategy r4.0.2 and v1.4.1 compatibility records; tests/contracts/test_phase1.py pins the digest of each",
+  "review_status": "PENDING_INDEPENDENT_REVIEW",
+  "release_status": "NOT_PUBLISHED__NOT_SIGNED_AT_APPROVAL",
+  "owner_approval": {
+    "status": "APPROVED",
+    "approved_by": "founder",
+    "approved_at": "2026-12-28T11:35:01+03:00",
+    "reference": "Owner message in the working session: «نعم لكن ليش دون دفع ؟», in answer to a question that asked to approve the 1.4.2 record as founder and to create a local commit; the request named the list and its digest. Identity taken from the session context; not signed in the repository.",
+    "approved_changes_sha256": "f134170d247fd77c4a3a16915f4795fe5b1ad335e4c26a1171b8a930803bdf2d"
+  },
+  "notes": "Patch over v1.4.1, which has a signed tag and no published release: guard hook, YAML loader, release workflow, tests and corrected statements. This record is a cumulative delta over the earlier records and does not rewrite them. No control, profile, schema, contract or routing rule changes. It does not imply publication, signature, independent review or production admission. approved_changes_sha256 is the SHA-256 of allowed_original_file_changes as JSON with sorted keys, no spaces and UTF-8 text; an edit to the list after the approval voids it. The two listings enumerate tracked files: adding, removing or renaming a tracked file changes them and needs a new approval.",
+  "allowed_original_file_changes": {
+    "CHANGELOG.md": {
+      "sha256_lf": "4f27c9decad6f6afb3a4621e0ce6fc39e0244cb5de4244964f39cd6e05428d45",
+      "reason": "Added the 1.4.2 entry; the 1.4.1 heading says that it has a tag and no published release; two outdated statements about the publication of 1.4.0 corrected."
+    },
+    "CITATION.cff": {
+      "sha256_lf": "7ac6307eca6d9d860ec90b5debb1a2da21eb4d5c8a8bf3a524e09f0d019af7ba",
+      "reason": "Citation version and date for 1.4.2."
+    },
+    "FILE-MANIFEST.md": {
+      "sha256_lf": "526d7e9cd0bb19b24bdab2b5853ba518dcd9df39083b87698ce6d74647f32e96",
+      "reason": "Regenerated with the repository generators for the 1.4.2 version column and the added files; path listing only, no original file added, removed or renamed."
+    },
+    "README.ar.md": {
+      "sha256_lf": "5a9cff86eb6c675528f6b9496e13fb5e135f3dc65c7e89eea6c2c4d90de72731",
+      "reason": "Version badge and a section that describes 1.4.2 in brief and in detail in place of the 1.4.1 section, with corrected statements about the guard, the YAML loader and the permission test; version in the table of contents and in the profile table header."
+    },
+    "README.md": {
+      "sha256_lf": "29958ffa226140a556765efc1c1724b6a867424cfd806a2064675519b5b85e41",
+      "reason": "Version badge and a section that describes 1.4.2 in brief and in detail in place of the 1.4.1 section, with corrected statements about the guard, the YAML loader and the permission test; version in the table of contents and in the profile table header."
+    },
+    "REPOSITORY-TREE.md": {
+      "sha256_lf": "8a0b2a573693c62817d147bdf30df878dddf979a67f2b62f312e6bee9e433d06",
+      "reason": "Regenerated with the repository generators for the 1.4.2 version column and the added files; path listing only, no original file added, removed or renamed."
+    },
+    "VCGF-MANIFEST.yaml": {
+      "sha256_lf": "b7d29f6c5134f087f00d747d81dcd4b887a5559597f5b9cc8335dd0ab998f6c3",
+      "reason": "framework_version 1.4.2 and its date; release_status stays stable, so that the source that is reviewed and signed does not call itself a candidate."
+    },
+    "VERSION": {
+      "sha256_lf": "b99b4c7cdf236f59bc9f65d963deaecae3b16a7dad87939cacb9057f7664daee",
+      "reason": "Version 1.4.2."
+    },
+    "docs/platform-guides/bolt.md": {
+      "sha256_lf": "cd7ab4ddafd6e89ebe6e227d71b58cdafd006a4fdc100b51ab20ed2dfb1b1b32",
+      "reason": "Current-version references updated from 1.4.1 to 1.4.2; no guidance changed."
+    },
+    "docs/platform-guides/claude.md": {
+      "sha256_lf": "9b6dd7678a43c45cda946941ccf356b6c8e76de73e55b642f94c8e6fd52b13c8",
+      "reason": "Current-version references updated from 1.4.1 to 1.4.2; no guidance changed."
+    },
+    "docs/platform-guides/cursor.md": {
+      "sha256_lf": "3db5a758f425f66f78b4801feec312297d03da3109024e3f0f252b9370c9e107",
+      "reason": "Current-version references updated from 1.4.1 to 1.4.2; no guidance changed."
+    },
+    "docs/platform-guides/generic.md": {
+      "sha256_lf": "adf64ab7c7e5a00a35df1a6097d1a7d7a48377a7513236f984f5eab6b3b849a0",
+      "reason": "Current-version references updated from 1.4.1 to 1.4.2; no guidance changed."
+    },
+    "docs/platform-guides/lovable.md": {
+      "sha256_lf": "335d662789db53cad453990d2b1c6f9e7e2c81bf3931e4ced35963dc21874f90",
+      "reason": "Current-version references updated from 1.4.1 to 1.4.2; no guidance changed."
+    },
+    "docs/platform-guides/replit.md": {
+      "sha256_lf": "6d9629d1d76125d76a22b7103969488ad3fda930a917f049d057b0f23e9aa751",
+      "reason": "Current-version references updated from 1.4.1 to 1.4.2; no guidance changed."
+    },
+    "docs/platform-guides/v0.md": {
+      "sha256_lf": "e584cf7b9ae6b93ed0aa267ae47bb3b4ca1148204cbd9964e907221e8bde894b",
+      "reason": "Current-version references updated from 1.4.1 to 1.4.2; no guidance changed."
+    },
+    "docs/user-guide.md": {
+      "sha256_lf": "dd7acbe3f2556e9344c9cc3bf93e3a51ebb315977754afdbc5b50f9c0aedd2a9",
+      "reason": "The version example names 1.4.2."
+    },
+    "spec/control-catalog.yaml": {
+      "sha256_lf": "1e451e6ff30e6c78e1f94b376adb69802d65e4211452ce6a0765f71ba0b081c5",
+      "reason": "Regenerated: framework_version 1.4.2 only; no control changed."
+    }
+  }
+}
