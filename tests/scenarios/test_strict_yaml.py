@@ -56,6 +56,10 @@ class StrictLoaderTests(unittest.TestCase):
     def test_duplicate_inside_a_sequence_item(self):
         self.reject('items:\n- id: 1\n  id: 2\n', 2, 3, 'id')
 
+    def test_duplicate_in_an_ordered_map(self):
+        self.reject('order: !!omap\n- a: 1\n- b: 2\n- a: 3\n', 2, 4, 'a')
+        self.reject('!!omap\n- a: {k: 1,\n    k: 2}\n', 2, 3, 'k')
+
     def test_keys_that_collapse_in_a_python_mapping(self):
         self.reject('1: a\n0x1: b\n', 1, 2, 1)
         self.reject('yes: a\ntrue: b\n', 1, 2, True)
@@ -128,7 +132,7 @@ class StrictLoaderTests(unittest.TestCase):
                 return repr(load(text))
             except yaml.YAMLError as exc:
                 return type(exc).__name__
-        for text in ('? [a, b]\n: 1\n', '? {a: 1}\n: 1\n', '!unknown a: 1\n', '!!set {a, b}\n', '!!omap [a: 1, a: 2]\n', '!!binary YQ==: 1\na: 2\n', '--- a\n--- b\n',
+        for text in ('? [a, b]\n: 1\n', '? {a: 1}\n: 1\n', '!unknown a: 1\n', '!!set {a, b}\n', '!!omap [a: 1, b: 2]\n', '!!omap [a, b]\n', '!!omap {a: 1}\n', '!!pairs [a: 1, a: 2]\n', '- a: 1\n- a: 2\n', '!!binary YQ==: 1\na: 2\n', '--- a\n--- b\n',
                      '2026-01-01: a\n"2026-01-01": b\n', '!!value [a]: 1\n', '\ufeffa: 1\n', '~: 1\n"": 2\n'):
             with self.subTest(text=text):
                 self.assertEqual(outcome(strict_yaml.load, text), outcome(yaml.safe_load, text))

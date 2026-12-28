@@ -233,6 +233,25 @@ class EnforcementTests(unittest.TestCase):
                 run = self.run_in(root, encoding=encoding)
                 self.assertEqual(run.returncode, 2, run.stderr); self.assertEqual(json.loads(run.stdout)['decision'], 'block')
 
+    def test_pre_commit_installed_as_documented_stops_a_commit(self):
+        root = self.isolated('project with a space')
+        command = next(line.strip() for line in self.load_module('pre-commit-vcgf.py').__doc__.splitlines() if line.strip().startswith('printf'))
+        self.assertEqual(command.count('exec python '), 1)
+        command = command.replace('exec python ', f'exec "{Path(sys.executable).as_posix()}" ')
+
+        def git(*args):
+            return subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@example.test', '-c', 'commit.gpgsign=false', *args], cwd=root, capture_output=True, text=True, encoding='utf-8', env=ENV)
+        for step in (('init', '-q'), ('add', '-A'), ('commit', '-q', '-m', 'base'), ('-c', 'alias.install=!' + command, 'install')):
+            run = git(*step)
+            self.assertEqual(run.returncode, 0, run.stderr)
+        (root / 'controls').mkdir()
+        (root / 'controls/new.md').write_text('x', encoding='utf-8')
+        git('add', '-A')
+        run = git('commit', '-q', '-m', 'protected')
+        self.assertNotEqual(run.returncode, 0)
+        self.assertIn('covering approval record', run.stdout + run.stderr)
+        self.assertEqual(git('log', '--format=%s').stdout.split(), ['base'])
+
     def test_names_in_any_language_can_be_protected(self):
         checked = self.load_module('guard-governance-files.py').checked_paths
         for path in ('docs/\u0636\u0648\u0627\u0628\u0637/', 'docs/section\u00a0name/', 'docs/a b.md'):

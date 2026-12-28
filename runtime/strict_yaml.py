@@ -32,10 +32,17 @@ def _key(node):
     return yaml.constructor.SafeConstructor().construct_object(node, deep=True)
 
 
-def _keys(mapping):
+def _pairs(node):
+    """The entries whose keys must differ: those of a mapping, or of an ordered map, which is a list of one-key mappings."""
+    if isinstance(node, yaml.nodes.MappingNode):
+        return node.value
+    return [pair for item in node.value if isinstance(item, yaml.nodes.MappingNode) for pair in item.value] if node.tag == _TAG + 'omap' else []
+
+
+def _keys(collection):
     """Yield (key node, whether the key is written at this place). A node that an alias repeats starts before it."""
-    position = mapping.start_mark.index
-    for key, value in mapping.value:
+    position = collection.start_mark.index
+    for key, value in _pairs(collection):
         yield key, key.start_mark.index >= position
         for node in (key, value):
             if node.start_mark.index >= position:
@@ -55,9 +62,6 @@ def _reject_duplicates(root, source):
         if id(node) in seen or isinstance(node, yaml.nodes.ScalarNode):
             continue
         seen.add(id(node))
-        if isinstance(node, yaml.nodes.SequenceNode):
-            pending.extend(reversed(node.value))
-            continue
         first = {}
         for key_node, here in _keys(node):
             try:
@@ -68,7 +72,10 @@ def _reject_duplicates(root, source):
             if key in first:
                 raise DuplicateKeyError(f'{source}: duplicate key {"<<" if key is _MERGE else key!r} at {_where(key_node, here)}; first defined at {_where(*first[key])}')
             first[key] = key_node, here
-        pending.extend(child for pair in reversed(node.value) for child in reversed(pair))
+        if isinstance(node, yaml.nodes.SequenceNode):
+            pending.extend(reversed(node.value))
+        else:
+            pending.extend(child for pair in reversed(node.value) for child in reversed(pair))
 
 
 def load(content, source='<yaml>'):

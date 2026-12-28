@@ -5,11 +5,16 @@
 # Founder & Maintainer: Eng. Hamada Sami
 # Email: i@hamada.io
 # GitHub: https://github.com/Vibe-Coding-Commons
-"""Git pre-commit hook: refuse a commit that changes canonical governance files without an explicit allowance, and run
+r"""Git pre-commit hook: refuse a commit that changes canonical governance files without an explicit allowance, and run
 the fast validators on the working tree.
 
-Install (per clone, never automatically): copy or symlink this file to .git/hooks/pre-commit, or configure
-`git config core.hooksPath scripts/hooks` after reviewing the scripts. Exit 1 blocks the commit.
+Install (per clone, never automatically, after reviewing the scripts): run this from the repository root in a shell that
+Git uses (Git Bash on Windows). Replace python with the command that starts Python 3 on your system.
+
+    printf '#!/bin/sh\nexec python scripts/hooks/pre-commit-vcgf.py\n' > "$(git rev-parse --git-path hooks)/pre-commit" && chmod +x "$(git rev-parse --git-path hooks)/pre-commit"
+
+Git looks for a file named exactly pre-commit, so pointing core.hooksPath at this folder installs nothing. Exit 1
+blocks the commit.
 Allowance: VCGF_GOVERNANCE_APPROVAL=<path to an approval record> (action governance-change, approved, unexpired, naming
 the staged governance paths in resources). A bare environment flag never unlocks the commit.
 """

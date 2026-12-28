@@ -9,7 +9,7 @@
 Writes docs/quality/v<major.minor>/release-validation-local.json with: candidate commit, dirty-tree flag, OS, Python,
 dependency versions, the gate result, the self-acceptance summary and the test-suite counts passed on the command line.
 It executes the read-only gate and the self-acceptance check; it does not run the full test suite (pass its counts with
---tests "passed,failed,skipped" from the run you performed). Local results are not CI results and not a release decision.
+--tests "passed,failed,skipped" from the run you performed). --output writes the record somewhere else. Local results are not CI results and not a release decision.
 """
 import argparse
 import json
@@ -31,6 +31,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--tests', help='"passed,failed,skipped" counts of the full pytest run performed on this tree')
     parser.add_argument('--notes', default='')
+    parser.add_argument('--output', type=Path, help='write the record to this file instead of the tracked one')
     args = parser.parse_args()
     version = (ROOT / 'VERSION').read_text(encoding='utf-8').strip()
     head = run(['git', 'rev-parse', 'HEAD'])[1]
@@ -58,10 +59,10 @@ def main():
         'notes': args.notes,
     }
     major, minor = version.split('.')[:2]
-    out = ROOT / 'docs' / 'quality' / f'v{major}.{minor}' / 'release-validation-local.json'
+    out = args.output.resolve() if args.output else ROOT / 'docs' / 'quality' / f'v{major}.{minor}' / 'release-validation-local.json'
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(record, indent=2, ensure_ascii=False) + '\n', encoding='utf-8', newline='\n')
-    print(json.dumps({'written': out.relative_to(ROOT).as_posix(), 'gate': record['release_quality_gate']['status'], 'self_acceptance': record['self_acceptance']['status'], 'dirty': dirty}))
+    print(json.dumps({'written': out.relative_to(ROOT).as_posix() if out.is_relative_to(ROOT) else out.as_posix(), 'gate': record['release_quality_gate']['status'], 'self_acceptance': record['self_acceptance']['status'], 'dirty': dirty}))
     return 0 if gate_code == 0 and self_code == 0 else 1
 
 

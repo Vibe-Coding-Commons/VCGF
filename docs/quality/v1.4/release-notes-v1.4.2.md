@@ -37,7 +37,7 @@ This patch fixes the gaps G25 and G29 of the strategy document (Revision 4.0.2, 
 | An empty protection list allowed every edit. | An empty or malformed list blocks every edit, the canonical paths stay protected without the list, and the release gate rejects it. |
 | A very long command could keep the guard busy past its time limit. | Each command is read once. |
 | The pre-commit hook missed a protected file that was renamed out of its folder or had a name that Git quotes. | It lists both. |
-| A duplicate written as `!!value name` beside `name` was not found. | Keys are compared after YAML has resolved them. |
+| A duplicate written as `!!value name` beside `name` was not found. | Keys are compared after YAML has resolved them, also in an ordered map (`!!omap`). |
 | The permission test did not read `.yaml` files or a write permission inherited from the workflow. | Both are checked. |
 | A protected baseline file could change if a matching line was added to an earlier compatibility record. | The test pins the digest of every earlier record. |
 
@@ -55,6 +55,7 @@ Each correction has a test that fails without it.
 - The guard does not see which files an ordinary shell command writes and does not protect its own script. It reads commands as text, so one that only mentions `rm -rf` is blocked too. It was not tried on a live Claude Code session.
 - The duplicate-key check covers YAML, not JSON.
 - G26, G27 and G28 stay open. They need a new revision of the frozen Smart UI package. [What to do until then](https://github.com/Vibe-Coding-Commons/VCGF/blob/main/docs/smart-ui-known-limits.md).
+- Any failed or running check on the tagged commit stops the draft, also one that is not on the list of required checks. Repeat that check or repair it, then start `release.yml` again.
 - `release.yml` cannot tell whether a person reviewed the release or confirmed the fingerprint of the signing key. Finding V13-002 stays open until both are recorded.
 - The backup example under `examples/integrations/` needs POSIX file locking. Its 8 tests and one FIFO test run on Linux and are skipped on Windows.
 - Local checks validate the framework source only. They do not certify an application that uses VCGF.

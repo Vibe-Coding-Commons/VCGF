@@ -128,6 +128,7 @@ jobs:
               raise SystemExit(f"::error::{total} check runs exist but {len(listed)} were read; check the rest by hand")
           # This job is not evidence for itself: neither this run nor an earlier attempt to draft the same tag counts.
           runs = [r for r in listed.values() if (r.get('name'), (r.get('app') or {}).get('slug')) != ('draft-release', 'github-actions')]
+          # Every other check counts too, required or not: a failure that nobody has looked at stops the draft.
           failures = [f"{r.get('name')}: status={r.get('status')} conclusion={r.get('conclusion')}" for r in runs if r.get('status') != 'completed' or r.get('conclusion') != 'success']
           print(f"check runs on tagged commit (without this job): {len(runs)} of total_count={total}")
           for r in runs:
