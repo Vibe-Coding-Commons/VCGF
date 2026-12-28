@@ -6,21 +6,23 @@
 # GitHub: https://github.com/Vibe-Coding-Commons
 #
 # This workflow never creates or moves tags. It only drafts a GitHub release for
-# a tag that already exists, is GPG-signed by an allowed maintainer key committed
-# under .github/release-keys/, matches VERSION, and has every required check
-# succeeded on the tagged commit. Publishing the draft remains a manual action
-# after independent review; a green run here is not release approval.
+# a tag that already exists, is GPG-signed by a maintainer key committed on main
+# under .github/release-keys/, points to a commit of main, matches VERSION, and
+# has every required check succeeded on the tagged commit. It cannot tell whether
+# a person reviewed the release or confirmed the key fingerprint. Publishing the
+# draft remains a manual action after independent review; a green run here is not
+# release approval.
 
 name: Draft release for a signed tag
 on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Existing signed release tag to draft (for example v1.3.1)'
+        description: 'Existing signed release tag to draft (for example v1.4.2)'
         required: true
         type: string
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: release-${{ inputs.tag }}
   cancel-in-progress: false
@@ -29,9 +31,15 @@ jobs:
     if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: write
     env:
       TAG: ${{ inputs.tag }}
     steps:
+      - name: Require the main branch
+        run: |
+          # The allowed signer keys and this file come from the branch the run starts on.
+          test "$GITHUB_REF" = "refs/heads/main" || { echo "::error::Run this workflow from main"; exit 1; }
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
@@ -61,7 +69,7 @@ jobs:
         run: |
           set -euo pipefail
           if ! [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "::error::Tag '$TAG' is not a stable release tag of the form vMAJOR.MINOR.PATCH"
+            echo "::error::The tag input is not a stable release tag of the form vMAJOR.MINOR.PATCH"
             exit 1
           fi
           git fetch --tags origin || echo "::warning::Could not refetch tags without credentials; using the tags from the fetch-depth 0 checkout"
@@ -73,7 +81,9 @@ jobs:
           git tag -v "$TAG"
           SHA="$(git rev-list -n1 "$TAG")"
           echo "SHA=$SHA" >> "$GITHUB_ENV"
+          echo "TAG_OBJECT=$(git rev-parse "refs/tags/$TAG")" >> "$GITHUB_ENV"
           echo "Tag $TAG resolves to commit $SHA"
+          git merge-base --is-ancestor "$SHA" origin/main || { echo "::error::The tagged commit is not on main"; exit 1; }
           git checkout --detach "$SHA"
       - name: Install validation dependencies from the tagged tree
         run: pip install -r requirements-dev.txt
@@ -86,18 +96,46 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/check-runs?per_page=100" > check-runs.json
+          for page in 1 2 3 4 5; do
+            gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/check-runs?per_page=100&page=$page" > "check-runs-$page.json"
+          done
           python - <<'PY'
-          import json, os
-          data = json.load(open('check-runs.json', encoding='utf-8'))
-          self_marker = f"/runs/{os.environ.get('GITHUB_RUN_ID', '')}/"
-          runs = [r for r in data.get('check_runs', []) if self_marker not in (r.get('html_url') or '') and self_marker not in (r.get('details_url') or '')]
+          import glob, json
+          # Every check that a push starts; tests/scenarios/test_workflow_permissions.py keeps this list equal to the workflows.
+          REQUIRED = {
+              'CodeQL (python)',
+              'Dependency pins, vulnerability audit, SBOM',
+              'adaptive (ubuntu-latest, 3.12)',
+              'adaptive (ubuntu-latest, 3.13)',
+              'adaptive (windows-latest, 3.12)',
+              'adaptive (windows-latest, 3.13)',
+              'internal-links',
+              'legacy-regression',
+              'local-reference-tests',
+              'pytest (ubuntu-latest, Python 3.12)',
+              'pytest (ubuntu-latest, Python 3.13)',
+              'pytest (windows-latest, Python 3.12)',
+              'pytest (windows-latest, Python 3.13)',
+              'release-quality-gate',
+              'schemas',
+              'validate',
+              'validate-adapters',
+          }
+          pages = [json.load(open(name, encoding='utf-8')) for name in sorted(glob.glob('check-runs-*.json'))]
+          total = max((page.get('total_count') or 0 for page in pages), default=0)
+          listed = {r.get('id'): r for page in pages for r in page.get('check_runs', [])}
+          if total != len(listed):
+              raise SystemExit(f"::error::{total} check runs exist but {len(listed)} were read; check the rest by hand")
+          # This job is not evidence for itself: neither this run nor an earlier attempt to draft the same tag counts.
+          runs = [r for r in listed.values() if (r.get('name'), (r.get('app') or {}).get('slug')) != ('draft-release', 'github-actions')]
+          # Every other check counts too, required or not: a failure that nobody has looked at stops the draft.
           failures = [f"{r.get('name')}: status={r.get('status')} conclusion={r.get('conclusion')}" for r in runs if r.get('status') != 'completed' or r.get('conclusion') != 'success']
-          print(f"check runs on tagged commit (excluding this run): {len(runs)} of total_count={data.get('total_count')}")
+          print(f"check runs on tagged commit (without this job): {len(runs)} of total_count={total}")
           for r in runs:
               print(f"  - {r.get('name')}: {r.get('status')}/{r.get('conclusion')}")
-          if len(runs) < 7:
-              raise SystemExit(f"::error::Only {len(runs)} check runs found on the tagged commit; at least 7 successful required checks are expected")
+          missing = REQUIRED - {r.get('name') for r in runs if (r.get('app') or {}).get('slug') == 'github-actions'}
+          if missing:
+              raise SystemExit("::error::Required checks not found on the tagged commit: " + "; ".join(sorted(missing)))
           if failures:
               raise SystemExit("::error::Not every check on the tagged commit succeeded:\n" + "\n".join(failures))
           print("PASS required checks")
@@ -112,8 +150,8 @@ jobs:
       - name: Build assets
         run: |
           set -euo pipefail
-          git archive --format=tar.gz --prefix="VCGF-$TAG/" -o "VCGF-$TAG.tar.gz" "$TAG"
-          git archive --format=zip --prefix="VCGF-$TAG/" -o "VCGF-$TAG.zip" "$TAG"
+          git archive --format=tar.gz --prefix="VCGF-$TAG/" -o "VCGF-$TAG.tar.gz" "$SHA"
+          git archive --format=zip --prefix="VCGF-$TAG/" -o "VCGF-$TAG.zip" "$SHA"
           python scripts/generate-sbom.py --output sbom.cdx.json
           sha256sum "VCGF-$TAG.tar.gz" "VCGF-$TAG.zip" sbom.cdx.json > SHA256SUMS.txt
           cat SHA256SUMS.txt
@@ -124,6 +162,7 @@ jobs:
           set -euo pipefail
           NOTES="docs/quality/v$(echo "$TAG" | sed -E 's/^v([0-9]+\.[0-9]+).*/\1/')/release-notes-$TAG.md"
           test -f "$NOTES" || { echo "::error::Release notes file $NOTES not found in the tagged tree"; exit 1; }
+          test "$(git ls-remote origin "refs/tags/$TAG" | cut -f1)" = "$TAG_OBJECT" || { echo "::error::The remote tag is no longer the tag object whose signature was verified"; exit 1; }
           gh release create "$TAG" --draft --verify-tag --title "VCGF $TAG" --notes-file "$NOTES" \
             "VCGF-$TAG.tar.gz" "VCGF-$TAG.zip" sbom.cdx.json SHA256SUMS.txt
           echo "Draft release created for $TAG. Publishing it is a separate manual action after independent review."

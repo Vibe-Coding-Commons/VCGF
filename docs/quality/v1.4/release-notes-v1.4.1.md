@@ -10,6 +10,7 @@ GitHub: https://github.com/Vibe-Coding-Commons
 # VCGF 1.4.1 — Duplicate YAML keys rejected, CI permission narrowed
 
 **Status:** a signed release once it is listed on the [Releases page](https://github.com/Vibe-Coding-Commons/VCGF/releases), a release candidate until then; not independently reviewed
+**Replaced by:** [v1.4.2](release-notes-v1.4.2.md). v1.4.1 has a signed tag but no published release. A review after the tag found that the guard hook does not block on every error and that a duplicate key with a YAML value tag is missed.
 **Date:** 2026-12-26
 **Release type:** patch over [v1.4.0](https://github.com/Vibe-Coding-Commons/VCGF/releases/tag/v1.4.0)
 **Languages:** English (this page) | [العربية](https://github.com/Vibe-Coding-Commons/VCGF/blob/main/docs/quality/v1.4/release-notes-v1.4.1.ar.md)

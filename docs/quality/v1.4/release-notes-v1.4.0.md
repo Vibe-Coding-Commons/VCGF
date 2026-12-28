@@ -9,6 +9,8 @@ GitHub: https://github.com/Vibe-Coding-Commons
 
 # VCGF 1.4.0 — Source release notes (architecture, governance, verification and context efficiency)
 
+**Publication status:** published on 2026-10-27 as a [signed release](https://github.com/Vibe-Coding-Commons/VCGF/releases/tag/v1.4.0); see section D of the [release checklist](release-checklist-v1.4.0.md). The next paragraph is the state one day earlier, kept for the record.
+
 **Source status (2026-10-26):** v1.4.0 source merged to `main` via PR #4; `VERSION` is 1.4.0, manifest remains `release-candidate`. No signed `v1.4.0` tag or published GitHub Release was found during this review. The last published GitHub Release is v1.3.0. A merged source branch is not the same as a signed published release.
 
 ## Executive summary

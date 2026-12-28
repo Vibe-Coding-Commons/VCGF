@@ -16,6 +16,13 @@ unlocks anything: an agent that can set variables must not be able to grant itse
 tamper-evident, not tamper-proof: without a host-held authenticator (runtime/approval.py approval_gate with an identity
 adapter) this hook is a process control, and platforms/enforcement-matrix.yaml rates it accordingly. Exit 0 lets the
 call proceed; the JSON decision is printed either way. Prompt text never enforces; this script does, where the platform runs it.
+
+It fails closed: an error while it decides, a call it cannot understand and an unusable list of protected paths all exit
+2. A platform treats any other failure code as "run the call", so configure the platform to block when the hook itself
+cannot start (Claude Code: "onFailure": "block"). It sees the targets of the edit tools and a list of destructive
+command patterns. The patterns read text, not shell syntax: a command that only mentions `rm -rf`, or a dry run,
+is blocked too, and the guard does not see which files an ordinary shell command writes. Its own file is not a
+protected path.
 """
 import json
 import os
@@ -26,15 +33,64 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-DESTRUCTIVE = re.compile(r'(\brm\s+-rf?\b|\bgit\s+push\s+.*--force|\bgit\s+reset\s+--hard|\bgit\s+clean\s+-[a-z]*f|\bdrop\s+(table|database)\b|\btruncate\s+table\b|\bmkfs\b|\bdel\s+/[sq]\b|Remove-Item\s+.*-Recurse)', re.I)
+DESTRUCTIVE = re.compile(r'(\brm\s+-rf?\b|\bgit\s+reset\s+--hard|\bgit\s+clean\s+-[a-z]*f|\bdrop\s+(table|database)\b|\btruncate\s+table\b|\bmkfs\b|\bdel\s+/[sq]\b)', re.I)
+# A command that is destructive only with an option further along the line: (command, long option, letter of the short option).
+WITH_OPTION = tuple((re.compile(command, re.I), re.compile(option, re.I), letter) for command, option, letter in (
+    (r'\bgit\s+push(?:\s+|\b)', '--force', 'f'), (r'(?<![\w-])rm\s+', '--recursive', 'r'), (r'Remove-Item(?:\s+|\b)', '-Recurse', None)))
+SHORT_OPTIONS = re.compile(r'(?<![\w./\\-])-([a-z]+)(?![\w.-])', re.I)  # not a part of a path such as ./-report.txt
+# Removing one of these from the matrix does not remove its protection: that needs a change to this file.
+CANONICAL = ('controls/', 'profiles/', 'schemas/', 'spec/applicability-matrix.yaml', 'spec/acceptance/', 'platforms/enforcement-matrix.yaml',
+             'runtime/routing-policy.yaml', 'runtime/bootstrap.md', 'capabilities/', 'legal/', 'LICENSE', 'NOTICE.md')
 WRITE_TOOLS = {'Edit', 'Write', 'MultiEdit', 'NotebookEdit', 'edit_file', 'write_file', 'create_file', 'delete_file'}
 SHELL_TOOLS = {'Bash', 'PowerShell', 'shell', 'run_command'}
+PATH_KEYS = ('file_path', 'path', 'target_file', 'notebook_path')
 
 
 def protected_paths():
+    """The canonical paths and those the matrix adds; ValueError when its list is unusable."""
     from runtime import strict_yaml
     doc = strict_yaml.load_file(ROOT / 'platforms' / 'enforcement-matrix.yaml')
-    return [p.replace('\\', '/') for p in doc['protected_paths']]
+    return list(dict.fromkeys([*CANONICAL, *checked_paths(doc.get('protected_paths') if isinstance(doc, dict) else None)]))
+
+
+def checked_paths(value):
+    if not isinstance(value, list) or not value:
+        raise ValueError('protected_paths must be a non-empty list')
+    paths = []
+    for item in value:
+        path = item.replace('\\', '/') if isinstance(item, str) else ''
+        if not path or any(ord(c) < 32 for c in path) or path != path.strip() or ':' in path or any(part in ('', '.', '..') for part in path.removesuffix('/').split('/')):
+            raise ValueError(f'protected_paths: {item!r} is not a path relative to the repository root')
+        paths.append(path)
+    return paths
+
+
+def rest_of_lines(command, pattern):
+    """Yield what follows the first match in each line. Each line is read once, so a long command cannot use up the
+    time the platform gives the hook."""
+    end = -1
+    for match in pattern.finditer(command):
+        if match.end() > end:  # not inside a line that was already read; the spaces after a command can reach the next line
+            end = command.find('\n', match.end())
+            end = len(command) if end < 0 else end
+            yield command[match.end():end]
+
+
+def is_destructive(command):
+    joined = re.sub(r'[\\`]\r?\n', ' ', command)
+    if DESTRUCTIVE.search(command) or DESTRUCTIVE.search(joined):
+        return True
+    for pattern, long_option, letter in WITH_OPTION:
+        for rest in rest_of_lines(joined, pattern):
+            if long_option.search(rest):
+                return True
+            for number, part in enumerate(re.split(r'[;|&]', rest) if letter else ()):
+                again = pattern.search(part) if number else None
+                if number and not again:
+                    continue  # another command
+                if any(letter in options.lower() for options in SHORT_OPTIONS.findall(part, again.end() if again else 0)):
+                    return True
+    return False
 
 
 def is_protected(path, prefixes):
@@ -83,12 +139,30 @@ def covers(record, hits):
     return missing
 
 
+def understood(call):
+    """Return (tool, target paths, command); ValueError for a call whose effect cannot be determined."""
+    tool = call.get('tool_name') if isinstance(call, dict) else None
+    if not isinstance(tool, str) or not tool:
+        raise ValueError('the tool call has no tool name')
+    if tool not in WRITE_TOOLS | SHELL_TOOLS:
+        return tool, [], ''
+    inp = call.get('tool_input')
+    if not isinstance(inp, dict):
+        raise ValueError(f'{tool}: tool_input is not an object')
+    if tool in SHELL_TOOLS:
+        if not isinstance(inp.get('command'), str):
+            raise ValueError(f'{tool}: no command text')
+        return tool, [], inp['command']
+    paths = [inp[k] for k in PATH_KEYS if inp.get(k) is not None]
+    if not paths or not all(isinstance(p, str) and p.strip() for p in paths):
+        raise ValueError(f'{tool}: no readable target path')
+    return tool, paths, ''
+
+
 def decide(call, prefixes, approval_path, now=None):
-    tool = call.get('tool_name') or ''
-    inp = call.get('tool_input') or {}
-    paths = [v for k, v in inp.items() if isinstance(v, str) and k in ('file_path', 'path', 'target_file', 'notebook_path')]
-    hits = [p for p in paths if is_protected(p, prefixes)] if tool in WRITE_TOOLS else []
-    destructive = tool in SHELL_TOOLS and bool(DESTRUCTIVE.search(inp.get('command') or ''))
+    tool, paths, command = understood(call)
+    hits = [p for p in paths if is_protected(p, prefixes)]
+    destructive = is_destructive(command)
     if not hits and not destructive:
         return {'decision': 'allow', 'reason': 'no protected path or destructive pattern'}
     if not approval_path:
@@ -103,22 +177,21 @@ def decide(call, prefixes, approval_path, now=None):
     return {'decision': 'allow', 'reason': f'approval {record["approval_id"]} by {record["decision_by"]["subject"]} covers the change; structural check only (no host identity adapter); record it in the task evidence'}
 
 
+def decision_for(argv):
+    prefixes = protected_paths()
+    call = {'tool_name': 'Write', 'tool_input': {'file_path': argv[0]}} if argv else json.loads(sys.stdin.buffer.read().decode('utf-8-sig'))
+    return decide(call, prefixes, os.environ.get('VCGF_GOVERNANCE_APPROVAL', '').strip())
+
+
 def main():
-    approval_path = os.environ.get('VCGF_GOVERNANCE_APPROVAL', '').strip()
     try:
-        prefixes = protected_paths()
-    except Exception as exc:  # any other exit code would let the platform run the call unguarded
-        print(json.dumps({'decision': 'block', 'reason': f'protected paths unavailable, failing closed: {type(exc).__name__}: {exc}'}, ensure_ascii=False)); return 2
-    if len(sys.argv) > 1:
-        call = {'tool_name': 'Write', 'tool_input': {'file_path': sys.argv[1]}}
-    else:
-        raw = sys.stdin.read()
-        try:
-            call = json.loads(raw) if raw.strip() else {}
-        except json.JSONDecodeError:
-            print(json.dumps({'decision': 'block', 'reason': 'unreadable tool call; failing closed'})); return 2
-    decision = decide(call, prefixes, approval_path)
-    print(json.dumps(decision, ensure_ascii=False))
+        decision = decision_for(sys.argv[1:])
+    except Exception as exc:  # any exit code other than 2 would let the platform run the call unguarded
+        decision = {'decision': 'block', 'reason': f'the guard could not decide, failing closed: {type(exc).__name__}: {exc}'}
+    try:
+        print(json.dumps(decision), flush=True)  # ASCII only: no output encoding can reject it
+    except (OSError, ValueError):  # nobody reads the answer; the exit code still has to say it
+        sys.stdout = None  # otherwise Python tries to write again at exit and ends with its own code
     return 2 if decision['decision'] == 'block' else 0
 
 

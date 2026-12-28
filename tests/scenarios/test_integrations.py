@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Eng. Hamada Sami
 # SPDX-License-Identifier: Apache-2.0
 """Real local TLS socket and real SQLite restore; no external provider claim."""
-import hashlib,importlib.util,ipaddress,os,socketserver,sqlite3,ssl,sys,tempfile,threading,unittest
+import contextlib,hashlib,importlib.util,ipaddress,os,socketserver,sqlite3,ssl,sys,tempfile,threading,unittest
 from pathlib import Path
 from datetime import datetime,timedelta,timezone
 from cryptography import x509
@@ -12,19 +12,16 @@ from cryptography.exceptions import InvalidTag
 try:
     import fcntl  # noqa: F401  (POSIX file locking used by examples/integrations/backup/unified.py)
     HAVE_FCNTL=True
-except ImportError:  # Windows: the module is skipped, under pytest and under plain unittest alike
+except ImportError:  # Windows: only the backup tests are skipped, under pytest and under plain unittest alike
     HAVE_FCNTL=False
 SKIP_REASON='examples/integrations/backup/unified.py uses POSIX file locking (fcntl); skipped where it is absent'
 ROOT=Path(__file__).resolve().parents[2]
 def module(name,path):
     s=importlib.util.spec_from_file_location(name,ROOT/path);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
-if HAVE_FCNTL:
-    backup=module('backup','examples/integrations/backup/unified.py')
-    mail=module('mail','examples/integrations/email/delivery.py')
-    queue=module('outbox','examples/integrations/email/queue.py')
-    operations=module('operations','examples/integrations/backup/operations.py')
-else:
-    backup=mail=queue=operations=None
+backup=module('backup','examples/integrations/backup/unified.py') if HAVE_FCNTL else None
+mail=module('mail','examples/integrations/email/delivery.py')
+queue=module('outbox','examples/integrations/email/queue.py')
+operations=module('operations','examples/integrations/backup/operations.py')
 
 
 @unittest.skipUnless(HAVE_FCNTL, SKIP_REASON)
@@ -91,7 +88,6 @@ class Handler(socketserver.StreamRequestHandler):
             else:self.wfile.write(b'250 OK\r\n')
 
 
-@unittest.skipUnless(HAVE_FCNTL, SKIP_REASON)
 class MailTests(unittest.TestCase):
     def test_no_plaintext_mode(self):
         with self.assertRaises(ValueError):mail.SMTPProvider('localhost',25,['sink@example.test'],tls_mode='none')
@@ -106,7 +102,7 @@ class MailTests(unittest.TestCase):
             subject=x509.Name([x509.NameAttribute(NameOID.COMMON_NAME,'localhost')]);now=datetime.now(timezone.utc)
             cert=(x509.CertificateBuilder().subject_name(subject).issuer_name(subject).public_key(key.public_key()).serial_number(x509.random_serial_number()).not_valid_before(now-timedelta(minutes=1)).not_valid_after(now+timedelta(days=1)).add_extension(x509.SubjectAlternativeName([x509.DNSName('localhost'),x509.IPAddress(ipaddress.ip_address('127.0.0.1'))]),critical=False).sign(key,hashes.SHA256()))
             (root/'cert.pem').write_bytes(cert.public_bytes(serialization.Encoding.PEM));(root/'key.pem').write_bytes(key.private_bytes(serialization.Encoding.PEM,serialization.PrivateFormat.PKCS8,serialization.NoEncryption()))
-            tls=ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER);tls.load_cert_chain(root/'cert.pem',root/'key.pem')
+            tls=ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER);tls.minimum_version=ssl.TLSVersion.TLSv1_2;tls.load_cert_chain(root/'cert.pem',root/'key.pem')
             with socketserver.TCPServer(('127.0.0.1',0),Handler) as server:
                 server.socket=tls.wrap_socket(server.socket,server_side=True);server.received=[]
                 worker=threading.Thread(target=server.serve_forever,daemon=True);worker.start()
@@ -117,20 +113,17 @@ class MailTests(unittest.TestCase):
                 finally:server.shutdown();worker.join(timeout=5)
 
 
-@unittest.skipUnless(HAVE_FCNTL, SKIP_REASON)
 class OperationTests(unittest.TestCase):
     def test_queue_retry_only_explicit_temporary_refusal(self):
         import smtplib
-        with tempfile.TemporaryDirectory() as d:
-            out=queue.Outbox(Path(d)/'outbox.db',os.urandom(32));self.addCleanup(out.close)
+        with tempfile.TemporaryDirectory() as d,contextlib.closing(queue.Outbox(Path(d)/'outbox.db',os.urandom(32))) as out:
             out.enqueue(mail.message('a@example.test','b@example.test'),now=0)
             def refuse(_):raise smtplib.SMTPDataError(451,b'temporary')
             self.assertEqual(out.process_one(refuse,now=0)['status'],'pending')
             self.assertEqual(out.process_one(lambda _:None,now=1)['status'],'idle')
             self.assertEqual(out.process_one(lambda _:None,now=31)['status'],'accepted_by_provider')
     def test_queue_ambiguous_timeout_needs_review(self):
-        with tempfile.TemporaryDirectory() as d:
-            out=queue.Outbox(Path(d)/'outbox.db',os.urandom(32));self.addCleanup(out.close)
+        with tempfile.TemporaryDirectory() as d,contextlib.closing(queue.Outbox(Path(d)/'outbox.db',os.urandom(32))) as out:
             out.enqueue(mail.message('a@example.test','b@example.test'),now=0)
             def timeout(_):raise TimeoutError()
             self.assertEqual(out.process_one(timeout,now=0)['status'],'needs_reconciliation')

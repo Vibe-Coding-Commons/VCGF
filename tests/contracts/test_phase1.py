@@ -210,7 +210,35 @@ for name in sorted(NAMES):
             negative_test(name, put(["unapproved_extension"], True)))
 
 
+# Text digest (LF) of the baseline and of every record that later records build on. They are closed: a later change to an
+# original file needs an entry in the current record, never an edit to one of these.
+CLOSED_RECORDS = {
+    "tests/fixtures/v1.0/baseline-hashes.json": "15e719086c102457afe85d362faea51f960aeb0a008ffeedbc4474ded4c5f3f0",
+    "docs/project-history/v1.1.0/documentation-approval.json": "e9c1f112575ef6c1d48c41fc7d7da51dfd84f025bcd314cbf82742e592c5022c",
+    "docs/quality/v1.2/baseline-compatibility-v1.2.json": "3d93275036f4f216b51115dbcde4d83cb3f59d79e421862f5fffe91a23a7d5fb",
+    "docs/quality/v1.3/baseline-compatibility-v1.3.json": "3bba88479399cfeec5df803a6c7228de9a946bb1efd4256b315b47f0c44c7c0a",
+    "docs/quality/v1.3/baseline-compatibility-v1.3.1.json": "7bdec170b0cf63a6d25e06aa293e44b177850e9d0776c2a13af2a97b95679b77",
+    "docs/quality/v1.4/baseline-compatibility-v1.4.json": "a64b1bfedb4c72e216cb9f0bfedaa6f3c73cca363612b0b728715367288ac352",
+    "docs/quality/v1.4/baseline-compatibility-v1.4.0-strategy-r4.0.2.json": "ea89ee594fc33b1fda708267f48fd84238511e68df3e0dc54689ae86f72d2291",
+    "docs/quality/v1.4/baseline-compatibility-v1.4.1.json": "1cf75005757f6d138552e01f3bf07d76abbb68dd73f829553ff2ee4116b24bc7",
+}
+
+
+def changes_digest(changes):
+    """What the owner approves: the exact list of files, their digests and the reasons."""
+    return hashlib.sha256(json.dumps(changes, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
 class CompatibilityTests(unittest.TestCase):
+    def test_closed_records_are_not_edited(self):
+        for name, digest in CLOSED_RECORDS.items():
+            with self.subTest(record=name):
+                self.assertEqual(hashlib.sha256((ROOT / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest(), digest)
+
+    def test_every_earlier_record_is_closed(self):
+        records = {p.relative_to(ROOT).as_posix() for p in (ROOT / "docs/quality").rglob("baseline-compatibility-*.json")}
+        self.assertEqual(records - set(CLOSED_RECORDS), {"docs/quality/v1.4/baseline-compatibility-v1.4.2.json"})
+
     def test_baseline_preserved_except_approved_documentation(self):
         snapshot = json.loads((ROOT / "tests/fixtures/v1.0/baseline-hashes.json").read_text())["files"]
         self.assertEqual(len(snapshot), 383)
@@ -297,12 +325,31 @@ class CompatibilityTests(unittest.TestCase):
         for field in ("approved_by", "approved_at", "reference"):
             self.assertTrue(approval_record[field], f"owner approval needs {field}")
 
+        # v1.4.2 patch (guard, YAML loader, release workflow, corrected statements). It inherits v1.4.1 and changes no
+        # control or schema. The approval names the digest of the approved list, so a later edit to the list voids it.
+        v142 = json.loads((ROOT / "docs/quality/v1.4/baseline-compatibility-v1.4.2.json").read_text(encoding="utf-8"))
+        v142_files = v142["allowed_original_file_changes"]
+        self.assertEqual(v142["candidate_version"], "1.4.2")
+        self.assertEqual(v142["inherits"], "docs/quality/v1.4/baseline-compatibility-v1.4.1.json")
+        self.assertEqual(v142["review_status"], "PENDING_INDEPENDENT_REVIEW")
+        self.assertEqual(set(v142_files), {
+            "VERSION", "VCGF-MANIFEST.yaml", "CITATION.cff", "CHANGELOG.md", "README.md", "README.ar.md",
+            "FILE-MANIFEST.md", "REPOSITORY-TREE.md", "spec/control-catalog.yaml", "docs/user-guide.md",
+            *(f"docs/platform-guides/{name}.md" for name in ("bolt", "claude", "cursor", "generic", "lovable", "replit", "v0")),
+        })
+        approval_record = v142["owner_approval"]
+        self.assertEqual(approval_record["status"], "APPROVED", "the owner has not approved the v1.4.2 compatibility record")
+        for field in ("approved_by", "approved_at", "reference"):
+            self.assertTrue(approval_record[field], f"owner approval needs {field}")
+        self.assertEqual(approval_record["approved_changes_sha256"], changes_digest(v142_files), "the approved list was edited after the approval")
+
         cumulative = dict(v12_files)
         cumulative.update(v13_files)
         cumulative.update(v131_files)
         cumulative.update(v14_files)
         cumulative.update(strategy_files)
         cumulative.update(v141_files)
+        cumulative.update(v142_files)
         self.assertTrue(set(cumulative) <= set(snapshot))
         for name, record in cumulative.items():
             self.assertTrue(record["reason"].strip())

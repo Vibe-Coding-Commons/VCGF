@@ -101,9 +101,18 @@ class FinalConsolidationTests(unittest.TestCase):
         self.assertIn('UX Review', (ROOT / 'packs/requirements/section-15.md').read_text(encoding='utf-8'))
 
     def test_release_validation_recorder_binds_to_commit_and_environment(self):
-        run = subprocess.run([sys.executable, '-B', str(ROOT / 'scripts/record-release-validation.py'), '--tests', '1,0,0', '--notes', 'unit test run'], cwd=ROOT, capture_output=True, text=True, encoding='utf-8', env=ENV)
+        import shutil
+        if not shutil.which('git') or subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT, capture_output=True).returncode:
+            self.skipTest('an extracted release archive has no commit to bind to')
+        import tempfile
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        target, tracked = Path(folder.name, 'record.json'), ROOT / 'docs/quality/v1.4/release-validation-local.json'
+        before = tracked.read_bytes()
+        run = subprocess.run([sys.executable, '-B', str(ROOT / 'scripts/record-release-validation.py'), '--tests', '1,0,0', '--notes', 'unit test run', '--output', str(target)], cwd=ROOT, capture_output=True, text=True, encoding='utf-8', env=ENV)
         self.assertIn(run.returncode, (0, 1), run.stdout + run.stderr)
-        record = json.loads((ROOT / 'docs/quality/v1.4/release-validation-local.json').read_text(encoding='utf-8'))
+        record = json.loads(target.read_text(encoding='utf-8'))
+        self.assertEqual(tracked.read_bytes(), before)  # a test run must not replace release evidence
         for key in ['candidate_commit', 'environment', 'release_quality_gate', 'self_acceptance', 'ci']:
             self.assertIn(key, record)
         self.assertEqual(len(record['candidate_commit']), 40); self.assertIn('NOT_TESTED', record['ci'])

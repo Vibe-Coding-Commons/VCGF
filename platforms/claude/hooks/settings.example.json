@@ -1,5 +1,5 @@
 {
-  "$comment": "VCGF | SPDX-FileCopyrightText: 2026 Eng. Hamada Sami | SPDX-License-Identifier: Apache-2.0 | Founder & Maintainer: Eng. Hamada Sami | EXAMPLE, status configurable/unverified: a Claude Code settings fragment that runs the VCGF governance guard before file edits and shell commands (allowance only through an approval record named by VCGF_GOVERNANCE_APPROVAL, never an environment flag) and denies destructive git operations through the platform permission list. Merge into the project .claude/settings.json after review; nothing here was exercised against the live platform inside this repository.",
+  "$comment": "VCGF | SPDX-FileCopyrightText: 2026 Eng. Hamada Sami | SPDX-License-Identifier: Apache-2.0 | Founder & Maintainer: Eng. Hamada Sami | EXAMPLE, status configurable/unverified: a Claude Code settings fragment that runs the VCGF governance guard before file edits and shell commands (allowance only through an approval record named by VCGF_GOVERNANCE_APPROVAL, never an environment flag) and denies destructive git operations through the platform permission list. onFailure block (Claude Code 2.1.295 or later) stops the call when the guard cannot start or times out; earlier versions run it. Replace python with the command that starts Python 3 on your system: with onFailure block, a wrong command blocks every matched tool. Merge into the project .claude/settings.json after review; nothing here was exercised against the live platform inside this repository.",
   "permissions": {
     "deny": [
       "Bash(git push --force*)",
@@ -14,18 +14,26 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python scripts/hooks/guard-governance-files.py",
-            "timeout": 20
+            "command": "python",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/scripts/hooks/guard-governance-files.py"
+            ],
+            "timeout": 20,
+            "onFailure": "block"
           }
         ]
       },
       {
-        "matcher": "Bash",
+        "matcher": "Bash|PowerShell",
         "hooks": [
           {
             "type": "command",
-            "command": "python scripts/hooks/guard-governance-files.py",
-            "timeout": 20
+            "command": "python",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/scripts/hooks/guard-governance-files.py"
+            ],
+            "timeout": 20,
+            "onFailure": "block"
           }
         ]
       }

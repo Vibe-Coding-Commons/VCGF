@@ -5,10 +5,23 @@
 # Email: i@hamada.io
 # GitHub: https://github.com/Vibe-Coding-Commons
 """Validate platforms/enforcement-matrix.yaml: every adapter rated for every mechanism with an honest status, every referenced
-file present, `available` only where an exercising test or workflow exists, protected paths real."""
+file present, `available` only where an exercising test or workflow exists, protected paths usable by the guard, real and
+not fewer than the canonical set."""
+import importlib.util
+
 from vcgf_lib import *
 
 STATUSES = {'available', 'configurable', 'unverified', 'unsupported'}
+
+
+def protection_errors(doc):
+    spec = importlib.util.spec_from_file_location('guard', ROOT / 'scripts/hooks/guard-governance-files.py')
+    guard = importlib.util.module_from_spec(spec); spec.loader.exec_module(guard)
+    try:
+        paths = guard.checked_paths(doc.get('protected_paths'))
+    except ValueError as exc:
+        return [str(exc)]
+    return [f'protected path {p} does not exist' for p in paths if not (ROOT / p).exists()] + [f'protected path {p} is missing from the matrix' for p in guard.CANONICAL if p not in paths]
 
 
 def main():
@@ -38,8 +51,7 @@ def main():
             if mech not in mechanisms: errors.append(f'adapter {aid}: unknown mechanism {mech}')
     for aid in rated:
         if aid not in adapters: errors.append(f'enforcement matrix rates unknown adapter {aid}')
-    for p in doc.get('protected_paths') or []:
-        if not (ROOT / p).exists(): errors.append(f'protected path {p} does not exist')
+    errors += protection_errors(doc)
     fail_if(errors)
     print(f'PASS validate-enforcement: {len(adapters)} adapters x {len(mechanisms)} mechanisms, {len(doc.get("protected_paths") or [])} protected paths')
 
